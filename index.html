@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="de-AT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Investition &amp; Finanzierung · Lernskriptum</title>
+<meta name="description" content="Interaktives Lernskriptum zur VO Investition und Finanzierung an der AAU.">
+<style>
+:root{color-scheme:light;--ink:#172e2a;--sub:#4c625b;--green:#00694f;--deep:#10392f;--line:#d6e2dc;--paper:#f0f5f1;--white:#fff;--lime:#d9f792;--light:#e9f4ec;--amber:#f9edcc;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Inter","Helvetica Neue",Arial,sans-serif}
+.header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.bound{width:min(1140px,calc(100% - 48px));margin:auto}.bar{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{font-weight:850;font-size:1rem;white-space:nowrap;display:flex;align-items:center;gap:11px}.mark{width:33px;height:33px;border-radius:9px;display:grid;place-items:center;background:var(--deep);color:var(--lime);font-weight:800;font-size:.81rem}
+nav{display:flex;gap:2px;min-width:0;max-width:100%;overflow:auto;scrollbar-width:thin}button,input,select{font:inherit}button{cursor:pointer}nav button{padding:9px 12px;border:0;border-radius:8px;color:var(--sub);background:#fff;font-size:.9rem;font-weight:650;white-space:nowrap}nav button[aria-current]{background:var(--light);color:var(--deep)}nav button:hover,.secondary:hover{background:#e2eee6}
+main{padding:36px 0 64px;min-height:78vh}.hero{background:var(--deep);position:relative;overflow:hidden;border-radius:24px;color:white;padding:48px;display:grid;grid-template-columns:1.55fr 1fr;gap:35px;align-items:center}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 95% 85%,#236247 0,transparent 58%)}
+.hero>*{position:relative}.overline{font-size:.875rem;letter-spacing:.13em;text-transform:uppercase;font-weight:750;color:#cbe9d8;margin:0 0 10px}.hero h1{font-size:clamp(2.6rem,6vw,5.25rem);line-height:.98;letter-spacing:-.075em;margin:8px 0 19px;font-weight:800}.hero p:not(.overline){color:#dfefea;max-width:49ch;margin:0 0 24px}.plot{min-width:0}.plot svg{display:block;width:100%;height:auto}.plot p{font-size:.9rem!important;margin:0 0 0 10px!important}
+h1,h2,h3,p{overflow-wrap:anywhere}h1,h2,h3{line-height:1.18}h1.page{margin:0 0 10px;font-size:clamp(2.05rem,5vw,3.8rem);letter-spacing:-.055em}h2{font-size:clamp(1.45rem,3vw,2.1rem);letter-spacing:-.04em;margin:0 0 14px}h3{margin:0 0 8px;font-size:1.13rem}p{margin:0 0 14px}a{color:var(--green);font-weight:680}
+button,.button{border:1px solid transparent;border-radius:9px;padding:10px 15px;font-weight:700;color:var(--ink);background:var(--lime);text-decoration:none;display:inline-block}button.primary:hover{background:#c9eb7c}.secondary{background:#f9fcfa;border-color:var(--line);color:var(--deep)}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #188567;outline-offset:3px}.hero .secondary{color:white;background:transparent;border-color:#85ad9c}.hero .secondary:hover{background:#265547}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:22px;border-radius:var(--radius);background:var(--white);border:1px solid var(--line);min-width:0}.card p:last-child{margin-bottom:0}.stack{display:grid;gap:14px}.section{margin-top:32px}.lead,.muted{color:var(--sub)}.lead{max-width:76ch}.small{font-size:.89rem}.metrics{margin-top:16px}.metric{font-size:2rem;font-weight:790;letter-spacing:-.05em;line-height:1.15}.metric-label{color:var(--sub);margin-top:3px;font-size:.94rem}.progress{height:8px;background:#e4ede7;overflow:hidden;border-radius:999px;margin-top:12px}.progress span{height:100%;display:block;background:var(--green)}.eyebrow{color:var(--green);font-size:.86rem;font-weight:800;margin-bottom:8px;letter-spacing:.06em;text-transform:uppercase}
+.split{display:grid;grid-template-columns:minmax(210px,268px) minmax(0,1fr);gap:20px;align-items:start}.sidenav{display:grid;gap:5px}.sidenav button{text-align:left;background:transparent;padding:7px 9px;font-size:.92rem}.sidenav button[aria-current]{background:var(--light);color:var(--green)}.sidenav button:hover{background:var(--light)}.sidenav strong{padding:3px 9px;margin-top:4px}.chapter-part{padding:18px 0;border-top:1px solid var(--line)}.chapter-part:last-child{padding-bottom:0}.inset{background:var(--light);padding:13px 15px;border-radius:11px;margin:10px 0 0}.notice{background:var(--amber);padding:13px 15px;border-radius:12px;margin:0 0 15px}.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:15px 0;align-items:end}.toolbar label{display:grid;gap:4px;font-weight:680;color:var(--sub);min-width:0}
+input[type=text],input[type=search],select{max-width:100%;padding:8px 11px;background:white;border:1px solid #aebfb7;border-radius:8px;color:var(--ink)}input[type=radio],input[type=checkbox]{accent-color:var(--green);width:1.12em;height:1.12em;flex:none;margin:.2em 0 0}.choice{display:flex;align-items:start;gap:11px;border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin:7px 0;cursor:pointer}.choice:has(input:checked){background:var(--light);border-color:#65a789}.numeric{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:10px 0}.numeric input{width:190px}fieldset{min-width:0;border:0;padding:0;margin:0 0 11px}legend{font-weight:730;margin-bottom:5px;padding:0}.feedback{margin-top:13px;background:var(--light);border-left:4px solid var(--green);padding:11px 14px;border-radius:6px}.feedback.bad{background:#fff1e0;border-color:#9c4a0d}.feedback p{margin:4px 0}.feedback:empty,#pathError:empty{display:none}.tag{display:inline-block;padding:3px 9px;margin:0 4px 8px 0;background:var(--light);border-radius:999px;color:var(--deep);font-size:.88rem;font-weight:650}.tag.rep{background:var(--amber);color:#614407}.examstatus{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px;display:flex;flex-wrap:wrap;gap:13px;justify-content:space-between;align-items:center;position:sticky;top:83px;z-index:3;margin:16px 0}.clock{font-variant-numeric:tabular-nums;font-weight:830;font-size:1.25rem}.clock.low{color:#a03916}.examcard{scroll-margin-top:155px}.map{display:flex;gap:5px;flex-wrap:wrap;margin-top:14px}.map a{width:36px;height:34px;text-align:center;padding:3px;border:1px solid var(--line);border-radius:7px;text-decoration:none;background:#fff}.map a.filled{background:#cce9d5;border-color:#75a789}.map a:focus-visible{outline-offset:1px}
+summary{cursor:pointer;font-weight:720}details+details{margin-top:9px}details[open] summary{margin-bottom:10px}.foot{padding:19px 0 28px;border-top:1px solid var(--line);color:var(--sub);font-size:.91rem}code{color:#114c3f;white-space:normal;overflow-wrap:anywhere}.formula{font-size:1.02rem;font-weight:680;margin-bottom:10px}.sources ul{padding-left:22px}.source-list li{margin-bottom:12px}
+@media(max-width:850px){.hero{padding:32px;gap:18px}.bar{padding:10px 0;gap:5px}nav button{padding:7px 8px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.examstatus{top:105px}}
+@media(max-width:630px){.bound{width:calc(100% - 24px)}.bar{display:block}.brand{margin-bottom:6px}nav{margin-left:-3px}main{padding-top:18px}.hero{grid-template-columns:1fr;padding:25px;border-radius:18px}.plot{max-width:320px}.grid,.grid.two,.split{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.metrics .card{padding:10px}.metric{font-size:1.5rem}.metric-label{font-size:.79rem;line-height:1.25}.card{padding:16px}.examstatus{top:104px}.examcard{scroll-margin-top:173px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header class="header"><div class="bound bar"><div class="brand"><span class="mark" aria-hidden="true">I/F</span>VO-Lernskriptum</div><nav id="nav" aria-label="Hauptnavigation"></nav></div></header>
+<main id="app" class="bound"></main>
+<footer class="foot"><div class="bound">AAU Klagenfurt · VO 601.660 · Grundlage Moodle SS 2026 · Studo · StudyDrive</div></footer>
+<script>
+const links = {
+ course:'https://moodle.aau.at/course/view.php?id=45370',
+ exam:'https://moodle.aau.at/mod/resource/view.php?id=1450134',
+ I:'https://moodle.aau.at/mod/resource/view.php?id=1450197',
+ F:'https://moodle.aau.at/mod/resource/view.php?id=1430979',
+ formula:'https://moodle.aau.at/mod/resource/view.php?id=1421160'
+};
+const chapters = [
+['Investitionsentscheidungen','I','6–21','Erkenne Investitionsarten, Entscheidungsfälle und die Logik der Verfahren.',
+[
+['Investition und Bilanz','Investition bedeutet Mittelverwendung, Finanzierung Mittelbeschaffung. Die pagatorische Sicht beschreibt die Investition durch einen Zahlungsstrom, der mit einer Auszahlung beginnt. Die Bilanz zeigt die Mittelverwendung auf der Aktivseite.','Nach Objekt: Sach-, Finanz- und immaterielle Investitionen. Nach Anlass beispielsweise Errichtung, Erweiterung, Ersatz und Rationalisierung. Ein neues Produkt kann auch eine Diversifikation bedeuten.'],
+['Von der Idee zur Kontrolle','Die fünf Phasen aus der VO: Anregungsphase → Suchphase (Alternativen ermitteln) → Optimierungsphase (beste Alternative bestimmen) → Realisierungsphase (umsetzen) → Kontrollphase (Soll-Ist-Vergleich).','Absolute Vorteilhaftigkeit prüft ein Vorhaben gegen die Unterlassung. Relative Vorteilhaftigkeit vergleicht Alternativen. Programmentscheidungen wählen ein Bündel, etwa unter einem Budget.'],
+['Statisch oder dynamisch?','Statisch: repräsentative Durchschnittsperiode, meist Kosten und Erlöse, einfache Rechnung, Zeitstruktur geht verloren. Dynamisch: tatsächliche Zahlungszeitpunkte, mehrere Perioden, rechnerische Vergleichbarkeit durch Auf- und Abzinsung.','Statische VO-Prämissen: sichere Daten, isoliert zurechenbare und prognostizierbare Kosten/Erlöse, keine Interdependenzen, vorgegebene Nutzungsdauer und vergleichbare Alternativen. Dynamische VO-Prämissen: bekannte und sichere Zahlungsreihen am Periodenende, Wiederanlage und vollkommener Kapitalmarkt mit identischem Soll- und Habenzins. Diese Annahmen können in der Praxis verletzt sein.']
+]],
+['Statische Investitionsrechnung','I','22–46','Rechne Kosten, Gewinn, Rentabilität und Amortisation und kenne die Entscheidungskriterien.',
+[
+['Kostenvergleich','Kosten = Fixkosten + variable Stückkosten × Menge. Fixkosten enthalten auch kalkulatorische Abschreibung und kalkulatorische Zinsen. Bei gleicher Leistung gewinnt die kostengünstigste Alternative.','AfA = (AW − RW) / n. Kalk. Zinsen = (AW + RW) / 2 × i. Bei AW 100.000 €, RW 20.000 €, n = 5 und i = 8 % sind das 16.000 € AfA und 4.800 € Zinsen pro Jahr.'],
+['Kritische Auslastung','Setze K_A = K_B. Bei K_A = 20.000 + 8x und K_B = 32.000 + 5x folgt x = 4.000 Stück. Darunter ist A günstiger, darüber B. Prüfe, ob die Menge im gemeinsamen Kapazitätsbereich liegt.','Bei identischen Steigungen gibt es entweder keinen Schnittpunkt oder identische Kostenfunktionen. Stückkosten = Periodenkosten / Menge bei positiver Menge.'],
+['Gewinn und Rentabilität','Gewinn = Erlöse − Kosten. Vergleiche den durchschnittlichen Gewinn, wenn die Alternativen unterschiedliche Erlöse erzielen. Rentabilität = (Ø Gewinn + kalk. Zinsen) / Ø Kapitalbindung.','Kalkulatorische Zinsen werden addiert, wenn sie im Gewinn bereits abgezogen wurden. Die Bezugsgröße ist (AW + RW) / 2. Die prozentuale Rentabilität kann anders ranken als der absolute Gewinn.'],
+['Statische Amortisation','Durchschnittsmethode: (AW − RW) / (Ø Gewinn + kalk. AfA). Kumulationsmethode: jährliche Rückflüsse addieren, bis der Anschaffungswert erreicht ist. Bei gewünschtem Jahresbruchteil setzt die Interpolation gleichmäßigen Rückfluss im betreffenden Jahr voraus.','Bei 90.000 € Anschaffung und 30.000 €, 35.000 €, 50.000 € Rückflüssen fehlen nach Jahr 2 noch 25.000 €. Unter der Annahme gleichmäßiger Rückflüsse sind das 2,5 Jahre. Die Methode ignoriert grundsätzlich Rückflüsse nach der Amortisation und ist vor allem ein Liquiditäts- bzw. Risikokriterium.']
+]],
+['Zinsrechnung und Renten','I','48–55','Zeichne den Zeitstrahl und unterscheide Einzelzahlung, Zahlungsreihe und Rente.',
+[
+['Einzelzahlungen und Reihen','Bei jährlichem Effektivzins i und q = 1 + i gilt EW = BW × qⁿ und BW = EW / qⁿ. Verschiedene Zahlungen einzeln auf denselben Zeitpunkt ziehen und dann addieren.','10.000 € heute sind bei 5 % nach drei Jahren 11.576,25 €. 10.000 € in drei Jahren sind heute bei 5 % 8.638,38 € wert.'],
+['Unterjährige Verzinsung','Bei m Zinsgutschriften pro Jahr und Nominaljahreszins j ist der Periodenzins j/m und der effektive Jahreszins (1+j/m)ᵐ−1. Über n Jahre lautet der Faktor (1+j/m)ᵐⁿ.','6 % nominal mit monatlicher Verzinsung entsprechen rund 6,17 % effektiv im Jahr. Ist der Jahreszins bereits effektiv, ist der äquivalente Periodenzins (1+i_eff)^(1/m)−1.'],
+['Gleichbleibende Rente','Nachschüssig, erste Zahlung bei t = 1: BW = R × (1 − q⁻ⁿ) / i und EW = R × (qⁿ − 1) / i. Vorschüssig, erste Zahlung bei t = 0: Barwert und Endwert am selben Stichtag jeweils mit q multiplizieren.','Bei i = 0 ist BW = EW = n × R. Eine spätere erste Zahlung erfordert eine zusätzliche Abzinsung vom Zeitpunkt eine Periode vor der ersten Rate.'],
+['Wachsende und ewige Renten','Erste Rate R₁ bei t = 1, Wachstum g: BW = R₁/(i − g) × [1 − ((1+g)/(1+i))ⁿ]. Bei i = g gilt BW = n × R₁/(1+i). Endwert bei t = n ist BW × qⁿ.','Ewig: BW = R₁ / i bei konstanten Zahlungen und i > 0. Bei Wachstum gilt BW = R₁ / (i − g) und i > g. Verwende die erste künftige Zahlung.']
+]],
+['Kapitalwert, Annuität und IZF','I','56–74','Wende die drei dynamischen Kriterien an und erkläre, wann ihre Rangfolgen abweichen.',
+[
+['Kapitalwert','KW = −A₀ + Σ EZÜₜ / (1 + i)ᵗ. Addiere einen Liquidationserlös in seiner tatsächlichen Periode. Positiver KW bedeutet Mehrwert gegenüber der Mindestverzinsung. Bei KW = 0 wird sie genau erzielt.','15.000 € Einsatz und zweimal 9.000 € bei 8 % ergeben 1.049,38 € Kapitalwert. Bei gleichwertig vergleichbaren, sich ausschließenden Alternativen zählt der höhere KW.'],
+['Annuität','A = KW × i / [1 − (1+i)⁻ⁿ]. Sie verteilt den Kapitalwert auf gleich hohe Zahlungen. Bei i = 0 gilt A = KW/n. Das Vorzeichen entspricht dem des Kapitalwerts.','Bei gleicher Laufzeit ist die Rangfolge identisch. Bei unterschiedlicher Nutzungsdauer braucht der Vergleich eine passende Annahme über Vergleichshorizont und Ersatz.'],
+['Interner Zinsfuß','Der interne Zinsfuß r setzt den Kapitalwert auf null. Bei einer Normalinvestition ist sie bei r > i absolut vorteilhaft. Zwischen zwei Versuchszinsen: r ≈ i₁ + KW₁ × (i₂ − i₁) / (KW₁ − KW₂).','Die Interpolation ist eine Näherung. Bei mehreren Vorzeichenwechseln können mehrere oder keine geeigneten Nullstellen auftreten. Bei sich ausschließenden Projekten kann die IZF-Rangfolge wegen Umfang und Timing von der KW-Rangfolge abweichen.'],
+['Excel-Eingabe','Deutschsprachiges Excel: =NBW(8%;B2:B3)+B1, wenn B1 die negative Auszahlung bei t = 0 ist. =IKV(B1:B3) bezieht t = 0 in die Zahlungsreihe ein.','Für regelmäßige Perioden den Zinssatz derselben Periode verwenden. Die Zahlung bei t = 0 gehört bei NBW außerhalb der Funktion.']
+]],
+['Nutzungsdauer und Ersatz','I','75–88','Prüfe einmalige Nutzung, einmaligen Ersatz und eine unendliche Kette.',
+[
+['Einmalige Investition','Berechne für jede zulässige Dauer n einen Kapitalwert mit dem zu n gehörenden Liquidationserlös. Wähle die Dauer mit dem größten Kapitalwert. Die technische Dauer begrenzt die wirtschaftlich mögliche Dauer.','Ein späterer Verkauf kann trotz zusätzlichem Zahlungsüberschuss ungünstig sein, wenn der abgezinste Liquidationserlös zu stark sinkt.'],
+['Einmalige idente Reinvestition','Ermittle zuerst den maximalen Kapitalwert der Folgeinvestition. Berechne dann KW_Kette(n) = KW_Grund(n) + KW_Folge,max / (1+i)ⁿ. Wähle das größte Ergebnis.','Grund- und Folgeinvestition können verschiedene optimale Nutzungsdauern haben. Der Folge-KW ist zunächst am Start der Folgeinvestition bewertet.'],
+['Unendliche idente Reinvestition','Berechne pro möglicher gemeinsamer Laufzeit die Annuität der Einzelinvestition. Bei i > 0 gilt KW_Kette = Annuität / i. Wähle die maximale Annuität.','Das setzt eine unendliche Kette identischer Ersatzinvestitionen mit jeweils derselben gewählten Laufzeit voraus.']
+]],
+['Steuern im Kapitalwertmodell','I','89–95','Berechne Nachsteuer-Cashflows und stimme den Diskontsatz darauf ab.',
+[
+['Zahlungsstrom nach Steuern','Vereinfachtes Folienmodell: Steuerbasis = EZÜ vor Steuern − steuerliche AfA. Steuerzahlung = Steuerbasis × s. EZÜ nach Steuern = EZÜ vor Steuern − Steuerzahlung.','Bei EZÜ 25.000 €, AfA 15.000 €, s = 23 % bleiben 22.700 €. Eine negative Steuerbasis führt im Modell nur dann unmittelbar zu einer Steuerersparnis, wenn Verluste entsprechend verrechenbar sind. Behandle einen Verkaufserlös und steuerlichen Buchwert gemäß Angabe.'],
+['Kalkulationszins und Paradoxon','Bei Besteuerung der Alternativanlage im Folienmodell gilt i_nach = i_vor × (1 − s_Alt). 12 % vor Steuern bei 23 % auf die Alternativrendite ergeben 9,24 %.','Steuersätze für Projekt und Alternative können verschieden sein. Beim Steuerparadoxon kann sich die absolute oder relative Vorteilhaftigkeit durch Steuern ändern, weil sich sowohl EZÜ als auch Diskontsatz ändern.']
+]],
+['Finanzierungsarten und Leverage','F','3–18, 95–96','Ordne Finanzierungsarten ein und interpretiere die Hebelwirkung.',
+[
+['Zwei Dimensionen','Innen/Außen richtet sich nach der Herkunft. Eigen/Fremd richtet sich nach der kapitalrechtlichen Stellung. Beteiligung ist Außen- und Eigenfinanzierung. Kredit ist Außen- und Fremdfinanzierung. Gewinnthesaurierung ist Innen- und Eigenfinanzierung.','Die Schlussmatrix ordnet Rückstellungen als Innen-/Fremdfinanzierung und Subventionen als Außenfinanzierung in der Fremd-Zeile ein. Lerne bei Subventionen die konkrete Foliensystematik und ihre Merkmale. Die bloße Herkunft von außen macht Beteiligungskapital nicht zu Fremdkapital. Die Folien nennen direkte Förderungen (Zuschüsse oder begünstigte Kredite) und indirekte (z. B. Steuererleichterungen) mit möglichen Verwendungsauflagen.'],
+['Eigenkapital und Fremdkapital','Eigenkapital trägt Residualrisiko und ist typischerweise mit Beteiligungsrechten und Gewinnanspruch verbunden. Fremdkapital beruht auf einer Gläubigerbeziehung mit vereinbarten Zahlungs- und Rückzahlungsansprüchen.','Finanzierungsziele sind u. a. Liquidität, Rentabilität, Sicherheit und Unabhängigkeit. Ein rechnerischer Renditevorteil beantwortet die Liquiditätsfrage nicht.'],
+['Leverage-Effekt','r_EK = r_GK + (r_GK − i_FK) × FK/EK. r_GK = EBIT/GK und r_EK = EBT/EK in der Vorsteuerbetrachtung. Bei r_GK > i_FK ist der Hebel positiv, darunter negativ.','Bei r_GK = 12 %, i_FK = 8 % und FK/EK = 1,5 ergeben sich 18 % EK-Rendite. Die Folien setzen für die Hebelbetrachtung u. a. konstantes Gesamtkapital und einen für den Vergleich konstanten FK-Satz voraus.']
+]],
+['Eigenkapital und Bezugsrechte','F','19–40','Erkenne Kapitalmaßnahmen und berechne Aktienzahl, Mittelkurs und Bezugsrecht.',
+[
+['Ordentliche Kapitalerhöhung','Neue Aktien gegen Einlagen. Die Zahl neuer Aktien ergibt sich aus der Grundkapitalerhöhung geteilt durch den Nennbetrag. Agio = (Ausgabekurs − Nennbetrag) × neue Aktien. Nennbetrag und Agio betreffen verschiedene Eigenkapitalposten.','Bei 10.000 alten und 2.000 neuen Aktien ist das Bezugsverhältnis 5:1. Altaktionäre benötigen im Modell fünf Bezugsrechte für den Bezug einer neuen Aktie.'],
+['Mittelkurs und Bezugsrecht','Theoretischer Mittelkurs M = (a × K_alt + b × K_neu)/(a+b) bei Bezugsverhältnis a:b. Wert eines Rechts B = K_alt − M unter vereinfachten Annahmen ohne Unterschiede bei Rechten bzw. Dividenden.','5:1, Altaktie 120 €, Ausgabekurs 90 € → M = 115 €, B = 5 €. Das Bezugsrecht schützt anteilige Beteiligung und kann rechnerische Vermögensnachteile ausgleichen.'],
+['Weitere Kapitalmaßnahmen','Bedingte Erhöhung: zweckgebundene effektive Erhöhung bei Ausübung vorgesehener Rechte. Genehmigtes Kapital: zeitlich begrenzte Ermächtigung zur Erhöhung. Nominelle Erhöhung: Umwandlung von Rücklagen in Nennkapital ohne Zufluss.','Ordentliche Herabsetzung kann bei Auszahlung die Bilanz verkürzen. Vereinfachte Herabsetzung dient der buchmäßigen Sanierung ohne Auszahlung. Eine Herabsetzung kann auch über das Einziehen von Aktien erfolgen.']
+]],
+['Kurzfristige Finanzierung','F','41–50','Ordne Kreditsicherheiten und Kreditkosten zu und annualisiere Skonto.',
+[
+['Bank- und Absatzfinanzierung','Aval: Bank haftet gegen Provision. Wechselkredit: Finanzierung über einen Wechsel, etwa Diskontierung. Lombard: Kredit gegen Verpfändung beweglicher Vermögenswerte, etwa Wertpapiere. Kundenanzahlung: Geld vor Leistung.','Kontokorrent: flexibel bis zum Kreditrahmen, Sollzinsen auf den genutzten Betrag. Gebühren bzw. Provisionen und teurere Überziehung können zusätzliche Kosten verursachen.'],
+['Lieferantenkredit und Skonto','Zahlungsaufschub zwischen Skontofrist f und Nettoziel z. Foliennäherung in Prozent: p ≈ Skontosatz (%) × 360/(z−f). 2 % bei 10 Tagen statt 30 Tagen entsprechen 36 % p. a. nach dieser Konvention.','Auf den tatsächlichen Finanzierungsbetrag bezogen ist der Periodenzins s/(1−s). Einfach annualisiert sind das 36,73 % im Beispiel. Prüfe, welche Konvention gefragt ist. Ein Jahreszinsvergleich ist sinnvoller als der Vergleich von Skontosatz und Bankjahreszins.']
+]],
+['Darlehen und Anleihen','F','51–68','Löse die berichteten Kurzaufgaben zur Restlaufzeit, Effektivverzinsung und Annuität.',
+[
+['Tilgungspläne','Annuitätendarlehen: Zahlung A = K₀ × i/[1 − (1+i)⁻ⁿ] bleibt bei konstantem Zins gleich. Zinsen = Anfangsschuld × i, Tilgung = A − Zinsen, Restschuld = Anfangsschuld − Tilgung.','Ratendarlehen: konstante Tilgung K₀/n, Zahlung sinkt. Festdarlehen: laufend Zinsen, gesamte Tilgung am Ende. Bei einem Annuitätendarlehen sinkt der Zins- und steigt der Tilgungsanteil.'],
+['Mittlere Restlaufzeit und Damnum','Bei gleich hohen Tilgungsraten laut Folien: mRLZ = tilgungsfreie Perioden + (Tilgungsperioden + 1)/2. Foliennäherung in Prozent: i_eff = (i_nom + d/mRLZ)/(100 − d) × 100.','5 Jahre, davon 1 tilgungsfrei → mRLZ = 3,5. Bei i_nom = 10 %, d = 5 % folgt i_eff ≈ 12,03 %. Damnum ist der Abschlag vom Nominalbetrag bei Auszahlung. Für beliebige Zahlungsprofile ist der IZF der vollständigen Zahlungsreihe die genauere Renditegröße.'],
+['Anleihe','Nominale definiert typischerweise die Bezugsgröße des Kupons. Emissions- und Tilgungskurs beeinflussen die Effektivverzinsung. Kurs unter 100 % heißt unter pari, über 100 % heißt über pari.','YTM als IZF der Anleger-Zahlungsreihe: negativer Kaufpreis, danach Kupons und Rückzahlung zum angegebenen Kurs. Emittentenperspektive: Mittelzufluss bei Emission, Kupons und Tilgung als Auszahlungen. Für den rechnerisch fairen Preis diskontiere die Zahlungen mit dem Marktzinssatz. Folie 68 verwendet separat die kursbezogene Näherung (Kuponsatz + Agio/mRLZ) ÷ Ausgabekurs × 100, wobei dort 4 % Agio und 98 % Ausgabekurs angegeben sind.']
+]],
+['Leasing und Factoring','F','69–79','Unterscheide Vertragsformen und vergleiche die finanzierungsabhängigen Barwerte.',
+[
+['Operating und Finance Lease','Operating Lease ist typischerweise kurzfristiger und beidseitig kündbar. Finance Lease bindet während der Grundmietzeit stärker. Einordnung kann auch nach Objekt, direktem/indirektem Leasing oder Amortisation erfolgen. Finance Lease kann Kauf- bzw. Verlängerungsoptionen oder ein Andienungsrecht enthalten. Bei Sale-and-lease-back wird ein eigener Vermögenswert verkauft und zurückgeleast.','Bei gleicher Nutzung vergleichst du Leasing- und Kreditzahlungen einschließlich unterschiedlicher Steuerersparnisse. Finanzierungsabhängige Kosten auf denselben Zeitpunkt bringen. Eine Nutzungs- oder Finanzierungslücke und eine Kaufoption gemäß Aufgabe erfassen.'],
+['Barwertvergleich','Bei Aktivierung beim Leasinggeber gemäß Angabe wirken im Folienmodell abzugsfähige Leasingzahlungen steuermindernd. Bei kreditfinanzierter Anschaffung wirken typischerweise AfA und Zinsen, nicht die Tilgung.','Nutze bei vorzeichenbehafteten Auszahlungsreihen den höheren (weniger negativen) Barwert. Bei positiven Kostenbeträgen ist der kleinere Barwert günstiger. Kontrolliere das Vorzeichen jeder Steuerersparnis.'],
+['Factoring','Beim Factoring werden Forderungen an einen Factor verkauft. Funktionen sind Finanzierung, Dienstleistung (z. B. Debitorenmanagement) und gegebenenfalls Delkredere.','Beim echten Factoring übernimmt der Factor das vereinbarte Ausfallrisiko. Ohne entsprechende Risikoübernahme verbleibt es beim Unternehmen. Vorfinanzierung verbessert Liquidität, Gebühren und Zinsen mindern den Vorteil.']
+]],
+['Innenfinanzierung und Rücklagen','F','80–96','Erkläre Selbstfinanzierung, Rückstellungen und Vermögensumschichtung.',
+[
+['Offene und stille Selbstfinanzierung','Offen durch Einbehaltung ausgewiesener Gewinne. Still durch Bildung stiller Reserven, etwa über Unterbewertung von Aktiva oder Überbewertung von Passiva im jeweiligen Rahmen.','Für die Rücklagenrechnung gemäß VO-Modell: Zielbindung (oft 10 % des Nennkapitals laut Angabe) abzüglich vorhandener gebundener Kapital- und gesetzlicher Rücklagen. Zuweisung = kleinerer Betrag aus positiver Lücke und 5 % des um Verlustvortrag gekürzten positiven Jahresüberschusses.'],
+['Rückstellungen','Aufwand heute und Zahlung später können vorübergehend Mittel binden bzw. verfügbar halten. Rückstellungen sind bezüglich Höhe oder Fälligkeit ungewiss und werden in den Folien als Innen-/Fremdfinanzierung eingeordnet.','Der Finanzierungseffekt endet mit Auszahlung oder Auflösung. Langfristige Pensionsrückstellungen können entsprechend länger wirken.'],
+['Vermögensumschichtung','Verkäufe setzen bereits gebundenes Kapital frei. Rationalisierung kann Mittel durch Kosteneinsparung freisetzen. Abschreibungsgegenwerte stehen zur Verfügung, wenn sie über tatsächlich erzielte Erlöse verdient werden.','Die bloße Verbuchung von AfA schafft keinen Zahlungseingang. Reinvestition aus Umsatzerlösen dient der Aufrechterhaltung des Betriebsablaufs.']
+]]
+];
+const T=(c,p,a,e)=>({c,p,o:['Wahr','Falsch'],a:[a?0:1],e,k:'W/F'});
+const M=(c,p,o,a,e)=>({c,p,o,a,e,k:'MC'});
+const questions=[
+T(0,'Im statischen Grundmodell der VO sind Interdependenzen zwischen den Investitionsalternativen vorgesehen.',false,'Die Modellprämisse lautet gerade: keine Interdependenzen und isolierte Zurechenbarkeit.'),
+T(0,'Die Optimierungsphase liegt nach der Suchphase und vor der Realisierungsphase.',true,'Nach der Suche werden die Alternativen bewertet und die optimale wird vor der Durchführung bestimmt.'),
+T(2,'Bei 6 % nominal p. a. und monatlicher Kapitalisierung ist der effektive Jahreszins etwas höher als 6 %.',true,'Die monatliche Verzinsung von 0,5 % führt über zwölf Perioden zu (1,005)^12−1.'),
+T(3,'Das dynamische Grundmodell der VO geht von identischen Soll- und Habenzinssätzen aus.',true,'Das ist eine der Annahmen des vollkommenen Kapitalmarkts.'),
+T(3,'Die VO kritisiert die Wiederanlageannahme der IZF-Methode, weil frei werdende Mittel zum internen Zins wiederangelegt werden müssten.',true,'Der gefundene interne Zins kann von einer realistisch erzielbaren Wiederanlagerendite abweichen.'),
+T(6,'Nach der VO kann Subventionsfinanzierung auch indirekt über eine Steuerreduzierung erfolgen.',true,'Die Folien nennen direkte Zuschüsse bzw. begünstigte Kredite und indirekte Förderungen.'),
+M(4,'Welche Aussagen zu Ersatzinvestitionen stimmen?',['Der Restwert hängt in der Nutzungsdauerrechnung vom Verkaufszeitpunkt ab.','Der Folge-KW muss auf den Beginn der Grundinvestition abgezinst werden.','Bei unendlicher identischer Reinvestition kann die Annuität zur Laufzeitwahl verwendet werden.','Die maximale technische Laufzeit maximiert zwangsläufig den KW.'],[0,1,2],'Restwertverlauf und Barwerte bestimmen das wirtschaftliche Ende.'),
+
+T(0,'Ersatzinvestition ist eine Einteilung nach dem Investitionsobjekt.',false,'Ersatz bezeichnet den Anlass. Sach-, Finanz- und immaterielle Investitionen unterscheiden Objekte.'),
+T(0,'Bei einer relativen Investitionsentscheidung werden Alternativen miteinander verglichen.',true,'Absolute Vorteilhaftigkeit prüft ein Vorhaben gegen die Unterlassung.'),
+T(0,'Die pagatorische Definition einer Investition beginnt typischerweise mit einer Einzahlung.',false,'Sie betrachtet den Zahlungsstrom ab der anfänglichen Auszahlung.'),
+T(0,'Eine statische Durchschnittsrechnung bewertet die konkreten Zeitpunkte aller Zahlungen.',false,'Sie arbeitet mit repräsentativen Periodengrößen. Dynamische Verfahren berücksichtigen die Zeitpunkte.'),
+M(0,'Welche Aussagen zur Investitionsentscheidung stimmen?',['Investition ist Mittelverwendung.','Eine Programmentscheidung kann ein Budget beachten.','Die Erfolgskontrolle liegt immer vor der Alternativensuche.','Die technische Nutzungsdauer ist in jedem Fall optimal.'],[0,1],'Auswahl und Durchführung gehen der nachgelagerten Kontrolle voraus.'),
+T(1,'Der Restwert erhöht bei sonst gleichen Daten die durchschnittliche Kapitalbindung.',true,'Die Kapitalbindung beträgt (AW + RW)/2. Die AfA sinkt hingegen.'),
+T(1,'Bei gleichen Durchschnittsgewinnen ist immer auch die Rentabilität gleich.',false,'Kapitalbindung und kalkulatorische Zinsen können sich unterscheiden.'),
+T(1,'Die statische Amortisationsdauer reagiert auf einen Rückfluss nach erfolgter Amortisation nur bei der Kumulationsmethode.',false,'Gerade die Kumulationsmethode endet bei Erreichen der Anschaffungsauszahlung.'),
+T(1,'Beim Kostenvergleich kann die günstigste Maschine von der Auslastung abhängen.',true,'Bei verschiedenen variablen Stückkosten können sich die Kostenfunktionen schneiden.'),
+M(1,'Welche Zuordnungen stimmen?',['Kostenvergleich → niedrigste relevante Kosten bei gleicher Leistung','Gewinnvergleich → höchste durchschnittliche Erlöse ohne Kosten','Rentabilität → Gewinn vor kalkulatorischen Zinsen relativ zur Kapitalbindung','Amortisation → Dauer bis zur Rückgewinnung des Kapitaleinsatzes'],[0,2,3],'Der Gewinnvergleich braucht Erlöse abzüglich Kosten.'),
+T(2,'Eine vorschüssige Rente hat bei positivem Zins einen höheren Barwert als eine sonst identische nachschüssige Rente.',true,'Jede Rate liegt eine Periode früher. Das multipliziert den Barwert mit 1+i.'),
+T(2,'Eine ewige, jährlich wachsende Rente hat in der Standardformel einen endlichen Barwert, wenn g ≥ i gilt.',false,'Konvergenz erfordert i > g.'),
+T(2,'Bei einer zukünftigen Einmalzahlung sinkt der Barwert, wenn der positive Kalkulationszins steigt.',true,'Der Nenner (1+i)ⁿ wächst.'),
+M(2,'Welche Zahlungsreihen kann man als nachschüssige konstante Rente abbilden?',['Je 800 € am Ende jedes der nächsten fünf Jahre','800 € heute und danach am Ende der nächsten vier Jahre','Je 800 € in t=1, t=2 und t=3','500 €, 800 €, 1.100 € jeweils am Jahresende'],[0,2],'Die zweite Reihe ist vorschüssig. Wechselnde Beträge brauchen Einzelabzinsung oder ein passendes Wachstumsmodell.'),
+T(3,'Kapitalwert null bedeutet, dass die geforderte Mindestverzinsung genau erreicht wird.',true,'Alle Zahlungsüberschüsse decken im Barwert den Einsatz einschließlich der geforderten Verzinsung.'),
+T(3,'Zwei Investitionen mit identischer Laufzeit und demselben i werden von Kapitalwert und Annuität gleich gereiht.',true,'Der Annuitätenfaktor ist für beide identisch und positiv.'),
+T(3,'Eine Zahlungsreihe mit mehreren Vorzeichenwechseln besitzt zwingend einen eindeutigen internen Zinsfuß.',false,'Es kann mehrere oder keine geeigneten Nullstellen geben.'),
+T(3,'Die Zahlung bei t = 0 gehört in Excel in den Zahlungsbereich von NBW.',false,'NBW behandelt den ersten Wert als t=1. Addiere t=0 separat.'),
+M(3,'Was gilt für eine Normalinvestition?',['Der interne Zinsfuß löst KW = 0.','Ein positiver Kapitalwert bedeutet absolute Vorteilhaftigkeit.','Zwei Versuchszinsen ergeben per Interpolation stets den exakten Zinsfuß.','Annuität und Kapitalwert haben dasselbe Vorzeichen.'],[0,1,3],'Die Interpolation approximiert die gekrümmte Kapitalwertfunktion durch eine Gerade.'),
+T(4,'Bei einmaliger Investition ist der Liquidationserlös für jede geprüfte Nutzungsdauer derjenige am jeweiligen Ende.',true,'Jede mögliche Laufzeit hat ihren eigenen Endzeitpunkt und Restwert.'),
+T(4,'Bei einmaliger identischer Reinvestition muss die erste Anlage gleich lang wie die zweite genutzt werden.',false,'Die Folgeinvestition kann die optimale Einzeldauer haben, während die Grundinvestition den Ketten-KW maximiert.'),
+T(4,'Bei unendlicher identischer Reinvestition maximiert die höchste Annuität auch den Kettenkapitalwert, wenn i > 0.',true,'KW_Kette = Annuität / i.'),
+T(5,'Steuerliche AfA ist im vereinfachten Kapitalwertmodell eine Auszahlung.',false,'AfA verändert hier die Steuerbasis. Sie ist selbst keine Auszahlung.'),
+T(5,'Der Steuersatz der Alternativanlage muss in der VO-Modellrechnung immer gleich dem des Unternehmens sein.',false,'Laut Folien kann die Steuerbelastung abweichen.'),
+T(5,'Eine Besteuerung kann im Modell die Rangfolge von Investitionen verändern.',true,'Steuern ändern Zahlungsüberschüsse und die Vergleichsrendite.'),
+M(5,'Was passt zur Nachsteuerrechnung?',['EZÜ nach Steuern wird mit einem Nachsteuerzins abgezinst.','Bei sofort verrechenbarem Verlust ist im Modell eine Steuerersparnis möglich.','AfA wird doppelt vom Zahlungsstrom abgezogen.','Bei 10 % und 20 % Steuer auf die Alternativrendite bleibt ein Zins von 8 %.'],[0,1,3],'AfA geht in die Steuerbasis ein. Der Nachsteuerzins beträgt 10 % × 0,80.'),
+T(6,'Beteiligungsfinanzierung gehört zur Außen- und Eigenfinanzierung.',true,'Kapital kommt von Eigentümer:innen als Einlage von außen.'),
+T(6,'Wenn r_GK unter i_FK liegt, steigert ein höherer Verschuldungsgrad ceteris paribus die EK-Rendite.',false,'Die Differenz ist negativ und wird durch den höheren Verschuldungsgrad verstärkt.'),
+T(6,'Eine hohe Eigenkapitalrentabilität garantiert Zahlungsfähigkeit.',false,'Liquidität verlangt zeitgerechte verfügbare Zahlungsmittel.'),
+M(6,'Welche Zuordnungen entsprechen den VO-Folien?',['Einlagen → außen und eigen','Thesaurierung → innen und eigen','Rückstellungen → innen und fremd','Kontokorrent → innen und eigen'],[0,1,2],'Ein Kontokorrentkredit ist Außen- und Fremdfinanzierung.'),
+T(7,'Bei einer nominellen Kapitalerhöhung kommt frische Liquidität von außen zu.',false,'Es wird innerhalb des Eigenkapitals umgeschichtet.'),
+T(7,'Das Agio bei Ausgabe neuer Aktien erhöht im Modell die Kapitalrücklage.',true,'Nennbetrag erhöht das Grundkapital, das Aufgeld die Kapitalrücklage.'),
+T(7,'Bei einem Bezug 5:1 liegt der theoretische Mittelkurs näher am Alt- als am Ausgabekurs.',true,'Der Altkurs hat fünf Sechstel des Gewichts.'),
+M(7,'Welche Aussagen zu Kapitalmaßnahmen stimmen?',['Ein Bezugsrecht kann vor Verwässerung schützen.','Genehmigtes Kapital ermächtigt zur späteren Kapitalerhöhung.','Vereinfachte Kapitalherabsetzung verlangt immer Auszahlung.','Nominelle Erhöhung kann aus Rücklagen erfolgen.'],[0,1,3],'Die vereinfachte Herabsetzung dient der buchmäßigen Sanierung.'),
+T(8,'Die Kreditdauer beim Skontoverzicht ist in der Folienrechnung das Nettoziel minus Skontofrist.',true,'Nur die zusätzliche Zeit nach dem letzten Skontotag wird finanziert.'),
+T(8,'Ein Aval ist im Kern die Haftungsübernahme durch die Bank.',true,'Die Bank stellt eine Sicherheit. Die Provision vergütet die Haftungsübernahme.'),
+T(8,'Sollzinsen auf einem Kontokorrent fallen grundsätzlich auf den gesamten eingeräumten Rahmen an.',false,'Entscheidend ist der beanspruchte Betrag. Separate Provisionen können weitere Kosten verursachen.'),
+M(8,'Welche Paare stimmen?',['Lombard → Verpfändung','Kundenanzahlung → Zahlung vor Leistung','Lieferantenkredit → Zahlungsaufschub','Aval → zwingend sofortiger Geldzufluss der Bank'],[0,1,2],'Ein Aval ist eine Haftungsübernahme.'),
+T(9,'Beim Ratendarlehen bleibt die gesamte Jahreszahlung bei konstantem positivem Zinssatz gleich.',false,'Die Tilgung ist konstant. Die Zinsen und damit die Gesamtzahlung sinken.'),
+T(9,'Die Tilgung eines Annuitätendarlehens steigt bei konstantem Zins im Lauf der Zeit.',true,'Die Zahlung bleibt gleich, während ihr Zinsanteil sinkt.'),
+T(9,'Ein Damnum vermindert den anfänglichen Zufluss gemessen am Nominalbetrag.',true,'Bei 5 % Damnum fließen 95 % des Nominalbetrags zu.'),
+T(9,'Bei einer Standardanleihe ist der Kupon in Prozent der Nominale angegeben.',true,'Der Marktpreis kann vom Nennbetrag abweichen.'),
+M(9,'Welche Aussagen zu Darlehen stimmen?',['Annuität = Tilgung + Zinsen','Festdarlehen → Tilgung am Laufzeitende','Beim Ratendarlehen ist die Tilgung konstant.','Ein Damnum steigert den zufließenden Auszahlungsbetrag.'],[0,1,2],'Ein Damnum ist ein Auszahlungsabschlag.'),
+T(10,'Operating Lease ist typischerweise flexibler kündbar als Finance Lease.',true,'Finance Lease hat gewöhnlich eine verbindlichere Grundmietzeit.'),
+T(10,'Bei echtem Factoring trägt der Factor im vereinbarten Umfang das Ausfallrisiko.',true,'Das ist die Delkrederefunktion.'),
+T(10,'Identische betriebliche Einzahlungen verschieben die Rangfolge der Leasing- und Kreditvariante.',false,'Identische Zahlungsströme fallen im Vergleich weg.'),
+T(10,'Bei kreditfinanzierter Anschaffung mindert die Tilgung im Folienmodell den steuerpflichtigen Gewinn.',false,'Zins und AfA wirken in diesem Modell, Tilgung ist Kapitalrückzahlung.'),
+M(10,'Was gehört in einen dynamischen Leasing-Kredit-Vergleich?',['Finanzierungsabhängige Steuerersparnisse','Zahlungszeitpunkte','Relevante Kaufoption oder Ausgleich einer Nutzungsdifferenz','Automatisch alle identischen Produktumsätze zur Rangbildung'],[0,1,2],'Die gemeinsamen Einzahlungen können für die Rangfolge entfallen.'),
+T(11,'Thesaurierung ist ein Beispiel offener Selbstfinanzierung.',true,'Gewinne werden ausgewiesen und einbehalten.'),
+T(11,'Eine Rückstellung führt immer sofort zur entsprechenden Auszahlung.',false,'Der zeitliche Abstand kann den Finanzierungseffekt auslösen.'),
+T(11,'Jede verbuchte Abschreibung bewirkt einen Geldeingang.',false,'Abschreibungsgegenwerte können erst über vereinnahmte Erlöse zurückfließen.'),
+T(11,'Verkauf nicht benötigten Vermögens kann bereits gebundenes Kapital freisetzen.',true,'Das ist Innenfinanzierung durch Vermögensumschichtung.'),
+M(11,'Was kann im VO-Modell die gesetzliche Rücklagenzuweisung begrenzen?',['Lücke zu den gebundenen Rücklagen laut Zielwert','Verlustvortrag und niedriger positiver Jahresüberschuss','Alles, was schon als gebundene Kapitalrücklage vorhanden ist, bleibt grundsätzlich unbeachtet.','Der vorgegebene Prozentsatz des bereinigten Überschusses'],[0,1,3],'Gebundene Kapitalrücklagen zählen bei der Ermittlung der Lücke mit.')
+];
+const studyDriveLinks = {
+ course:'https://www.studydrive.net/en/course/investition-und-finanzierung/277418',
+ questions:'https://www.studydrive.net/en/doc/if-fragen/2124135',
+ tasks:'https://www.studydrive.net/en/doc/investitions-und-finanzierungsaufgaben-ss-2026/2422143',
+ courseExam2024:'https://www.studydrive.net/en/doc/probeklausur-if/1944733',
+ courseExam2022:'https://www.studydrive.net/en/doc/probeklausur/1614122',
+ salzburg:'https://www.studydrive.net/en/doc/klausurfragen-if-vorlesung/2395809'
+};
+const studyDriveQuestionStart = questions.length;
+questions.push(
+ T(1,'Jährliche variable Kosten bei Vollauslastung können proportional auf eine niedrigere Auslastung umgerechnet werden, wenn die variablen Stückkosten konstant bleiben.',true,'Berechne zuerst die variablen Kosten pro Stück auf Basis der angegebenen Kapazität. Multipliziere sie anschließend mit der geplanten Menge.'),
+ T(1,'Die kritische Auslastung im Zweimaschinenvergleich ist erreicht, sobald sich die variablen Kosten beider Maschinen ausgleichen.',false,'Setze die gesamten Kostenfunktionen gleich. Auch unterschiedliche Fixkosten stehen im Vergleich.'),
+ M(1,'Eine Maschine hat eine technische Lebensdauer von zwölf Jahren und wird wirtschaftlich für acht Jahre geplant. Welche Angaben brauchst du für die lineare kalkulatorische Jahresabschreibung?',['Anschaffungswert','Restwert am Ende der acht Jahre','Wirtschaftliche Nutzungsdauer von acht Jahren','Jährlicher Materialverbrauch'],[0,1,2],'AfA = (Anschaffungswert − Restwert) / wirtschaftliche Nutzungsdauer.'),
+ T(3,'Die Investitionsannuität misst einen gleich hohen Periodenerfolg, der dem Kapitalwert als Totalerfolg äquivalent ist.',true,'Der Barwert der gleich hohen nachschüssigen Annuitäten ist der Kapitalwert.'),
+ T(3,'Der interne Zinsfuß bezeichnet den Punkt, an dem die Kapitalwertfunktion ihren höchsten Wert annimmt.',false,'Der interne Zinsfuß ist eine Nullstelle der Kapitalwertfunktion.'),
+ T(4,'Die Regel „Wähle die größte Annuität“ lässt sich aus der unendlichen identischen Reinvestition direkt auf die einmalige Investition übertragen.',false,'Bei einem einmaligen Vorhaben maximierst du den Kapitalwert mit dem jeweiligen Restwert. Bei einer unendlichen identischen Kette und positivem Zins maximiert die höchste Annuität auch A/i.'),
+ T(7,'Bei Ausgabe neuer Aktien über pari fließt auch dann nur der Nennbetrag je Aktie zu, wenn die neuen Aktien vollständig gezeichnet und eingezahlt werden.',false,'Es fließt der Ausgabekurs zu. Der Nennbetrag erhöht das Grundkapital und das Agio die Kapitalrücklage.'),
+ T(8,'Eine frequent genutzte Zahlungsstundung kann die Abhängigkeit von einem Lieferanten erhöhen.',true,'Wenn Liquidität von dessen Zahlungsbedingungen abhängt, steigt das Finanzierungsrisiko bei einer Änderung der Fristen.'),
+ M(9,'Was gilt bei positivem fixem Zins für Standarddarlehen mit nachschüssigen Jahreszahlungen?',['Beim Ratendarlehen sinken die Zinsen von Periode zu Periode.','Beim Festdarlehen bleibt die Schuld bis zur Schlusszahlung grundsätzlich gleich.','Beim Ratendarlehen sinkt die Tilgung in jeder Periode.','Beim Annuitätendarlehen bleibt die Summe aus Zinsen und Tilgung gleich.'],[0,1,3],'Das Ratendarlehen hat eine konstante Tilgung und sinkende Zinszahlungen.'),
+ M(10,'Welche Positionen passen beim Factoring zu den möglichen Leistungen des Factors?',['Vorfinanzierung einer abgetretenen Kundenforderung','Verwaltung der Debitoren','Übernahme des vereinbarten Ausfallrisikos beim echten Factoring','Kauf der Lieferantenverbindlichkeiten als Kern des Factorings'],[0,1,2],'Factoring knüpft an Forderungen an. Beim echten Factoring kommt die Delkrederefunktion hinzu.')
+);
+
+const fmt=(n,d=2)=>n.toLocaleString('de-AT',{minimumFractionDigits:d,maximumFractionDigits:d}).replace(/\u00a0/g,' ');
+const euro=n=>fmt(n)+' €';
+const percent=n=>fmt(n)+' %';
+const pv=(a,i,n)=>a/(1+i)**n;
+const rent=(i,n)=>i===0?n:(1-(1+i)**-n)/i;
+const npv=(cash,i)=>cash.reduce((a,x,t)=>a+pv(x,i,t),0);
+const random=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const task=(c,id,title,reported,run)=>({c,id,title,reported,run});
+const cases=[
+task(2,'unter','Effektiver Jahreszins bei unterjähriger Verzinsung',false,()=>{let j=random(4,9),m=[2,4,12][random(0,2)];return [`Nominalzins ${j} % p. a., ${m} gleichmäßig verteilte Zinsgutschriften pro Jahr. Wie hoch ist der tatsächliche Jahreszins in Prozent?`,((1+j/100/m)**m-1)*100,'%',`Periodenzins = ${j} % ÷ ${m}. Jahreszins = (1+Periodenzins)^${m} − 1.`]}),
+task(9,'bondbw','Barwert einer Anleihe',false,()=>{let a=1000,k=random(4,8)/100,i=random(4,7)/100,n=random(3,8),r=random(101,107)/100;return [`Nominale 1.000 €, jährlicher nachschüssiger Kupon ${percent(k*100)}, Restlaufzeit ${n} Jahre, Tilgungskurs ${percent(r*100)}, Marktzins ${percent(i*100)}. Berechne den theoretischen Preis.`,a*k*rent(i,n)+pv(a*r,i,n),'€',`Barwert einer Rente von ${euro(a*k)} über ${n} Jahre plus abgezinste Schlussrückzahlung von ${euro(a*r)}.`]}),
+
+task(1,'afa','Kalkulatorische Abschreibung',true,()=>{let a=random(6,16)*10000,r=random(1,4)*5000,n=random(4,9);return [`Eine Maschine kostet ${euro(a)}. Restwert ${euro(r)}, Nutzungsdauer ${n} Jahre. Wie hoch ist die jährliche lineare kalkulatorische AfA?`,(a-r)/n,'€',`(${euro(a)} − ${euro(r)}) ÷ ${n}`]}),
+task(1,'zins','Kalkulatorische Zinsen',true,()=>{let a=random(8,16)*10000,r=random(1,4)*5000,i=random(4,10);return [`AW ${euro(a)}, Restwert ${euro(r)}, Kalkulationszinssatz ${i} %. Berechne die kalkulatorischen Jahreszinsen bei linearer Kapitalfreisetzung.`,(a+r)/2*i/100,'€',`Mittlere Kapitalbindung = (${euro(a)} + ${euro(r)}) ÷ 2. Multipliziere sie mit ${i} %.`]}),
+task(1,'menge','Kritische Auslastung',true,()=>{let a=random(15,26)*1000,v=random(3,8),d=random(2,5),x=random(2,8)*500,b=a+d*x;return [`A hat ${euro(a)} Fixkosten und ${euro(v+d)} variable Stückkosten. B hat ${euro(b)} Fixkosten und ${euro(v)} variable Stückkosten. Bei welcher Stückzahl sind beide gleich teuer?`,x,'Stück',`(${euro(b)} − ${euro(a)}) ÷ (${v+d} − ${v})`]}),
+task(1,'gewinn','Gewinnvergleich',false,()=>{let p=random(13,20),v=random(4,9),q=random(3,7)*1000,f=random(12,21)*1000;return [`Preis ${euro(p)}, variable Kosten ${euro(v)} je Stück, Menge ${fmt(q,0)}, Fixkosten ${euro(f)}. Wie hoch ist der Periodengewinn?`,(p-v)*q-f,'€',`(Preis − variable Stückkosten) × Menge − Fixkosten = (${p} − ${v}) × ${q} − ${f}.`]}),
+task(1,'rentab','Statische Rentabilität',false,()=>{let a=random(7,12)*10000,r=20000,g=random(6,12)*1000,z=(a+r)*.04;return [`AW ${euro(a)}, RW ${euro(r)}, Jahresgewinn ${euro(g)} nach kalkulatorischen Zinsen von ${euro(z)}. Berechne die statische Rentabilität in Prozent.`,(g+z)/((a+r)/2)*100,'%',`(Gewinn + kalk. Zinsen) ÷ mittlere Kapitalbindung × 100 = (${g} + ${z}) ÷ ((${a} + ${r}) / 2) × 100.`]}),
+task(1,'amort','Statische Amortisation',false,()=>{let a=random(7,13)*10000,r=10000,g=random(8,16)*1000,dep=random(10,16)*1000;return [`AW ${euro(a)}, RW ${euro(r)}, Ø Gewinn ${euro(g)}, jährliche kalk. AfA ${euro(dep)}. Wie viele Jahre ergeben sich nach der Durchschnittsmethode?`,(a-r)/(g+dep),'Jahre',`(AW − RW) ÷ (Gewinn + AfA) = (${a} − ${r}) ÷ (${g} + ${dep}).`]}),
+task(2,'ew','Endwert einer Einmalanlage',true,()=>{let a=random(4,18)*1000,i=random(3,9)/100,n=random(3,8);return [`Du legst heute ${euro(a)} zu ${percent(i*100)} p. a. an. Welcher Endwert ergibt sich nach ${n} Jahren bei Zinseszins?`,a*(1+i)**n,'€',`EW = ${a} × (1 + ${percent(i*100)})^${n}. In Excel etwa =${a}*(1+${fmt(i*100,0)}%)^${n}.`]}),
+task(2,'bw','Barwert einer Einmalzahlung',true,()=>{let a=random(6,20)*1000,i=random(3,9)/100,n=random(2,8);return [`In ${n} Jahren erhältst du ${euro(a)}. Wie hoch ist der Barwert bei ${percent(i*100)} p. a.?`,pv(a,i,n),'€',`BW = ${a} ÷ (1 + ${percent(i*100)})^${n}.`]}),
+task(2,'bwreihe','Barwert ungleicher Zahlungen',true,()=>{let a=random(2,5)*1000,b=random(6,9)*1000,c=random(10,15)*1000,i=random(3,8)/100;return [`In t=1, 2 und 3 fließen ${euro(a)}, ${euro(b)} und ${euro(c)} zu. Wie hoch ist der Barwert bei ${percent(i*100)} p. a.?`,npv([0,a,b,c],i),'€',`Diskontiere die drei Zahlungen einzeln mit Exponent 1, 2 und 3 und addiere. Excel: =NBW(${fmt(i*100,0)}%;${a};${b};${c}).`]}),
+task(2,'rente','Barwert einer Rente',true,()=>{let a=random(3,13)*500,i=random(3,8)/100,n=random(4,12);return [`Du willst ${n} nachschüssige Jahreszahlungen von je ${euro(a)} durch eine Zahlung heute ersetzen. Wie hoch ist sie bei ${percent(i*100)} p. a.?`,a*rent(i,n),'€',`R × (1 − (1+i)⁻ⁿ)/i. Alternativ Excel: =BW(${fmt(i*100,0)}%;${n};-${a}).`]}),
+task(2,'wachs','Wachsende Rente',false,()=>{let a=random(2,5)*1000,n=random(4,8),i=.08,g=random(2,5)/100;return [`Die erste Rate von ${euro(a)} kommt in einem Jahr. Sie steigt jährlich um ${percent(g*100)}, insgesamt ${n} Zahlungen. Kalkulationszins 8 %. Berechne den Barwert.`,a/(i-g)*(1-((1+g)/(1+i))**n),'€',`R₁ × [1 − ((1+g)/(1+i))ⁿ] ÷ (i−g). Für R₁ direkt die erste künftige Zahlung verwenden.`]}),
+task(3,'kw','Kapitalwert',true,()=>{let a=random(17,26)*1000,b=random(6,10)*1000,c=random(6,11)*1000,r=random(2,7)*1000,i=random(4,9)/100;return [`Heute zahlst du ${euro(a)}. Jahresüberschüsse ${euro(b)} und ${euro(c)}. Am Ende des zweiten Jahres kommt ein Restwert von ${euro(r)} hinzu. Kapitalwert bei ${percent(i*100)}?`,npv([-a,b,c+r],i),'€',`−${a} + ${b}/(1+i) + (${c}+${r})/(1+i)². Excel: =NBW(${fmt(i*100,0)}%;${b};${c+r})-${a}.`]}),
+task(3,'ann','Investitionsannuität',true,()=>{let k=random(3,12)*1000,n=random(3,9),i=random(4,9)/100;return [`Ein Projekt hat ${euro(k)} Kapitalwert. Wie hoch ist die nachschüssige Annuität bei ${n} Jahren und ${percent(i*100)} p. a.?`,k/rent(i,n),'€',`KW ÷ Rentenbarwertfaktor = ${k} × i/[1 − (1+i)^−${n}].`]}),
+task(3,'izf','Interner Zinsfuß per Interpolation',false,()=>{let a=random(6,15)*100,b=random(5,14)*100,lo=random(3,7),hi=lo+4;return [`Bei ${lo} % beträgt der Kapitalwert ${euro(a)}, bei ${hi} % beträgt er ${euro(-b)}. Schätze den IZF per linearer Interpolation in Prozent.`,lo+a*(hi-lo)/(a+b),'%',`i₁ + KW₁ × (i₂−i₁)/(KW₁−KW₂) = ${lo} + ${a} × (${hi}−${lo})/(${a}+${b}).`]}),
+task(4,'nd','Optimale Nutzungsdauer',true,()=>{let i=random(4,9)/100,k=random(16,24)*1000,c=random(6,9)*1000,r1=random(10,14)*1000,r2=random(6,9)*1000,ks=[npv([-k,c+r1],i),npv([-k,c,c+r2],i)];return [`Einmalige Investition ${euro(k)}, jährlicher EZÜ ${euro(c)}, i = ${percent(i*100)}. Restwert nach 1 Jahr ${euro(r1)}, nach 2 Jahren ${euro(r2)}. Wähle 1 oder 2 Jahre nach dem größeren Kapitalwert.`,ks[0]>ks[1]?1:2,'Jahre',`KW₁ = ${euro(ks[0])}, KW₂ = ${euro(ks[1])}. Bei Laufzeit 2 steht RW₂ zusammen mit dem zweiten EZÜ in t=2.`]}),
+task(4,'ersatz','Einmalige Reinvestition',false,()=>{let a=random(10,15)*1000,b=random(9,13)*1000,n=random(2,4),i=random(5,9)/100;return [`Der KW der Grundinvestition ist ${euro(a)} bei ${n} Jahren Nutzung. Der optimale Folge-KW ist ${euro(b)}, bewertet beim Folgestart nach ${n} Jahren. Ketten-KW bei ${percent(i*100)}?`,a+pv(b,i,n),'€',`KW_Grund + KW_Folge/(1+i)^n = ${a} + ${b}/(1+i)^${n}.`]}),
+task(5,'ezue','EZÜ nach Steuern',true,()=>{let a=random(15,28)*1000,d=random(14,22)*1000,s=.23;return [`EZÜ vor Steuern ${euro(a)}, steuerliche AfA ${euro(d)}, Steuersatz 23 %. Verluste sind sofort verrechenbar. Wie hoch ist der EZÜ nach Steuern?`,a-(a-d)*s,'€',`Steuerbasis ${euro(a-d)}. Ziehe ${euro((a-d)*s)} Steuerzahlung ab. Bei negativem Betrag erhöht die Steuerersparnis den EZÜ.`]}),
+task(5,'nachzins','Kalkulationszins nach Steuern',true,()=>{let i=random(6,14),s=random(20,30);return [`Der Kalkulationszins beträgt vor Steuern ${i} %. Auf die Alternativrendite fällt ein Steuersatz von ${s} % an. Berechne den Zins nach Steuern in Prozent.`,i*(1-s/100),'%',`${i} % × (1 − ${s} %).`]}),
+task(6,'lev','Leverage',false,()=>{let r=random(6,13),j=random(5,10),v=random(1,6)/2;return [`GK-Rentabilität ${r} %, FK-Zinssatz ${j} %, FK/EK = ${fmt(v,1)}. Wie hoch ist die EK-Rentabilität in Prozent?`,r+(r-j)*v,'%',`r_GK + (r_GK − i_FK) × FK/EK = ${r} + (${r}−${j}) × ${fmt(v,1)}.`]}),
+task(7,'mittel','Theoretischer Mittelkurs',true,()=>{let a=random(3,8),k=random(10,19)*10,e=k-random(2,5)*10;return [`Bezugsverhältnis ${a}:1, Altaktie ${euro(k)}, Ausgabekurs ${euro(e)}. Wie hoch ist der theoretische Mittelkurs?`,(a*k+e)/(a+1),'€',`(${a} × ${k} + ${e}) ÷ (${a}+1).`]}),
+task(7,'agio','Aktien und Agio',true,()=>{let n=random(2,8)*500,k=random(2,5)*10,e=k+random(1,4)*10;return [`Das Grundkapital steigt um ${euro(n*k)}. Die jungen Aktien haben Nennbetrag ${euro(k)} und Ausgabekurs ${euro(e)}. Berechne das gesamte Aufgeld.`,n*(e-k),'€',`Neue Aktien = Erhöhung des Grundkapitals ÷ Nennbetrag = ${n}. Agio = ${n} × (${e}−${k}).`]}),
+task(8,'skonto','Jahresverzinsung aus Skonto',true,()=>{let f=random(7,14),d=random(16,38),s=random(2,6)/2;return [`Zahlung innerhalb von ${f} Tagen mit ${percent(s)} Skonto, sonst nach ${f+d} Tagen netto. Jahreszins in Prozent nach vereinfachter VO-Formel mit 360 Tagen?`,s*360/d,'%',`Die Aufschubdauer beträgt ${f+d}−${f} = ${d} Tage. Rechne ${fmt(s)} × 360/${d} Prozent.`]}),
+task(9,'mrlz','Mittlere Restlaufzeit',true,()=>{let f=random(1,4),t=random(3,9);return [`Ein Ratendarlehen läuft ${f+t} Jahre, die ersten ${f} Jahre sind tilgungsfrei. Danach gleich hohe Tilgungen jeweils am Jahresende. Wie hoch ist mRLZ?`,f+(t+1)/2,'Jahre',`Es gibt ${t} Tilgungsperioden. mRLZ = ${f} + (${t}+1)/2.`]}),
+task(9,'ieff','Effektivverzinsung mit Damnum',true,()=>{let j=random(4,9),d=random(2,6),n=random(5,9),f=random(1,3),m=f+(n-f+1)/2;return [`Ratendarlehen ${n} Jahre, davon ${f} zu Beginn tilgungsfrei. Nominalzins ${j} %, Damnum ${d} %. Berechne i_eff in Prozent nach der VO-Näherung.`,(j+d/m)/(100-d)*100,'%',`mRLZ = ${f} + (${n-f}+1)/2 = ${fmt(m,1)}. i_eff = (${j} + ${d}/${fmt(m,1)})/(100 − ${d}) × 100.`]}),
+task(9,'dar','Annuitätendarlehen',true,()=>{let a=random(4,13)*10000,n=random(3,8),i=random(4,9)/100;return [`Darlehen ${euro(a)}, Laufzeit ${n} Jahre, ${percent(i*100)} p. a. Berechne die konstante nachschüssige Jahreszahlung.`,a/rent(i,n),'€',`A = K₀ × i/[1−(1+i)⁻ⁿ]. Excel: =RMZ(${fmt(i*100,0)}%;${n};-${a}).`]}),
+task(9,'tilg','Erste Tilgung',true,()=>{let a=random(4,10)*10000,n=random(3,7),i=random(4,8)/100,k=a/rent(i,n);return [`Annuitätendarlehen über ${euro(a)}, ${n} Jahre und ${percent(i*100)} p. a. Wie hoch ist die Tilgung in Jahr 1?`,k-a*i,'€',`Annuität ≈ ${euro(k)}. Zinsen in t=1 = ${euro(a*i)}. Tilgung = ungerundete Annuität − Zinsen.`]}),
+task(9,'bond','Anleihe: letzte Zahlung',false,()=>{let a=random(5,14)*1000,k=random(3,7),r=random(101,107);return [`Nominale ${euro(a)}, Jahreskupon ${k} %, Tilgungskurs ${r} %. Wie hoch ist der Zufluss der letzten Periode für Anleger:innen?`,a*(k+r)/100,'€',`Kupon plus Tilgung = Nominale × (${k} % + ${r} %).`]}),
+task(10,'leasing','Leasingrate nach Steuern',false,()=>{let a=random(13,27)*1000,s=random(20,25);return [`Eine Leasingrate von ${euro(a)} ist voll abzugsfähig und die Steuerersparnis wirkt in derselben Periode. Steuersatz ${s} %. Wie hoch ist der positive Netto-Auszahlungsbetrag?`,a*(1-s/100),'€',`Rate × (1−Steuersatz) = ${a} × (1−${s} %).`]}),
+task(11,'rueck','Gesetzliche Rücklage',false,()=>{let a=random(1,4)*1000000,r=a*.1-random(2,12)*10000;r=Math.max(0,r);let g=random(2,12)*100000,l=random(1,5)*10000;return [`Nennkapital ${euro(a)}, gebundene Rücklagen bereits ${euro(r)}. Jahresüberschuss ${euro(g)}, Verlustvortrag ${euro(l)}. Zielbindung 10 %, reguläre Zuweisung 5 % aus bereinigtem Überschuss. Welche Mindestzuweisung ergibt sich im VO-Modell?`,Math.min(a*.1-r,(g-l)*.05),'€',`Kleinerer Betrag aus Ziel-Lücke ${euro(a*.1-r)} und 5 % × (JÜ − Verlustvortrag) = ${euro((g-l)*.05)}.`]}),
+];
+const studyDriveCases = [
+ task(1,'make-buy','Kostenvergleich mit Fremdbezug',false,()=>{
+  const cost=random(6,10)*10000, residual=10000, years=5, i=.08, capacity=20000, volume=random(8,15)*1000, other=11000, annual=16000, per=2.4, supplier=5.8;
+  const fixed=(cost-residual)/years+(cost+residual)/2*i+other;
+  const internal=fixed+(per+annual/capacity)*volume;
+  const external=supplier*volume;
+  return [`Eigenfertigung mit Anschaffung ${euro(cost)}, Restwert ${euro(residual)}, wirtschaftlicher Dauer ${years} Jahre und kalkulatorischem Zins 8 %. Sonstige Fixkosten ${euro(other)}/Jahr. Material ${euro(per)} je Stück und weitere variable Kosten von ${euro(annual)} bei Vollauslastung (${fmt(capacity,0)} Stück). Bei einer Nachfrage von ${fmt(volume,0)} Stück kostet Fremdbezug ${euro(supplier)} je Stück. Wie hoch sind die Jahreskosten der günstigeren Variante?`,Math.min(internal,external),'€',`Fixkosten der Eigenfertigung = AfA + kalk. Zins + sonstige Fixkosten = ${euro(fixed)}. Variable Kosten je Stück = ${euro(per)} + ${euro(annual/capacity)}. Eigenfertigung kostet ${euro(internal)}, Fremdbezug ${euro(external)}. Wähle den niedrigeren Betrag.`];
+ }),
+ task(5,'after-tax-npv','Kapitalwert nach Steuern',false,()=>{
+  const cost=random(7,11)*10000, n=4, c=random(2,4)*10000, s=.23, i=.1, a=cost/n;
+  const net=c-(c-a)*s, discount=i*(1-s);
+  return [`Eine Anlage kostet ${euro(cost)} heute, läuft vier Jahre ohne Restwert und bringt jährlich nachschüssig ${euro(c)} EZÜ vor Steuern. Lineare steuerliche AfA, sofortiger Verlustausgleich, je 23 % Steuer auf Projekt und Alternativanlage. Kalkulationszins vor Steuern 10 %. Berechne den Kapitalwert nach Steuern.`,net*rent(discount,n)-cost,'€',`AfA ${euro(a)} → Steuerbasis ${euro(c-a)} → Jahres-EZÜ nach Steuern ${euro(net)}. Diskontsatz ${percent(discount*100)}. Diskontiere die vier EZÜ und ziehe die Anschaffung bei t=0 ab.`];
+ }),
+ task(7,'rights','Bezugsrecht aus Aktienzahlen',false,()=>{
+  const old=random(5,9)*2000,n=2000,k=random(10,16)*10,e=k-35;
+  const m=(old*k+n*e)/(old+n);
+  return [`Eine AG mit ${fmt(old,0)} alten Aktien zu ${euro(k)} gibt ${fmt(n,0)} neue Aktien zu ${euro(e)} aus. Welchen theoretischen Wert hat ein Bezugsrecht bei gleichen Ansprüchen je Aktie?`,k-m,'€',`Altaktien zu Neuaktien = ${old/n}:1. Gewichteter Kurs = ${euro(m)}. Der Wert des Bezugsrechts ist der Altkurs abzüglich des ungerundeten Mittelkurses.`];
+ }),
+ task(8,'cash-discount-bank','Skonto mit Kontokorrent finanzieren',false,()=>{
+  const invoice=random(3,10)*10000, s=.02,d=random(14,32),i=random(6,13)/100, fee=45;
+  const principal=invoice*(1-s), interest=principal*i*d/360;
+  return [`Eine Rechnung über ${euro(invoice)} bietet 2 % Skonto. Die Skontozahlung wird vom letzten Skontotag bis zum Nettoziel ${d} Tage lang per Kontokorrent zu ${percent(i*100)} p. a. finanziert (360 Tage, einfache Verzinsung, einmalige Gebühr ${euro(fee)}). Wie hoch ist der Euro-Vorteil gegenüber der ungekürzten Zahlung zum Nettoziel?`,invoice-principal-interest-fee,'€',`Kreditbetrag = skontierter Betrag ${euro(principal)}. Zins = ${euro(interest)}. Ziehe vom Skontobetrag ${euro(invoice*s)} den ungerundeten Zins und die Gebühr ab.`];
+ }),
+ task(9,'constant-principal','Ratendarlehen: Zahlung im zweiten Jahr',false,()=>{
+  const loan=random(4,10)*12000,n=[4,5,6][random(0,2)],i=random(4,9)/100,t=loan/n;
+  return [`Ein Ratendarlehen über ${euro(loan)} wird über ${n} Jahre mit konstanten nachschüssigen Tilgungsbeträgen getilgt. Der Zins beträgt ${percent(i*100)} p. a. Wie hoch ist die gesamte Zahlung am Ende von Jahr 2?`,t+(loan-t)*i,'€',`Tilgung je Jahr = ${euro(t)}. Anfangsschuld im zweiten Jahr = ${euro(loan-t)}. Zinsen auf diesen Betrag berechnen und zur Tilgung addieren.`];
+ }),
+ task(10,'lease-loan','Leasing oder Kredit: Barwert der Kosten',false,()=>{
+  const n=3,i=.06,s=.23,lease=random(30,34)*1000,option=8000,loan=90000,j=.08,dep=30000,pay=loan/rent(j,n);
+  let balance=loan;
+  const credit=[0], leaseCosts=[0];
+  for(let t=1;t<=n;t++){
+   const interest=balance*j;
+   credit.push(pay-s*(dep+interest));
+   leaseCosts.push(lease*(1-s)+(t===n?option:0));
+   balance-=pay-interest;
+  }
+  const bCredit=npv(credit,i), bLease=npv(leaseCosts,i);
+  return [`Gleiche Betriebsleistung für drei Jahre. Leasing: je ${euro(lease)} nachschüssig und abzugsfähig, zusätzlich in t=3 eine nicht abzugsfähige Kaufoption von ${euro(option)}. Kreditkauf: ${euro(loan)} Anschaffung, vollständig finanziert durch ein nachschüssiges Annuitätendarlehen mit 8 % Zins über drei Jahre. AfA ${euro(dep)} pro Jahr, kein weiterer Restwert oder Verkauf für beide Varianten. Steuer 23 %, ersparte Steuern fallen in derselben Periode an. Diskontiere mit einem vorgegebenen Nachsteuerzins von 6 %. Wie hoch ist der Kostenbarwert der günstigeren Variante?`,Math.min(bCredit,bLease),'€',`Leasing: Rate × 0,77 je Jahr, plus Kaufoption in Jahr 3. Kredit: Annuität ${euro(pay)}. Pro Jahr Steuerersparnis auf AfA plus Zinsen abziehen. Barwerte: Leasing ${euro(bLease)}, Kredit ${euro(bCredit)}. Wähle den niedrigeren positiven Kostenbarwert.`];
+ })
+];
+cases.push(...studyDriveCases);
+const studyDriveExistingCases=new Set(['afa','zins','menge','rentab','ann','lev','mittel','agio','skonto','dar','tilg','ieff','bw','ew','kw','nachzins','leasing','rueck']);
+const isStudyDriveCase = item=>studyDriveCases.includes(item)||studyDriveExistingCases.has(item.id);
+
+const guides = {
+  1: {title:'Kostenvergleich', question:'Eine Anlage kostet 100.000 €, hat 20.000 € Restwert nach fünf Jahren und bindet Kapital zu 8 %. Sonstige Fixkosten sind 6.000 € pro Jahr. Bei 4.000 Stück fallen 3 € variable Kosten pro Stück an. Berechne die Periodenkosten.', steps:[
+    ['Wie hoch ist die lineare kalkulatorische Jahresabschreibung?',16000,'€','Ziehe den Restwert vom Anschaffungswert ab und verteile die Differenz auf fünf Jahre.','(100.000 − 20.000) / 5 = 16.000 €.'],
+    ['Wie hoch ist die durchschnittliche Kapitalbindung?',60000,'€','Bilde den Mittelwert aus Anschaffungswert und Restwert.','(100.000 + 20.000) / 2 = 60.000 €.'],
+    ['Wie hoch sind die jährlichen Gesamtkosten?',38800,'€','Addiere AfA, Zinsen auf die mittlere Kapitalbindung, sonstige Fixkosten und variable Kosten.','16.000 + 4.800 + 6.000 + 12.000 = 38.800 €.']
+  ]},
+  2: {title:'Ungleiche Zahlungen abzinsen',question:'Du erhältst 2.200 € in einem Jahr und 3.630 € in zwei Jahren. Der effektive Jahreszins beträgt 10 %. Berechne den Barwert der Zahlungsreihe.',steps:[
+    ['Wie hoch ist der Barwert des ersten Zuflusses?',2000,'€','Teile die Zahlung in t = 1 durch 1,10.','2.200 / 1,10 = 2.000 €.'],
+    ['Wie hoch ist der Barwert des zweiten Zuflusses?',3000,'€','Die Zahlung in t = 2 wird über zwei Perioden abgezinst.','3.630 / 1,10² = 3.000 €.'],
+    ['Was ist der gesamte Barwert?',5000,'€','Addiere die Beträge, nachdem beide auf t = 0 umgerechnet wurden.','2.000 + 3.000 = 5.000 €.']
+  ]},
+  3: {title:'Kapitalwert mit Restwert',question:'Eine Anlage kostet heute 15.000 €. Der EZÜ beträgt in beiden Jahren 8.000 €, zusätzlich fließen am Ende des zweiten Jahres 2.000 € Restwert. Der Kalkulationszins beträgt 10 %.',steps:[
+    ['Wie viel fließt insgesamt in t = 2 zu?',10000,'€','Addiere den Restwert zum EZÜ seines Zahlungsjahres.','8.000 + 2.000 = 10.000 €.'],
+    ['Wie hoch ist der Barwert der künftigen Zuflüsse?',15537.190082644628,'€','Diskontiere die 8.000 € über ein und die 10.000 € über zwei Jahre.','8.000 / 1,10 + 10.000 / 1,10² ≈ 15.537,19 €.'],
+    ['Wie hoch ist der Kapitalwert?',537.190082644628,'€','Ziehe den Einsatz in t = 0 ab.','15.537,19 − 15.000 ≈ 537,19 €. Bei diesem i ist die Investition absolut vorteilhaft.']
+  ]},
+  4: {title:'Nutzungsdauer mit passendem Restwert',question:'Anschaffung 12.000 €, EZÜ jeweils 5.500 €, Restwert bei Verkauf nach Jahr 1 von 8.800 € oder nach Jahr 2 von 5.390 €, Zins 10 %. Wähle die optimale Dauer bei einmaliger Investition.',steps:[
+    ['Wie hoch ist der Kapitalwert bei einem Jahr?',1000,'€','In t = 1 stehen 5.500 € und 8.800 € gemeinsam.','−12.000 + 14.300 / 1,10 = 1.000 €.'],
+    ['Wie hoch ist der Kapitalwert bei zwei Jahren?',2000,'€','In t = 1 steht der erste EZÜ. Den zweiten EZÜ addierst du in t = 2 zum dortigen Restwert.','−12.000 + 5.500 / 1,10 + 10.890 / 1,10² = 2.000 €.'],
+    ['Wie viele Jahre sind nach dem Kapitalwert optimal?',2,'Jahre','Vergleiche die Kapitalwerte.','Zwei Jahre liefern den höheren Kapitalwert.']
+  ]},
+  5: {title:'Zahlungsüberschuss und Zinssatz nach Steuern',question:'Ein Projekt liefert 30.000 € EZÜ vor Steuern. Steuerliche AfA 12.000 €, Satz für das Projekt 23 %. Die Alternative bringt 8 % vor Steuern bei 25 % auf ihre Erträge.',steps:[
+    ['Wie hoch ist im vereinfachten Modell die Steuerbasis des Projekts?',18000,'€','Ziehe die steuerliche AfA vom EZÜ ab.','30.000 − 12.000 = 18.000 €.'],
+    ['Wie hoch ist der EZÜ nach Steuern?',25860,'€','Berechne die Steuer auf die Steuerbasis und ziehe die Steuerzahlung vom ursprünglichen EZÜ ab.','30.000 − 18.000 × 0,23 = 25.860 €.'],
+    ['Mit welchem Nachsteuerzins diskontierst du den Nachsteuer-EZÜ?',6,'%','Verwende den Steuersatz auf die Alternativrendite.','8 % × (1 − 0,25) = 6 %.']
+  ]},
+  6: {title:'Leverage aus der Bilanz',question:'Eigenkapital 200.000 €, Fremdkapital 300.000 €, EBIT 60.000 €, Fremdkapitalzins 7 %. Berechne die Eigenkapitalrentabilität vor Steuern.',steps:[
+    ['Wie hoch ist die Gesamtkapitalrentabilität?',12,'%','Teile das EBIT durch die Summe aus Eigen- und Fremdkapital.','60.000 / 500.000 = 12 %.'],
+    ['Wie groß ist die Differenz zwischen GK-Rendite und FK-Zins?',5,'Prozentpunkte','Ziehe den Fremdkapitalzins von der GK-Rendite ab.','12 % − 7 % = 5 Prozentpunkte.'],
+    ['Wie hoch ist die Eigenkapitalrentabilität?',19.5,'%','Addiere zur GK-Rendite die Differenz multipliziert mit FK/EK.','12 + 5 × 1,5 = 19,5 %. Kontrolle: (60.000 − 21.000) / 200.000 = 19,5 %.']
+  ]},
+  7: {title:'Mittelkurs und Bezugsrecht',question:'Eine AG hat 12.000 alte Aktien zu 96 €. Sie gibt 3.000 neue Aktien zu 76 € aus. Alle Aktien haben im Modell gleiche Ansprüche.',steps:[
+    ['Wie viele alte Aktien entfallen auf eine junge Aktie?',4,'Stück','Altaktienzahl dividiert durch Neuaktienzahl.','12.000 / 3.000 = 4. Das Verhältnis lautet 4:1.'],
+    ['Wie hoch ist der theoretische Mittelkurs?',92,'€','Gewichte vier Altaktien und eine junge Aktie.','(4 × 96 + 76) / 5 = 92 €.'],
+    ['Wie hoch ist der Wert eines Bezugsrechts?',4,'€','Ziehe den Mittelkurs vom bisherigen Altkurs ab.','96 − 92 = 4 €.']
+  ]},
+  8: {title:'Skonto annualisieren',question:'Eine Rechnung über 50.000 € kann innerhalb von 10 Tagen mit 2 % Skonto oder innerhalb von 30 Tagen ohne Abzug bezahlt werden.',steps:[
+    ['Wie viele zusätzliche Tage bringt der Skontoverzicht?',20,'Tage','Ziehe die Skontofrist vom Nettoziel ab.','30 − 10 = 20 Tage.'],
+    ['Wie hoch ist die Zahlung bei Nutzung des Skontos?',49000,'€','Multipliziere den Rechnungsbetrag mit 1 minus Skontosatz.','50.000 × 0,98 = 49.000 €.'],
+    ['Wie hoch ist der Jahreszins nach der vereinfachten VO-Formel?',36,'%','Skontosatz in Prozent mal 360 geteilt durch die zusätzlichen Tage.','2 × 360 / 20 = 36 %. Die Übungsfrage verwendet die VO-Näherung.']
+  ]},
+  9: {title:'Mittlere Restlaufzeit und Damnum',question:'Ein Ratendarlehen über 100.000 € hat fünf Jahre Laufzeit, davon eines zu Beginn tilgungsfrei. Der Nominalzins beträgt 10 %, das Damnum 5 %. Danach wird jährlich gleich viel getilgt.',steps:[
+    ['Wie viele Perioden enthalten eine Tilgung?',4,'Jahre','Ziehe das tilgungsfreie Jahr von der Gesamtlaufzeit ab.','5 − 1 = 4.'],
+    ['Wie hoch ist die mittlere Restlaufzeit?',3.5,'Jahre','Zähle das freie Jahr zu (Tilgungsperioden + 1)/2 hinzu.','1 + (4 + 1) / 2 = 3,5 Jahre.'],
+    ['Wie hoch ist der Effektivzins nach der VO-Näherung?',12.03007518797,'%','Teile Nominalzins plus Damnum/mRLZ durch den Auszahlungsprozentsatz und multipliziere mit 100.','(10 + 5/3,5) / 95 × 100 ≈ 12,03 %.']
+  ]},
+  10: {title:'Leasingzahlungen vergleichen',question:'Zwei Angebote mit gleicher Leistung laufen zwei Jahre. A kostet jährlich nachschüssig 12.000 €, voll abzugsfähig bei 25 % Steuer. B verursacht laut Angabe 9.500 € Nachsteuerkosten pro Jahr. Diskontsatz nach Steuern 5 %.',steps:[
+    ['Wie viel beträgt die jährliche Steuerersparnis bei A?',3000,'€','Multipliziere die abzugsfähige Rate mit dem Steuersatz.','12.000 × 0,25 = 3.000 €.'],
+    ['Wie hoch sind die jährlichen Kosten von A nach Steuern?',9000,'€','Ziehe die Steuerersparnis von der Rate ab.','12.000 − 3.000 = 9.000 €.'],
+    ['Wie groß ist der Barwertvorteil des günstigeren Angebots?',929.705215419501,'€','Der Kostenvorteil beträgt 500 € jährlich. Diskontiere ihn über beide Jahre.','500 / 1,05 + 500 / 1,05² ≈ 929,71 €. A hat den niedrigeren Kostenbarwert.']
+  ]},
+  11: {title:'Zuweisung zur gesetzlichen Rücklage',question:'Im VO-Modell beträgt das Grundkapital 2 Mio. €, die gebundene Kapitalrücklage 120.000 € und die gesetzliche Rücklage 60.000 €. Jahresüberschuss 480.000 €, Verlustvortrag 30.000 €. Zielbindung 10 %, reguläre Zuweisung 5 %.',steps:[
+    ['Wie groß ist die Lücke zur Zielbindung?',20000,'€','Addiere die beiden bestehenden gebundenen Rücklagen und ziehe sie vom Zielbetrag ab.','200.000 − (120.000 + 60.000) = 20.000 €.'],
+    ['Wie hoch sind 5 % des um den Verlustvortrag bereinigten Jahresüberschusses?',22500,'€','Kürze den Jahresüberschuss zuerst um den Verlustvortrag.','(480.000 − 30.000) × 0,05 = 22.500 €.'],
+    ['Wie hoch ist die Mindestzuweisung?',20000,'€','Die Zuweisung braucht im Modell die Ziellücke nicht zu überschreiten.','Der kleinere Betrag aus 22.500 € und 20.000 € ist 20.000 €.']
+  ]}
+};
+
+let pathChapter=null;
+const pathTarget=3;
+const pathPracticeTarget=2;
+const passedChapter=(record,c)=>Boolean(record?.read&&record.passed.length>=pathTarget&&(!guides[c]||(record.guided>=guides[c].steps.length&&record.independent>=pathPracticeTarget)));
+const recommendedChapter=()=>chapters.findIndex((_,c)=>!passedChapter(data.path[c],c));
+function chapterPathRecord(c){
+  if(data.path[c])return data.path[c];
+  const pool=questions.map((q,id)=>({q,id})).filter(({q})=>q.c===c);
+  const items=shuffle(pool);
+  const mc=items.find(({q})=>q.k==='MC');
+  const ids=(mc?[...items.filter(x=>x!==mc).slice(0,2),mc]:items.slice(0,3)).map(x=>x.id);
+  return data.path[c]={read:false,passed:[],queue:ids,guided:0,independent:0,practice:null,lastCase:null,feedback:null,hint:false};
+}
+function activePathChapter(){
+  const next=recommendedChapter();
+  return pathChapter??(next===-1?chapters.length:next);
+}
+function examReview(e){
+  const misses=new Map();
+  e.theory.forEach((id,i)=>{const q=questions[id];if(!exact(q,e.answers['t'+i]||[]))misses.set(q.c,(misses.get(q.c)||0)+1);});
+  e.calcs.forEach(({id,record},i)=>{const c=cases.find(x=>x.id===id).c;if(!matchesNumber(readNumber(e.answers['c'+i]||''),record[1]))misses.set(c,(misses.get(c)||0)+1);});
+  return [...misses].sort((a,b)=>b[1]-a[1]);
+}
+const targetHit=s=>s.total>=34&&s.calc>=6;
+function readinessPanel(){
+  const recent=data.timedHistory.slice(-2);
+  const ready=recent.length===2&&recent.every(targetHit);
+  return `<article class="card"><p class="eyebrow">Prüfungstraining</p><h2>${ready?'Dein Übungsziel ist erreicht':'Klausurniveau überprüfen'}</h2><p>Übungsziel für diese App: in zwei aufeinanderfolgenden Zeitproben jeweils mindestens <strong>34/45 Punkte</strong>, davon mindestens <strong>6/9 beim Rechnen</strong>. Das ist ein Lernmaßstab. Die Regeln und Bestehensgrenze deines Termins stehen in Moodle.</p>
+  ${recent.length?`<ul>${recent.map(s=>`<li>${s.total}/45 Punkte · Rechnen ${s.calc}/9 · ${targetHit(s)?'Ziel erreicht':'Ziel offen'}</li>`).join('')}</ul>`:'<p class="muted">Hier erscheinen deine abgeschlossenen Zeitproben.</p>'}
+  <div class="actions">${action('Zur Probeklausur','exam','primary')}</div></article>`;
+}
+function pathHome(){
+  const c=activePathChapter();
+  const complete=chapters.filter((_,i)=>passedChapter(data.path[i],i)).length;
+  return intro('Dein Lernpfad','Arbeite vom Verständnis über geführte Rechenschritte zur selbstständigen Lösung. Wenn du ein Thema schon kannst, geh direkt zum Kapitelcheck.')+
+    `<div class="split section"><aside class="card sidenav" aria-label="Lernpfad-Kapitel"><strong>${complete} von ${chapters.length} Kapitelchecks geschafft</strong>
+    ${chapters.map((item,i)=>`<button data-path-chapter="${i}" ${c===i?'aria-current="true"':''}>${passedChapter(data.path[i],i)?'✓ ':''}${item[0]}</button>`).join('')}
+    <button data-path-chapter="${chapters.length}" ${c===chapters.length?'aria-current="true"':''}>Zeitproben und Übungsziel</button></aside>
+    <div class="stack">${c===chapters.length?readinessPanel():pathChapterPanel(c)}</div></div>`;
+}
+function pathPhase(r,c){
+  if(!r.read)return 'read';
+  if(r.passed.length<pathTarget||r.feedback?.kind==='theory')return 'theory';
+  if(guides[c]&&(r.guided<guides[c].steps.length||r.feedback?.kind==='guide'))return 'guide';
+  if(guides[c]&&(r.independent<pathPracticeTarget||r.feedback?.kind==='practice'))return 'practice';
+  return 'done';
+}
+function pathChapterPanel(c){
+  const r=chapterPathRecord(c), [name,part,slides,desc,units]=chapters[c], phase=pathPhase(r,c);
+  let body;
+  switch(phase){
+    case 'read':
+      body=`<p class="tag">Verstehen</p><p>${desc}</p><div class="stack">${units.map(([t,p,ex],i)=>`<details class="chapter-part" ${i===0?'open':''}><summary>${t}</summary><p>${p}</p><p class="inset">${ex}</p></details>`).join('')}</div>
+      <button class="primary section" data-path-action="read">Kapitelcheck starten</button>`;
+      break;
+    case 'theory':{
+      const id=r.feedback?.id??r.queue[0];
+      const q=questions[id];
+      body=`<p class="tag">Theorie · ${r.passed.length}/${pathTarget} unterschiedliche Fragen gelöst</p>
+        ${r.feedback?`<p>${q.p}</p>${theoryResult(q,r.feedback.answer)}<p class="small muted">${r.feedback.ok?'':'Diese Frage kommt erneut dran.'}</p><button class="primary" data-path-action="continue">Weiter</button>`:
+        `<form id="pathTheory">${theoryFields(q,'pathAnswer')}<button class="primary">Antwort prüfen</button><p class="small" id="pathError" role="status"></p></form>`}`;
+      break;
+    }
+    case 'guide':{
+      const g=guides[c];
+      const index=r.feedback?.index??r.guided;
+      const step=g.steps[index];
+      body=`<p class="tag">Geführt rechnen · Schritt ${index+1}/${g.steps.length}</p><h3>${g.title}</h3><p>${g.question}</p>
+        ${index?`<ul>${g.steps.slice(0,index).map(x=>`<li>${x[4]}</li>`).join('')}</ul>`:''}
+        <p><strong>${step[0]}</strong></p>
+        ${r.feedback?`<div class="feedback ${r.feedback.ok?'':'bad'}"><strong>${r.feedback.ok?'Richtig':'Rechenweg'}</strong><p>${step[4]}</p></div><button class="primary" data-path-action="continue">Weiter</button>`:
+        `<form id="pathGuide">${numericInput('pathNumber',step)}<div class="actions"><button class="primary">Zwischenergebnis prüfen</button><button type="button" class="secondary" data-path-action="hint">Hinweis</button><button type="button" class="secondary" data-path-action="showGuide">Rechenweg zeigen</button></div><p id="pathError" class="small" role="status"></p></form>${r.hint?`<p class="inset">${step[3]}</p>`:''}`}`;
+      break;
+    }
+    case 'practice':{
+      if(!r.practice)makePathPractice(r,c);
+      const {record}=r.practice;
+      body=`<p class="tag">Selbstständig rechnen · ${r.independent}/${pathPracticeTarget} Varianten im ersten Versuch richtig</p><p><strong>${record[0]}</strong></p>
+      ${r.feedback?`<div class="feedback ${r.feedback.ok?'':'bad'}"><strong>${r.feedback.ok?'Richtig':'Musterlösung'} · ${showResult(record[1],record[2])}</strong><p>${record[3]}</p></div><p class="small muted">${r.feedback.ok?'':'Die nächste Variante hat neue Zahlen. Eine gezeigte Lösung zählt als Übung.'}</p><button class="primary" data-path-action="continue">Weiter</button>`:
+      `<form id="pathPractice">${numericInput('pathNumber',record)}<div class="actions"><button class="primary">Ergebnis prüfen</button><button type="button" class="secondary" data-path-action="showPractice">Lösung zeigen</button></div><p id="pathError" class="small" role="status"></p></form>`}`;
+      break;
+    }
+    case 'done':
+      body=`<p class="tag">Kapitelcheck geschafft</p><p>Drei verschiedene Theoriefragen richtig beantwortet.${guides[c]?' Dazu zwei eigenständig gelöste Rechenvarianten.':''}</p><div class="actions"><button class="primary" data-path-chapter="${c+1}">${c+1===chapters.length?'Zum Prüfungstraining':'Nächstes Kapitel'}</button><button class="secondary" data-quiz-chapter="${c}">Mehr Theorie üben</button></div>`;
+      break;
+  }
+  return `<article class="card"><p class="eyebrow">${part==='I'?'Investition':'Finanzierung'} · Folien ${slides}</p><h2>${name}</h2>${body}</article>`;
+}
+const pathKinds={
+  1:['afa','zins','menge','rentab'],
+  2:['bw','ew','bwreihe','rente'],
+  3:['kw','ann','izf'],
+  4:['nd','ersatz'],
+  5:['ezue','nachzins','after-tax-npv'],
+  6:['lev'],
+  7:['mittel','agio','rights'],
+  8:['skonto','cash-discount-bank'],
+  9:['mrlz','ieff','dar','tilg'],
+  10:['leasing','lease-loan'],
+  11:['rueck']
+};
+function makePathPractice(r,c){
+  const pool=pathKinds[c].filter(x=>x!==r.lastCase);
+  const id=(pool.length?shuffle(pool):pathKinds[c])[0];
+  const def=cases.find(x=>x.id===id);
+  let record=def.run();
+  for(let retry=0;retry<5&&record[0]===r.lastPrompt;retry++)record=def.run();
+  r.practice={id,record};
+  r.lastCase=id;
+  r.lastPrompt=record[0];
+  save();
+}
+function repaintPath(focus){
+  save();
+  paint();
+  const target=$(focus)||$('#app article h2');
+  if(target?.tagName==='H2')target.tabIndex=-1;
+  target?.focus({preventScroll:true});
+}
+function handlePathAction(action){
+  const previous=action==='hint'?$('#pathGuide input')?.value:null;
+  const c=activePathChapter(),r=chapterPathRecord(c);
+  switch(action){
+    case 'read':r.read=true;if(!data.read.includes(c))data.read.push(c);break;
+    case 'continue':
+      if(r.feedback?.kind==='practice')r.practice=null;
+      r.feedback=null;break;
+    case 'hint':r.hint=true;break;
+    case 'showGuide':{
+      const index=r.guided++;
+      r.feedback={kind:'guide',index,ok:false};r.hint=false;break;
+    }
+    case 'showPractice':r.feedback={kind:'practice',ok:false};break;
+  }
+  repaintPath(r.feedback?'[data-path-action="continue"]':'#app article input');
+  if(previous!=null&&$('#pathGuide input'))$('#pathGuide input').value=previous;
+}
+function handlePathSubmit(form){
+  const c=activePathChapter(),r=chapterPathRecord(c);
+  if(form.id==='pathTheory'){
+    const a=checked('pathAnswer');
+    if(!a.length){$('#pathError').textContent='Wähle mindestens eine Antwort.';return;}
+    const id=r.queue.shift(), ok=exact(questions[id],a);
+    if(ok)r.passed.push(id);else r.queue.push(id);
+    r.feedback={kind:'theory',id,answer:a,ok};
+    gradeStats('q'+id,ok);
+    repaintPath('[data-path-action="continue"]');
+    return;
+  }
+  const input=form.elements.pathNumber;
+  const a=readNumber(input.value);
+  if(!Number.isFinite(a)){$('#pathError').textContent='Gib eine Zahl ein, zum Beispiel 1250,50.';return;}
+  if(form.id==='pathGuide'){
+    const index=r.guided;
+    const step=guides[c].steps[index];
+    if(!matchesNumber(a,step[1])){$('#pathError').textContent='Das Ergebnis stimmt noch nicht. Rechne erneut oder öffne den Hinweis.';return;}
+    r.guided++;r.hint=false;r.feedback={kind:'guide',index,ok:true};
+  }else{
+    const ok=matchesNumber(a,r.practice.record[1]);
+    if(ok)r.independent++;
+    r.feedback={kind:'practice',ok};
+    gradeStats('c'+r.practice.id,ok);
+  }
+  repaintPath('[data-path-action="continue"]');
+}
+
+const $=sel=>document.querySelector(sel);
+const escapeHtml=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const persistedKey='aau-if-lernstand';
+const initial={read:[],stats:{},exam:null,last:null,path:{},timedHistory:[]};
+let data;
+try { data={...initial,...JSON.parse(localStorage.getItem(persistedKey)||'{}')}; } catch { data=structuredClone(initial); }
+function save(){try{localStorage.setItem(persistedKey,JSON.stringify(data));}catch{}}
+let view='home', chapter=0, quizChapter='all', quizType='all', quizSet='all', calcId='afa', calcSet='all', currentQuiz=null,currentCalc=null, timer=null;
+const nav=[['home','Übersicht'],['path','Lernpfad'],['learn','Lernskriptum'],['quiz','Theoriequiz'],['calc','Rechentraining'],['exam','Probeklausur'],['form','Formeln'],['sources','Quellen']];
+const shuffle=items=>{const out=[...items];for(let i=out.length-1;i>0;i--){const j=random(0,i);[out[i],out[j]]=[out[j],out[i]];}return out;};
+function go(next,options={}){
+  if(next==='path')pathChapter=options.pathChapter??null;
+  if(options.chapter!==undefined)chapter=options.chapter;
+  if(options.quizChapter!==undefined){quizChapter=String(options.quizChapter);quizType='all';quizSet='all';currentQuiz=null;}
+  if(options.calcId){calcId=options.calcId;calcSet='all';currentCalc=null;}
+  if(options.quizSet){quizSet=options.quizSet;quizChapter='all';quizType='all';currentQuiz=null;}
+  if(options.calcSet){calcSet=options.calcSet;calcId='make-buy';currentCalc=null;}
+  view=next;
+  paint();
+  window.scrollTo({top:0,behavior:'instant'});
+  const title=$('#app h1');if(title){title.tabIndex=-1;title.focus({preventScroll:true});}
+}
+function paint(){
+  clearInterval(timer);
+  $('#nav').innerHTML=nav.map(([key,label])=>`<button data-go="${key}" ${view===key?'aria-current="page"':''}>${label}</button>`).join('');
+  const pages={home,path:pathHome,learn,quiz,calc,exam,form,sources};
+  $('#app').innerHTML=pages[view]();
+  if(view==='exam'&&data.exam&&!data.exam.done)startClock();
+}
+const intro=(title,desc)=>`<h1 class="page">${title}</h1><p class="lead">${desc}</p>`;
+const action=(text,target,style='secondary')=>`<button class="${style}" data-go="${target}">${text}</button>`;
+function home(){
+  const practiced=Object.values(data.stats).reduce((a,b)=>a+b[0],0);
+  const pct=data.read.length/chapters.length*100;
+  const next=recommendedChapter();
+  return `<section class="hero"><div><p class="overline">AAU Klagenfurt · VO 601.660</p><h1>Investition &amp;<br>Finanzierung</h1><p>Lerne Schritt für Schritt, rechne zuerst geführt und überprüfe dein Niveau in zwei Zeitproben.</p><div class="actions"><button class="primary" data-go="path">${next===0&&!data.path[0]?.read?'Lernpfad starten':next<0?'Übungsziel prüfen':'Im Lernpfad weiterlernen'}</button>${action('Probeklausur','exam')}</div></div><div class="plot">
+  <svg viewBox="0 0 380 205" role="img" aria-label="Schematischer Zahlungsstrom mit Auszahlung in t null und drei Rückflüssen">
+  <g stroke="#75a190" stroke-width="1" opacity=".55"><path d="M22 30H354M22 72H354M22 156H354"/><path d="M44 21V163M138 21V163M232 21V163M326 21V163"/></g><path d="M22 114H354" stroke="#baddcf" stroke-width="1.5"/>
+  <rect x="28" y="114" width="32" height="48" rx="4" fill="#faab88"/><rect x="122" y="79" width="32" height="35" rx="4" fill="#a5d19f"/><rect x="216" y="58" width="32" height="56" rx="4" fill="#bae391"/><rect x="310" y="32" width="32" height="82" rx="4" fill="#daf68e"/>
+  <g fill="#e2f1e9" text-anchor="middle" font-family="sans-serif" font-size="15"><text x="44" y="190">t₀</text><text x="138" y="190">t₁</text><text x="232" y="190">t₂</text><text x="326" y="190">t₃</text></g></svg><p>Zeitstrahl einer Investition</p></div></section>
+  <div class="grid metrics"><div class="card"><div class="metric">${data.read.length}/${chapters.length}</div><div class="metric-label">Kapitel gelernt</div><div class="progress" role="progressbar" aria-label="Kapitel gelernt" aria-valuenow="${Math.round(pct)}"><span style="width:${pct}%"></span></div></div><div class="card"><div class="metric">${practiced}</div><div class="metric-label">Übungsantworten</div></div><div class="card"><div class="metric">${data.last===null?'–':data.last+'/45'}</div><div class="metric-label">Letzte Probe</div></div></div>
+  <section class="section"><h2>Womit willst du üben?</h2><div class="grid"><article class="card"><h3>Theorie abrufen</h3><p>Wahr/Falsch und Multiple Choice zu Voraussetzungen, Merkmalen und Entscheidungskriterien.</p>${action('Theoriequiz öffnen','quiz')}</article><article class="card"><h3>Kurze Rechnungen</h3><p>Ziehe neue Zahlen zu den in Studo genannten Aufgabentypen oder trainiere alle Themen.</p>${action('Rechentraining öffnen','calc')}</article><article class="card"><h3>Klausurformat</h3><p>27 Theoriefragen, drei Rechnungen und ein optionaler 45-Minuten-Timer.</p>${action('Probeklausur öffnen','exam')}</article></div></section>`;
+}
+function learn(){
+  const [name,part,slides,desc,units]=chapters[chapter];
+  return intro('Lernskriptum','Vom Investitionsbegriff bis zur Finanzierung aus Abschreibungen. Jedes Kapitel verweist auf die zugehörigen Moodle-Folien.')+`<div class="split section"><aside class="card sidenav" aria-label="Kapitel"><strong>Investition</strong>${chapters.map((c,i)=>`${i===6?'<strong>Finanzierung</strong>':''}<button data-chapter="${i}" ${i===chapter?'aria-current="true"':''}>${data.read.includes(i)?'✓ ':''}${c[0]}</button>`).join('')}</aside><article class="card"><p class="eyebrow">${part==='I'?'Investition':'Finanzierung'} · Folien ${slides}</p><h2>${name}</h2><p class="muted">${desc}</p>${units.map(([t,p,ex])=>`<div class="chapter-part"><h3>${t}</h3><p>${p}</p><p class="inset">${ex}</p></div>`).join('')}<div class="actions section"><button class="primary" data-read="${chapter}">${data.read.includes(chapter)?'Gelernt ✓ · zurücksetzen':'Als gelernt markieren'}</button><button class="secondary" data-quiz-chapter="${chapter}">Kapitelquiz</button>${cases.some(x=>x.c===chapter)?`<button class="secondary" data-calc-id="${cases.find(x=>x.c===chapter).id}">Rechenaufgabe</button>`:''}</div><p class="section small"><a href="${links[part]}" target="_blank" rel="noopener">Moodle-Foliensatz öffnen</a></p></article></div>`;
+}
+function options(items,value){return items.map(([id,label])=>`<option value="${id}" ${String(id)===String(value)?'selected':''}>${label}</option>`).join('');}
+function theoryFields(q,name,answer=[],disabled=false){
+  return `<fieldset ${disabled?'disabled':''}><legend>${q.p}</legend>${q.k==='MC'?'<p class="small muted">Wähle alle richtigen Aussagen.</p>':''}${q.o.map((o,i)=>`<label class="choice"><input name="${name}" type="${q.k==='MC'?'checkbox':'radio'}" value="${i}" ${answer.includes(i)?'checked':''}>${o}</label>`).join('')}</fieldset>`;
+}
+function exact(q,answer){return answer.length===q.a.length&&q.a.every(x=>answer.includes(x));}
+function theoryResult(q,answer){const ok=exact(q,answer);return `<div class="feedback ${ok?'':'bad'}"><strong>${ok?'Richtig':answer.length?'Noch einmal ansehen':'Unbeantwortet'}</strong><p>Lösung: ${q.a.map(x=>q.o[x]).join(' · ')}</p><p>${q.e}</p></div>`;}
+function gradeStats(key,ok){const [n,y]=data.stats[key]||[0,0];data.stats[key]=[n+1,y+Number(ok)];save();}
+function chooseQuiz(){
+  const pool=questions.map((q,id)=>({q,id})).filter(({q,id})=>(quizSet==='all'||id>=studyDriveQuestionStart)&&(quizChapter==='all'||q.c===Number(quizChapter))&&(quizType==='all'||q.k===quizType));
+  const other=pool.filter(x=>x.id!==currentQuiz?.id);
+  const candidates=other.length?other:pool;
+  return candidates.length?{...candidates[random(0,candidates.length-1)],answer:null}:null;
+}
+function quiz(){
+  if(!currentQuiz)currentQuiz=chooseQuiz();
+  const q=currentQuiz?.q;
+  return intro('Theoriequiz','Achte besonders auf Wörter wie „immer“, „bei gleicher Laufzeit“ oder „jeweils am Periodenende“.')+`<div class="toolbar"><label>Kapitel<select id="quizChapter">${options([['all','Alle Kapitel'],...chapters.map((x,i)=>[i,x[0]])],quizChapter)}</select></label><label>Fragetyp<select id="quizType">${options([['all','Alle Fragetypen'],['W/F','Wahr/Falsch'],['MC','Multiple Choice']],quizType)}</select></label><label>Übungssatz<select id="quizSet">${options([['all','Alle Fragen'],['studydrive','StudyDrive-Abgleich']],quizSet)}</select></label></div>${q?`<article class="card"><span class="tag">${chapters[q.c][0]}</span><span class="tag">${q.k}</span><form id="quizForm">${theoryFields(q,'theory',currentQuiz.answer||[],currentQuiz.answer!==null)}<div class="actions">${currentQuiz.answer===null?'<button class="primary">Antwort prüfen</button>':''}<button type="button" class="secondary" data-do="nextQuiz">Neue Frage</button><button type="button" class="secondary" data-chapter="${q.c}">Kapitel lesen</button></div><p id="quizError" class="small" role="status"></p></form>${currentQuiz.answer!==null?theoryResult(q,currentQuiz.answer):''}</article>`:'<div class="notice">Für diese Kombination gibt es keine Frage. Wähle einen anderen Fragetyp.</div>'}`;
+}
+function readNumber(raw){
+  let s=String(raw).trim().replace(/\s/g,'').replace(/−/g,'-');
+  if(s.includes(',')){s=s.replace(/\./g,'').replace(',','.');}
+  else if(/^[+-]?\d{1,3}(\.\d{3})+$/.test(s)){s=s.replace(/\./g,'');}
+  return /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(s)?Number(s):NaN;
+}
+const matchesNumber=(a,b)=>Number.isFinite(a)&&Math.abs(a-b)<=0.0050001;
+const showResult=(n,unit)=>unit==='€'?euro(n):unit==='%'?percent(n):fmt(n,(Number.isInteger(n)?0:2))+' '+unit;
+function numericInput(name,record,answer='',disabled=false){
+  return `<label class="numeric"><span>Dein Ergebnis</span><input type="text" name="${name}" inputmode="decimal" autocomplete="off" value="${escapeHtml(answer)}" ${disabled?'disabled':''}> <span>${record[2]}</span></label>`;
+}
+function calc(){
+  const pool=cases.filter(x=>calcSet==='all'||(calcSet==='studo'?x.reported:isStudyDriveCase(x)));
+  if(!pool.some(x=>x.id===calcId))calcId=pool[0].id;
+  const def=pool.find(x=>x.id===calcId);
+  if(!currentCalc||currentCalc.id!==calcId)currentCalc={id:calcId,record:def.run(),answer:null,reveal:false};
+  const {record,answer,reveal}=currentCalc;
+  const [prompt,value,unit,steps]=record;
+  return intro('Rechentraining','Jede Aufgabe hat variierende Zahlen. Runde erst am Ende auf zwei Nachkommastellen, sofern die Aufgabe keine ganze Zahl ergibt. Gib Prozentwerte als Zahl ein, zum Beispiel 8,25.')+`<div class="toolbar"><label>Auswahl<select id="calcSet">${options([['all','Alle Aufgabentypen'],['studo','In Studo genannt'],['studydrive','StudyDrive-Abgleich']],calcSet)}</select></label><label>Aufgabentyp<select id="calcId">${options(pool.map(x=>[x.id,x.title]),calcId)}</select></label></div><article class="card">${def.reported?'<span class="tag rep">In Studo genannt</span>':''}<h2>${def.title}</h2><p>${prompt}</p><form id="calcForm">${numericInput('calc',record,answer||'',answer!==null||reveal)}<div class="actions">${answer===null&&!reveal?'<button class="primary">Ergebnis prüfen</button><button type="button" class="secondary" data-do="reveal">Lösung zeigen</button>':''}<button type="button" class="secondary" data-do="nextCalc">Neue Zahlen</button><button type="button" class="secondary" data-chapter="${def.c}">Kapitel lesen</button></div><p id="calcError" class="small" role="status"></p></form>${answer!==null||reveal?`<div class="feedback ${answer!==null&&!matchesNumber(readNumber(answer),value)?'bad':''}"><strong>${reveal?'Musterlösung':matchesNumber(readNumber(answer),value)?'Richtig':'Noch einmal ansehen'} · ${showResult(value,unit)}</strong><p>${steps}</p></div>`:''}</article>`;
+}
+function makeExam(timed){
+  const indexed=questions.map((q,id)=>({q,id}));
+  const tf=part=>shuffle(indexed.filter(({q})=>q.k==='W/F'&&(q.c<6)===part)).slice(0,12);
+  const mc=shuffle(indexed.filter(({q})=>q.k==='MC'));
+  const first=mc.find(({q})=>q.c<6);
+  const second=mc.find(({q})=>q.c>=6);
+  const third=mc.find(item=>item!==first&&item!==second);
+  const theory=shuffle([...tf(true),...tf(false),first,second,third]).map(({id})=>id);
+  const investment=shuffle(cases.filter(x=>x.reported&&x.c<6))[0];
+  const finance=shuffle(cases.filter(x=>x.reported&&x.c>=6))[0];
+  const extra=shuffle(cases.filter(x=>x.id!==investment.id&&x.id!==finance.id&&x.reported))[0];
+  return {theory,calcs:shuffle([investment,finance,extra]).map(x=>({id:x.id,record:x.run()})),answers:{},until:timed?Date.now()+45*60000:null,done:false};
+}
+function submitExam(){
+  if(!data.exam||data.exam.done)return;
+  const e=data.exam;
+  e.done=true;
+  const scores=score(e);
+  data.last=scores.theory+scores.calc;
+  if(e.until)data.timedHistory.push({total:data.last,calc:scores.calc});
+  save();
+  go('exam');
+}
+function score(e){
+  const theory=e.theory.reduce((sum,id,i)=>{const q=questions[id];return sum+(exact(q,e.answers['t'+i]||[])?(q.k==='MC'?4:1):0);},0);
+  const calc=e.calcs.reduce((sum,x,i)=>sum+(matchesNumber(readNumber(e.answers['c'+i]||''),x.record[1])?3:0),0);
+  return {theory,calc};
+}
+function answered(key){
+  const value=data.exam.answers[key];
+  return Array.isArray(value)?value.length>0:Boolean(value?.trim());
+}
+function exam(){
+  const e=data.exam;
+  const heading=intro('Probeklausur','Eigenständig erstellte Übungsfragen im dokumentierten VO-Format. 24 Wahr/Falsch-Fragen, 3 Multiple-Choice-Fragen und 3 kurze Rechnungen.');
+  if(!e)return heading+`<div class="grid two section"><article class="card"><h2>Simulation starten</h2><p>Die Auswertung erscheint nach der Abgabe. Bei einer Zeitprobe endet der Versuch nach 45 Minuten. Angefangene Versuche werden lokal gespeichert.</p><div class="actions"><button class="primary" data-do="timed">45 Minuten starten</button><button class="secondary" data-do="untimed">Ohne Timer starten</button></div></article><article class="card"><h2>Punkte in der Übung</h2><p>Wahr/Falsch zählt je 1 Punkt, Multiple Choice mit exakt richtiger Auswahl je 4 Punkte und jede Rechnung 3 Punkte. Dauer und Gesamtzahl orientieren sich an Studo-Berichten. Die Verteilung ist für diese Simulation gewählt.</p>${action('Prüfungsquellen ansehen','sources')}</article></div>`;
+  const result=score(e);
+  const misses=e.done?examReview(e):[];
+  const review=misses.length?`<div class="section"><h3>Diese Kapitel zuerst wiederholen</h3><div class="actions">${misses.slice(0,4).map(([c,count])=>`<button class="secondary" data-quiz-chapter="${c}">${chapters[c][0]} · ${count}</button>`).join('')}</div></div>`:'';
+  const status=e.done?`<article class="card"><div class="eyebrow">Auswertung</div><h2>${result.theory+result.calc} von 45 Punkten</h2><p>Theorie ${result.theory}/36 · Rechnen ${result.calc}/9. Unten findest du für jede Frage die Lösung und das passende Kapitel.</p><div class="actions"><button class="primary" data-do="resetExam">Neue Probeklausur vorbereiten</button><button class="secondary" data-path-chapter="${chapters.length}">Übungsziel prüfen</button></div>${review}</article>`:`<div class="examstatus"><span id="exam-count"></span><span class="clock" id="clock">${e.until?'45:00':'Ohne Timer'}</span><a class="small" href="${links.formula}" target="_blank" rel="noopener">Moodle-Formelblatt</a><button class="primary" data-do="finish">Abgeben</button></div><details class="card"><summary>Zu einer Aufgabe springen</summary><div class="map" id="examMap">${[...e.theory.map((_,i)=>'t'+i),...e.calcs.map((_,i)=>'c'+i)].map((key,i)=>`<a href="#exam-${key}" aria-label="Aufgabe ${i+1}" class="${answered(key)?'filled':''}">${i+1}</a>`).join('')}</div></details>`;
+  return heading+status+`<div class="stack section">${e.theory.map((id,i)=>{const q=questions[id];const a=e.answers['t'+i]||[];return `<article class="card examcard" id="exam-t${i}"><span class="tag">${i+1} · ${q.k} · ${q.k==='MC'?4:1} P</span>${theoryFields(q,'t'+i,a,e.done)}${e.done?theoryResult(q,a)+`<button class="secondary" data-chapter="${q.c}">Kapitel lesen</button>`:''}</article>`;}).join('')}${e.calcs.map(({id,record},i)=>{const a=e.answers['c'+i]||'';return `<article class="card examcard" id="exam-c${i}"><span class="tag">${e.theory.length+i+1} · Rechnung · 3 P</span><p><strong>${record[0]}</strong></p>${numericInput('c'+i,record,a,e.done)}${e.done?`<div class="feedback ${matchesNumber(readNumber(a),record[1])?'':'bad'}"><strong>${matchesNumber(readNumber(a),record[1])?'Richtig':a.trim()?'Noch einmal ansehen':'Unbeantwortet'} · ${showResult(record[1],record[2])}</strong><p>${record[3]}</p></div><button class="secondary" data-calc-id="${id}">Ähnliche Rechnung üben</button>`:''}</article>`;}).join('')}</div>${e.done?'':'<div class="section"><button class="primary" data-do="finish">Klausur abgeben</button></div>'}`;
+}
+function refreshExam(key){
+  const list=[...data.exam.theory.map((_,i)=>'t'+i),...data.exam.calcs.map((_,i)=>'c'+i)];
+  $('#exam-count').textContent=list.filter(answered).length+' von '+list.length+' beantwortet';
+  if(key){const link=$('#examMap a[href="#exam-'+key+'"]');link?.classList.toggle('filled',answered(key));}
+}
+function startClock(){
+  refreshExam();
+  if(!data.exam.until)return;
+  function tick(){
+    const remaining=Math.max(0,Math.ceil((data.exam.until-Date.now())/1000));
+    const clock=$('#clock');
+    clock.textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0');
+    clock.classList.toggle('low',remaining<300);
+    if(!remaining)submitExam();
+  }
+  timer=setInterval(tick,250);
+  tick();
+}
+const formulaCards=[
+ [1,'AfA und kalkulatorische Zinsen','AfA = (AW−RW)/n · kalk. Zins = (AW+RW)/2 × i','Das Minus gehört zur Abschreibung, das Plus zur Kapitalbindung.'],
+ [1,'Kritische Menge','x* = (Fixkosten B−Fixkosten A)/(variable Stückkosten A−variable Stückkosten B)','Der Schnittpunkt ergibt sich aus den gesamten Kostenfunktionen.'],
+ [1,'Statische Kennzahlen','G = E−K · r = (G+Zins)/Ø Kapital · Amort. = (AW−RW)/(G+AfA)','Rentabilität ggf. mit 100 multiplizieren.'],
+ [2,'Unterjährige Verzinsung','i_eff = (1+j/m)ᵐ−1','j ist der Nominaljahreszins und m die Zahl der Zinsgutschriften pro Jahr.'],
+ [2,'Einzelzahlung','EW = BW × (1+i)ⁿ · BW = EW/(1+i)ⁿ','Abzinsen bei einem früheren Bewertungsstichtag.'],
+ [2,'Nachschüssige Rente','BW = R × [1−(1+i)⁻ⁿ]/i · EW = R × [(1+i)ⁿ−1]/i','Vorschüssig kommt der Faktor (1+i) dazu.'],
+ [2,'Wachsende und ewige Rente','BW = R₁/(i−g) × [1−((1+g)/(1+i))ⁿ] · ewig: R₁/(i−g)','Bei i=g gilt für endliche Renten n × R₁/(1+i).'],
+ [3,'Kapitalwert und Annuität','KW = −A₀ + Σ EZÜₜ/(1+i)ᵗ · A = KW × i/[1−(1+i)⁻ⁿ]','Bei Excel NBW wird t = 0 separat addiert.'],
+ [3,'IZF-Interpolation','r ≈ i₁ + KW₁ × (i₂−i₁)/(KW₁−KW₂)','Versuchszinsen mit Kapitalwerten unterschiedlichen Vorzeichens wählen.'],
+ [4,'Investitionskette','KW_Kette = KW_Grund + KW_Folge,max/(1+i)ⁿ · bei unendlich identischem Ersatz: A/i','Der Folge-KW ist zunächst am Start der Folgeinvestition bewertet.'],
+ [5,'Nachsteuergrößen','EZÜ_nach = EZÜ_vor − (EZÜ_vor−AfA) × s · i_nach = i_vor × (1−s_Alt)','Steuersätze für Projekt und Alternative können verschieden sein.'],
+ [6,'Leverage','r_EK = r_GK + (r_GK−i_FK) × FK/EK','Für die Richtung des Effekts zählt der Spread.'],
+ [7,'Kapitalerhöhung','M = (aK_alt+bK_neu)/(a+b) · B = K_alt−M · Agio = n_neu × (K_neu−Nennbetrag)','Zuerst Alt-/Neuverhältnis bzw. Stückzahlen klären.'],
+ [8,'Skonto laut Folien','p (%) ≈ s (%) × 360/(Nettoziel−Skontofrist)','Zinsbasis und Konvention stehen in der Aufgabe.'],
+ [9,'Restlaufzeit und Effektivzins','mRLZ = t_frei + (t_Tilgung+1)/2 · i_eff (%) ≈ (i_nom+d/mRLZ)/(100−d) × 100','Für gleich hohe Tilgungen und Zinssätze/Damnum in Prozent gemäß VO.'],
+ [9,'Darlehensannuität','A = K₀ × i/[1−(1+i)⁻ⁿ] · Tilgung = A−Zinsen · Zinsen = Anfangsschuld × i','Excel: =RMZ(Zins;Laufzeit;−Darlehensbetrag).'],
+ [11,'Gesetzliche Rücklage im VO-Modell','Zuweisung = min(positive Ziellücke, 5 % × positiver bereinigter JÜ)','Gebundene Kapitalrücklagen und gesetzliche Rücklagen zählen zum vorhandenen Betrag.']
+];
+function renderFormulaCards(query=''){
+  const norm=s=>s.toLocaleLowerCase('de-AT').normalize('NFD').replace(/\p{Diacritic}/gu,'');
+  const hits=formulaCards.filter(([c,t,f,h])=>norm([chapters[c][0],t,f,h].join(' ')).includes(norm(query.trim())));
+  return hits.length?hits.map(([c,title,f,h])=>`<details class="card"><summary>${title}</summary><div class="formula">${f}</div><p>${h}</p><button class="secondary" data-chapter="${c}">Kapitel lesen</button></details>`).join(''):'<p>Keine Formel zu diesem Suchbegriff gefunden.</p>';
+}
+function form(){
+  return intro('Formeln auf Abruf','Öffne eine Karte, nachdem du die Formel aus dem Kopf aufgesagt hast. Die Karten enthalten auch Beziehungen aus den Foliensätzen, die auf dem offiziellen Formelblatt fehlen.')+`<div class="toolbar"><label>Formeln durchsuchen<input type="search" id="formulaSearch" placeholder="z. B. Skonto oder Damnum"></label></div><div id="formulaCards">${renderFormulaCards()}</div><p class="section"><a href="${links.formula}" target="_blank" rel="noopener">Offizielle Moodle-Formelsammlung öffnen</a></p>`;
+}
+function sources(){
+  return intro('Quellen und Prüfungsformat','Die Moodle-Angaben beziehen sich auf die VO 601.660 im SS 2026. Hinweise aus früheren Studo-Terminen helfen bei der Vorbereitung.')+`<div class="grid two section"><article class="card sources"><p class="eyebrow">Offiziell · Moodle</p><h2>Klausur und Foliensätze</h2><p>Digital in Präsenz. Wahr/Falsch, Multiple Choice und drei Rechnungen. Laut Klausurinformation stehen der verlinkte Online-Rechner, Excel und die verlinkte Formelsammlung zur Verfügung. Schreibpapier für Nebenrechnungen wird abgegeben. Ein eigener Taschenrechner ist laut Moodle unzulässig.</p><ul class="source-list"><li><a href="${links.exam}" target="_blank" rel="noopener">Klausurinformationen, Folien 2, 5 und 6</a></li><li><a href="${links.I}" target="_blank" rel="noopener">Foliensatz Investitionsrechnung, 95 Folien</a></li><li><a href="${links.F}" target="_blank" rel="noopener">Foliensatz Finanzierung, 96 Folien</a></li><li><a href="${links.formula}" target="_blank" rel="noopener">Offizielle Formelsammlung, 1 Seite</a></li><li><a href="${links.course}" target="_blank" rel="noopener">Moodle-Kurs 601.660</a></li></ul><p>Die Klausurinfo nennt außerdem die empfohlene Literatur und mündlich besprochene LV-Inhalte. Das Skriptum deckt die Themenblöcke der beiden Foliensätze ab. Zusätzliche mündliche Inhalte und das Lehrbuch konnten nur berücksichtigt werden, soweit sie aus dem gesichteten Material hervorgehen.</p></article>
+  <article class="card sources"><p class="eyebrow">Erfahrungsberichte · Studo</p><h2>Was Studierende berichtet haben</h2><ul class="source-list">
+  <li><strong>11. November und 10. Dezember 2024.</strong> Genannt wurden Prämissen, Investitionsarten und statische/dynamische Verfahren. Die Rechnungen umfassten je nach Person z. B. Effektivverzinsung, Barwert, Annuitätendarlehen, kalkulatorische AfA, Mittelkurs und EZÜ nach Steuern.</li>
+  <li><strong>April und Mai 2025.</strong> Berichte nennen unterschiedliche Aufgaben selbst am gleichen Termin. Beispiele sind Endwert, Barwert, Skonto, Annuität, mittlere Restlaufzeit und Nachsteuerzins.</li>
+  <li><strong>November und Dezember 2025.</strong> Berichtet wurden rund 30 kurze Aufgaben, darunter drei Rechnungen. Genannt wurden AfA, Effektivverzinsung und der Einmalbetrag für eine jährliche Zahlungsreihe. Ein Thread nennt 45 Minuten und 45 Punkte.</li>
+  <li><strong>Jänner, April und November 2026.</strong> Berichte nennen kurze Skonto- und Barwertrechnungen, mittlere Restlaufzeit, AfA und Endwert. Mehrere Beiträge raten, Formeln aus den Foliensätzen zu üben. Zur Theorie wurden auch die Kriterien statischer Verfahren genannt.</li></ul>
+  <p>Die Schwierigkeits- und Bestehensangaben widersprechen sich. Prüfe Zeit, Regeln und Punkte für deinen konkreten Termin in Moodle. Die App verwendet 45 Minuten und 45 Punkte als Übungseinstellungen.</p></article></div>
+  <article class="card section sources"><p class="eyebrow">Übungsunterlagen · StudyDrive</p><h2>Fragen und Aufgaben aus dem Quellenabgleich</h2><ul class="source-list">
+  <li><strong>AAU-Übungsfragensammlung.</strong> Kurze Theoriefragen zu Verfahrensmerkmalen, Factoring, Lieferantenkredit und Finanzierungsformen. Als Rechenthemen nennt sie zusätzlich Rentabilität, Leverage, Kapitalerhöhung und Ratendarlehen. Der Upload ist als Übungsfragensammlung verfasst. <a href="${studyDriveLinks.questions}" target="_blank" rel="noopener">IF-Fragen.pdf</a></li>
+  <li><strong>Aufgabensammlung von Dr. Sibylle Grechenig, SS 2026.</strong> Mehrstufiges Training unter anderem zu Kostenvergleich mit Fremdbezug, Kapitalwert nach Steuern, Bezugsrecht, Skonto versus Kontokorrent, Darlehen und Leasing versus Kredit. <a href="${studyDriveLinks.tasks}" target="_blank" rel="noopener">Investitions- und Finanzierungsaufgaben SS 2026</a></li>
+  <li><strong>AAU-Kursklausuren.</strong> Die Deckblätter nennen den Kurs und jeweils 90 Punkte. Die Fälle eignen sich als vertiefende Rechenpraxis. Für den Ablauf der VO-Simulation maßgeblich sind die Moodle-Klausurinfo und die Studo-Berichte zur VO. <a href="${studyDriveLinks.courseExam2024}" target="_blank" rel="noopener">Kursklausur SS 2024</a> · <a href="${studyDriveLinks.courseExam2022}" target="_blank" rel="noopener">Kursklausur SS 2022</a></li>
+  <li><strong>Salzburger Vergleichsmaterial.</strong> Die Vorschau nennt die Uni Salzburg und enthält vor allem Wahr/Falsch-Aussagen. Die Herkunft der Fragen und ihre Lösungshinweise sind als studentischer Upload ungeprüft. <a href="${studyDriveLinks.salzburg}" target="_blank" rel="noopener">Klausurfragen I&amp;F Vorlesung</a></li></ul>
+  <div class="actions"><button class="primary" data-quiz-set="studydrive">Theorie dazu üben</button><button class="secondary" data-calc-set="studydrive">Rechnungen dazu üben</button></div></article>`;
+}
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go);});
+$('#app').addEventListener('click',e=>{
+  const b=e.target.closest('button');
+  if(!b)return;
+  if(b.dataset.go){go(b.dataset.go);return;}
+  if(b.dataset.pathChapter!==undefined){go('path',{pathChapter:Number(b.dataset.pathChapter)});return;}
+  if(b.dataset.pathAction){handlePathAction(b.dataset.pathAction);return;}
+  if(b.dataset.chapter!==undefined){go('learn',{chapter:Number(b.dataset.chapter)});return;}
+  if(b.dataset.quizChapter!==undefined){go('quiz',{quizChapter:b.dataset.quizChapter});return;}
+  if(b.dataset.calcId){go('calc',{calcId:b.dataset.calcId});return;}
+  if(b.dataset.calcSet){go('calc',{calcSet:b.dataset.calcSet});return;}
+  if(b.dataset.quizSet){go('quiz',{quizSet:b.dataset.quizSet});return;}
+  if(b.dataset.read!==undefined){
+    const c=Number(b.dataset.read);
+    data.read=data.read.includes(c)?data.read.filter(x=>x!==c):[...data.read,c];
+    save();b.textContent=data.read.includes(c)?'Gelernt ✓ · zurücksetzen':'Als gelernt markieren';
+    $('.sidenav [aria-current]').textContent=(data.read.includes(c)?'✓ ':'')+chapters[c][0];
+    return;
+  }
+  switch(b.dataset.do){
+    case 'nextQuiz':currentQuiz=chooseQuiz();paint();$('#quizForm input')?.focus();break;
+    case 'nextCalc':currentCalc=null;paint();$('#calcForm input')?.focus();break;
+    case 'reveal':currentCalc.reveal=true;paint();$('[data-do="nextCalc"]')?.focus();break;
+    case 'timed':
+    case 'untimed':data.exam=makeExam(b.dataset.do==='timed');save();go('exam');break;
+    case 'finish':{
+      const missing=30-Object.keys(data.exam.answers).filter(answered).length;
+      if(!missing||window.confirm('Du hast noch '+missing+' offene Aufgaben. Jetzt abgeben?'))submitExam();
+      break;
+    }
+    case 'resetExam':data.exam=null;save();go('exam');break;
+  }
+});
+function checked(name){return Array.from(document.querySelectorAll('input[name="'+name+'"]:checked'),x=>Number(x.value));}
+$('#app').addEventListener('change',e=>{
+  const {id,value,name,type}=e.target;
+  if(['quizChapter','quizType','quizSet'].includes(id)){if(id==='quizChapter')quizChapter=value;else if(id==='quizType')quizType=value;else quizSet=value;currentQuiz=null;paint();$('#'+id).focus();}
+  if(id==='calcSet'||id==='calcId'){if(id==='calcSet')calcSet=value;else calcId=value;currentCalc=null;paint();$('#'+id).focus();}
+  if(view==='exam'&&!data.exam.done&&name&&['radio','checkbox'].includes(type)){data.exam.answers[name]=checked(name);save();refreshExam(name);}
+});
+$('#app').addEventListener('input',e=>{
+  const {id,name,value}=e.target;
+  if(id==='formulaSearch')$('#formulaCards').innerHTML=renderFormulaCards(value);
+  if(view==='exam'&&!data.exam.done&&/^c\d+$/.test(name)){data.exam.answers[name]=value;save();refreshExam(name);}
+});
+$('#app').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(['pathTheory','pathGuide','pathPractice'].includes(e.target.id)){handlePathSubmit(e.target);return;}
+  if(e.target.id==='quizForm'&&currentQuiz.answer===null){
+    const a=checked('theory');
+    if(!a.length){$('#quizError').textContent='Wähle mindestens eine Antwort.';return;}
+    currentQuiz.answer=a;gradeStats('q'+currentQuiz.id,exact(currentQuiz.q,a));paint();$('[data-do="nextQuiz"]')?.focus();
+  }
+  if(e.target.id==='calcForm'&&currentCalc.answer===null&&!currentCalc.reveal){
+    const a=e.target.elements.calc.value;
+    if(!Number.isFinite(readNumber(a))){$('#calcError').textContent='Gib eine Zahl ein, zum Beispiel 1250,50.';return;}
+    currentCalc.answer=a;gradeStats('c'+calcId,matchesNumber(readNumber(a),currentCalc.record[1]));paint();$('[data-do="nextCalc"]')?.focus();
+  }
+});
+paint();
+
+</script>
+</body></html>
