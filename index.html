@@ -25,11 +25,17 @@ summary{cursor:pointer;font-weight:720}details+details{margin-top:9px}details[op
 @media(max-width:630px){.bound{width:calc(100% - 24px)}.bar{display:block}.brand{margin-bottom:6px}nav{margin-left:-3px}main{padding-top:18px}.hero{grid-template-columns:1fr;padding:25px;border-radius:18px}.plot{max-width:320px}.grid,.grid.two,.split{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.metrics .card{padding:10px}.metric{font-size:1.5rem}.metric-label{font-size:.79rem;line-height:1.25}.card{padding:16px}.examstatus{top:104px}.examcard{scroll-margin-top:173px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
+<link rel="stylesheet" href="lernen.css">
 </head>
 <body>
 <header class="header"><div class="bound bar"><div class="brand"><span class="mark" aria-hidden="true">I/F</span>VO-Lernskriptum</div><nav id="nav" aria-label="Hauptnavigation"></nav></div></header>
 <main id="app" class="bound"></main>
-<footer class="foot"><div class="bound">AAU Klagenfurt · VO 601.660 · Grundlage Moodle SS 2026 · Studo · StudyDrive</div></footer>
+<footer class="foot"><div class="bound">AAU Klagenfurt · VO 601.660 · Grundlage Moodle SS 2026 (Foliensätze, Formelsammlung, Klausurinfos) · KS-Unterlagen &amp; Klausur 15.01.2026 · Studo · StudyDrive</div></footer>
+<script src="lernen-engine.js"></script>
+<script src="lernen-inhalte.js"></script>
+<script src="lernen-praxis.js"></script>
+<script src="vo-fragen.js"></script>
+<script src="vo-klausur.js"></script>
 <script>
 const links = {
  course:'https://moodle.aau.at/course/view.php?id=45370',
@@ -610,6 +616,9 @@ additionalChapterQuestions.forEach(([chapter,group,item])=>{
   items.push(item);
   coverageQuestionIds[chapter].push(addCoverageQuestion(chapter,topic,item));
 });
+// VO-Folienfragen (vo-fragen.js) kommen ans Ende, damit bestehende IDs gleich bleiben.
+const voQuestionStart=questions.length;
+VO_FRAGEN.forEach(x=>questions.push(typeof x[2]==='boolean'?T(x[0],x[1],x[2],x[3]):M(x[0],x[1],x[2],x[3],x[4])));
 chapters[0][4].push(['Weitere Investitionsentscheidungen','Eine Nutzungsdauerentscheidung fragt nach der wirtschaftlich sinnvollen Nutzungszeit. Die Ersatzentscheidung fragt nach dem besten Austauschzeitpunkt. Die Programmentscheidung wählt ein Bündel, häufig bei fixer Investitionssumme.','Finanzinvestitionen können spekulativ oder anlageorientiert sein. Realinvestitionen lassen sich in materielle Güter und immaterielle Potenziale unterteilen. Zu den Anlässen zählen auch Sicherung, Umstellung, Ergänzung, Großreparatur und Überholung.']);
 chapters[1][4].push(['Kritik und Einsatzgrenzen','Das Kostenverfahren lässt die Erlösseite und die Verzinsung relativ zum eingesetzten Kapital als Ergebnisgröße offen. Beim Gewinnverfahren erschwert die Zurechnung gemeinsamer Erlöse die Schätzung. Beim Rentabilitätsvergleich von Rationalisierungsmaßnahmen kann die Kostenersparnis den Gewinn als Ausgangspunkt ersetzen.','Bei einem Fremdbezug setzt du den Fremdpreis je Stück mal Menge gegen die gesamten Kosten der Eigenfertigung. Wenn variable Jahreskosten für Vollauslastung angegeben sind, teile durch die Kapazität und multipliziere mit der geplanten Menge.']);
 chapters[3][4].push(['Kalkulationszins und Interpretation','Der Kalkulationszins ist die risikoangemessene geforderte Mindestverzinsung der Investition. Die VO unterstellt für dynamische Grundmodelle sichere Zahlungsreihen am Periodenende, Wiederanlage und einen vollkommenen Kapitalmarkt. Der IZF setzt in seiner klassischen Interpretation die Wiederanlage freier Mittel zum internen Zins voraus.','Kapitalwert steht für Totalerfolg, Annuität für äquivalenten Periodenerfolg, IZF für den prozentualen Renditemaßstab. Bei unterschiedlichen Laufzeiten kann sich die Rangfolge von Annuität und Kapitalwert unterscheiden.']);
@@ -679,6 +688,29 @@ const guides = {
   ]}
 };
 
+// Rechentypen aus dem Tutoriumsblatt „Formeln zum Lernen auf einen Überblick“ (Studo, November 2026).
+cases.push(
+ task(1,'rational-rent','Rentabilität einer Rationalisierungsinvestition',false,()=>{
+  const a=random(8,20)*10000,r=random(0,4)*5000,s=random(9,30)*1000;
+  return [`Eine neue Anlage kostet ${euro(a)} und hat einen Restwert von ${euro(r)}. Sie spart jährlich ${euro(s)} Kosten gegenüber der alten Anlage. Berechne die Rentabilität in Prozent.`,s/((a+r)/2)*100,'%',`Ø Kapitaleinsatz = (${euro(a)} + ${euro(r)}) ÷ 2 = ${euro((a+r)/2)}. Rentabilität = Kostenersparnis ÷ Ø Kapitaleinsatz × 100.`];
+ }),
+ task(4,'chain-once','Investitionskette mit einer identischen Wiederholung',false,()=>{
+  const g=random(8,30)*1000,f=random(10,35)*1000,n=random(3,6),i=random(4,10);
+  return [`Die Grundinvestition läuft ${n} Jahre und hat einen Kapitalwert von ${euro(g)}. Danach wird einmal identisch reinvestiert. Der maximale Kapitalwert der Folgeinvestition beträgt, bewertet zu ihrem Start, ${euro(f)}. Kalkulationszins ${i} %. Wie hoch ist der Kapitalwert der Kette in t = 0?`,g+f/(1+i/100)**n,'€',`KW_Kette = KW_Grund + KW_Folge × (1 + i)⁻ⁿ = ${euro(g)} + ${euro(f)} ÷ ${fmt(1+i/100,2)}^${n}.`];
+ }),
+ task(6,'ek-rent','Eigenkapitalrentabilität aus dem Ergebnis vor Steuern',false,()=>{
+  const ebt=random(4,15)*10000,e0=random(30,70)*10000,e1=e0+random(-4,10)*10000,avg=(e0+e1)/2;
+  return [`Ergebnis vor Steuern ${euro(ebt)}. Eigenkapital am Jahresanfang ${euro(e0)}, am Jahresende ${euro(e1)}. Wie hoch ist die EK-Rentabilität in Prozent?`,ebt/avg*100,'%',`Ø EK = (${euro(e0)} + ${euro(e1)}) ÷ 2 = ${euro(avg)}. EK-Rentabilität = ${euro(ebt)} ÷ ${euro(avg)} × 100.`];
+ }),
+ task(6,'gk-rent','Gesamtkapitalrentabilität',false,()=>{
+  const ebt=random(4,15)*10000,z=random(2,8)*5000,g0=random(80,160)*10000,g1=g0+random(-5,15)*10000,avg=(g0+g1)/2;
+  return [`Ergebnis vor Steuern ${euro(ebt)}, Fremdkapitalzinsen ${euro(z)}. Gesamtkapital am Jahresanfang ${euro(g0)}, am Jahresende ${euro(g1)}. Wie hoch ist die GK-Rentabilität in Prozent?`,(ebt+z)/avg*100,'%',`Ø GK = ${euro(avg)}. GK-Rentabilität = (EBT + FK-Zinsen) ÷ Ø GK × 100 = (${euro(ebt)} + ${euro(z)}) ÷ ${euro(avg)} × 100.`];
+ }),
+ task(7,'issue-proceeds','Mittelzufluss junger Aktien: Nennwert oder Ausgabekurs?',false,()=>{
+  const old=random(4,20)*100000,nw=[1,5,10,20,50][random(0,4)],p=random(1,5)*5,k=nw*(random(12,30)/10),n=old*p/100/nw;
+  return [`Grundkapital ${euro(old)}, Nennwert je Aktie ${euro(nw)}. Das Grundkapital wird um ${p} % erhöht. Die jungen Aktien werden zu ${euro(k)} ausgegeben. Wie hoch ist der Mittelzufluss?`,n*k,'€',`Anzahl junger Aktien = Erhöhung ${euro(old*p/100)} ÷ Nennwert ${euro(nw)} = ${fmt(n,0)} Stück. Mittelzufluss = Anzahl × Ausgabekurs = ${fmt(n,0)} × ${euro(k)}. Das Agio ${euro(n*(k-nw))} fließt in die Kapitalrücklage.`];
+ })
+);
 let pathChapter=null;
 const chapterCases=chapters.map((_,c)=>cases.filter(task=>task.c===c).sort((a,b)=>Number(b.reported)-Number(a.reported)));
 const missingTheory=(r,c)=>coverageQuestionIds[c].filter(id=>!r.passed.includes(id));
@@ -712,8 +744,10 @@ function activePathChapter(){
   const next=recommendedChapter();
   return pathChapter??(next===-1?chapters.length:next);
 }
+const examKeys=e=>[...e.theory.map((_,i)=>'t'+i),...(e.special||[]).map((_,k)=>'s'+k),...e.calcs.map((_,i)=>'c'+i)];
 function examReview(e){
   const misses=new Map();
+  (e.special||[]).forEach((s,k)=>{if(voSpecialPoints(s,e.answers['s'+k])<3){const c=voSpecialChapter(s);misses.set(c,(misses.get(c)||0)+1);}});
   e.theory.forEach((id,i)=>{const q=questions[id];if(!exact(q,e.answers['t'+i]||[]))misses.set(q.c,(misses.get(q.c)||0)+1);});
   e.calcs.forEach(({id,record},i)=>{const c=cases.find(x=>x.id===id).c;if(!matchesNumber(readNumber(e.answers['c'+i]||''),record[1]))misses.set(c,(misses.get(c)||0)+1);});
   return [...misses].sort((a,b)=>b[1]-a[1]);
@@ -864,7 +898,7 @@ let data;
 try { data={...initial,...JSON.parse(localStorage.getItem(persistedKey)||'{}')}; } catch { data=structuredClone(initial); }
 function save(){try{localStorage.setItem(persistedKey,JSON.stringify(data));}catch{}}
 let view='home', chapter=0, quizChapter='all', quizType='all', quizSet='all', calcId='afa', calcSet='all', currentQuiz=null,currentCalc=null, timer=null;
-const nav=[['home','Übersicht'],['path','Lernpfad'],['learn','Lernskriptum'],['quiz','Theoriequiz'],['calc','Rechentraining'],['exam','Probeklausur'],['form','Formeln'],['sources','Quellen']];
+const nav=[['home','Übersicht'],['vo','VO-Klausur'],['lessons','Lektionen'],['praxis','Praxis'],['path','Lernpfad'],['learn','Lernskriptum'],['quiz','Theoriequiz'],['calc','Rechentraining'],['exam','Probeklausur'],['form','Formeln'],['sources','Quellen']];
 const shuffle=items=>{const out=[...items];for(let i=out.length-1;i>0;i--){const j=random(0,i);[out[i],out[j]]=[out[j],out[i]];}return out;};
 function go(next,options={}){
   if(next==='path')pathChapter=options.pathChapter??null;
@@ -880,8 +914,9 @@ function go(next,options={}){
 }
 function paint(){
   clearInterval(timer);
-  $('#nav').innerHTML=nav.map(([key,label])=>`<button data-go="${key}" ${view===key?'aria-current="page"':''}>${label}</button>`).join('');
-  const pages={home,path:pathHome,learn,quiz,calc,exam,form,sources};
+  const navView=view==='lesson'?(lxDef()?.kind==='praxis'?'praxis':'lessons'):view;
+  $('#nav').innerHTML=nav.map(([key,label])=>`<button data-go="${key}" ${navView===key?'aria-current="page"':''}>${label}</button>`).join('');
+  const pages={home,vo:voPage,lessons:lessonsPage,praxis:praxisPage,lesson:lessonPlayer,path:pathHome,learn,quiz,calc,exam,form,sources};
   $('#app').innerHTML=pages[view]();
   if(view==='exam'&&data.exam&&!data.exam.done)startClock();
 }
@@ -891,13 +926,15 @@ function home(){
   const practiced=Object.values(data.stats).reduce((a,b)=>a+b[0],0);
   const pct=data.read.length/chapters.length*100;
   const next=recommendedChapter();
-  return `<section class="hero"><div><p class="overline">AAU Klagenfurt · VO 601.660</p><h1>Investition &amp;<br>Finanzierung</h1><p>Lerne Schritt für Schritt, rechne zuerst geführt und überprüfe dein Niveau in zwei Zeitproben.</p><div class="actions"><button class="primary" data-go="path">${next===0&&!data.path[0]?.read?'Lernpfad starten':next<0?'Übungsziel prüfen':'Im Lernpfad weiterlernen'}</button>${action('Probeklausur','exam')}</div></div><div class="plot">
+  return `<section class="hero"><div><p class="overline">AAU Klagenfurt · VO 601.660</p><h1>Investition &amp;<br>Finanzierung</h1><p>Lerne Schritt für Schritt, rechne zuerst geführt und überprüfe dein Niveau in zwei Zeitproben.</p><div class="actions"><button class="primary" data-go="lessons">${Object.keys(lxStore().done).length?'Lektionen fortsetzen':'Mit Lektion 1 starten'}</button>${action('Praxis-Sessions','praxis')}${action('Probeklausur','exam')}</div></div><div class="plot">
   <svg viewBox="0 0 380 205" role="img" aria-label="Schematischer Zahlungsstrom mit Auszahlung in t null und drei Rückflüssen">
   <g stroke="#75a190" stroke-width="1" opacity=".55"><path d="M22 30H354M22 72H354M22 156H354"/><path d="M44 21V163M138 21V163M232 21V163M326 21V163"/></g><path d="M22 114H354" stroke="#baddcf" stroke-width="1.5"/>
   <rect x="28" y="114" width="32" height="48" rx="4" fill="#faab88"/><rect x="122" y="79" width="32" height="35" rx="4" fill="#a5d19f"/><rect x="216" y="58" width="32" height="56" rx="4" fill="#bae391"/><rect x="310" y="32" width="32" height="82" rx="4" fill="#daf68e"/>
   <g fill="#e2f1e9" text-anchor="middle" font-family="sans-serif" font-size="15"><text x="44" y="190">t₀</text><text x="138" y="190">t₁</text><text x="232" y="190">t₂</text><text x="326" y="190">t₃</text></g></svg><p>Zeitstrahl einer Investition</p></div></section>
   <div class="grid metrics"><div class="card"><div class="metric">${data.read.length}/${chapters.length}</div><div class="metric-label">Kapitel gelernt</div><div class="progress" role="progressbar" aria-label="Kapitel gelernt" aria-valuenow="${Math.round(pct)}"><span style="width:${pct}%"></span></div></div><div class="card"><div class="metric">${practiced}</div><div class="metric-label">Übungsantworten</div></div><div class="card"><div class="metric">${data.last===null?'–':data.last+'/45'}</div><div class="metric-label">Letzte Probe</div></div></div>
-  <section class="section"><h2>Womit willst du üben?</h2><div class="grid"><article class="card"><h3>Theorie abrufen</h3><p>${questions.length} Fragen zu Voraussetzungen, Merkmalen, Entscheidungskriterien und typischen Klausurfallen.</p>${action('Theoriequiz öffnen','quiz')}</article><article class="card"><h3>Kurze Rechnungen</h3><p>${cases.length} Aufgabentypen mit wechselnden Zahlen, darunter die in Studo berichteten Rechnungen.</p>${action('Rechentraining öffnen','calc')}</article><article class="card"><h3>Klausurformat</h3><p>27 Theoriefragen, drei Rechnungen und ein optionaler 45-Minuten-Timer.</p>${action('Probeklausur öffnen','exam')}</article></div></section>`;
+  <section class="section"><h2>Neu: interaktiv lernen</h2><div class="grid two"><article class="card"><p class="eyebrow">${LESSONS.length} Lektionen · 12 interaktive Grafiken</p><h3>Theorie zum Ausprobieren</h3><p>Kurze Schritte, Erklärungen in Alltagssprache und Schieberegler für Kapitalwert, Leverage, Tilgungspläne und mehr. Nach jedem Gedanken folgt eine Frage mit sofortigem Feedback.</p>${action('Zu den Lektionen','lessons','primary')}</article><article class="card"><p class="eyebrow">${PRAXIS.length} Sessions · Klausur 15.01.2026</p><h3>Echte Klausuraufgaben, geführt</h3><p>Alle sieben Rechenbeispiele der KS-Klausur vom Jänner 2026 und Kursbeispiel 19, zerlegt in Teilschritte mit Tipps und Musterlösung.</p>${action('Zu den Praxis-Sessions','praxis','primary')}</article></div></section>
+  <section class="section"><article class="card vo-teaser"><div><p class="eyebrow">Neu · VO-Klausur 601.660</p><h2>Gezielt auf die Vorlesungsprüfung</h2><p>Positiv ab 25 von 45 Punkten. Rund 36 Punkte sind Theorie. Trainiere die Aufgabentypen aus den Studo-Berichten: Blitzrunde, Zuordnen, Formel anklicken, Formel-Recall und eine Fehlerkiste, die deine Fehler wiederholt.</p></div><div class="actions"><button class="primary" data-go="vo">VO-Cockpit öffnen</button>${voDue().length?`<button class="secondary" data-go="vo">${voDue().length} Karten fällig</button>`:''}</div></article></section>
+  <section class="section"><h2>Womit willst du üben?</h2><div class="grid"><article class="card"><h3>Theorie abrufen</h3><p>${questions.length} Fragen zu Voraussetzungen, Merkmalen, Entscheidungskriterien und typischen Klausurfallen.</p>${action('Theoriequiz öffnen','quiz')}</article><article class="card"><h3>Kurze Rechnungen</h3><p>${cases.length} Aufgabentypen mit wechselnden Zahlen, darunter die in Studo berichteten Rechnungen.</p>${action('Rechentraining öffnen','calc')}</article><article class="card"><h3>Klausurformat</h3><p>27 Wahr/Falsch-Fragen, Zuordnung, Formel, MC und drei Rechnungen. Optional mit 45-Minuten-Timer.</p>${action('Probeklausur öffnen','exam')}</article></div></section>`;
 }
 function learn(){
   const [name,part,slides,desc,units]=chapters[chapter];
@@ -909,9 +946,9 @@ function theoryFields(q,name,answer=[],disabled=false){
 }
 function exact(q,answer){return answer.length===q.a.length&&q.a.every(x=>answer.includes(x));}
 function theoryResult(q,answer){const ok=exact(q,answer);return `<div class="feedback ${ok?'':'bad'}"><strong>${ok?'Richtig':answer.length?'Noch einmal ansehen':'Unbeantwortet'}</strong><p>Lösung: ${q.a.map(x=>q.o[x]).join(' · ')}</p><p>${q.e}</p></div>`;}
-function gradeStats(key,ok){const [n,y]=data.stats[key]||[0,0];data.stats[key]=[n+1,y+Number(ok)];save();}
+function gradeStats(key,ok){const [n,y]=data.stats[key]||[0,0];data.stats[key]=[n+1,y+Number(ok)];voBoxUpdate(key,ok);save();}
 function chooseQuiz(){
-  const pool=questions.map((q,id)=>({q,id})).filter(({q,id})=>(quizSet==='all'||(quizSet==='studydrive'?id>=studyDriveQuestionStart&&id<coverageQuestionStart:id>=coverageQuestionStart))&&(quizChapter==='all'||q.c===Number(quizChapter))&&(quizType==='all'||q.k===quizType));
+  const pool=questions.map((q,id)=>({q,id})).filter(({q,id})=>(quizSet==='all'||(quizSet==='studydrive'?id>=studyDriveQuestionStart&&id<coverageQuestionStart:quizSet==='vo'?id>=voQuestionStart:id>=coverageQuestionStart&&id<voQuestionStart))&&(quizChapter==='all'||q.c===Number(quizChapter))&&(quizType==='all'||q.k===quizType));
   const other=pool.filter(x=>x.id!==currentQuiz?.id);
   const candidates=other.length?other:pool;
   return candidates.length?{...candidates[random(0,candidates.length-1)],answer:null}:null;
@@ -919,7 +956,7 @@ function chooseQuiz(){
 function quiz(){
   if(!currentQuiz)currentQuiz=chooseQuiz();
   const q=currentQuiz?.q;
-  return intro('Theoriequiz','Achte besonders auf Wörter wie „immer“, „bei gleicher Laufzeit“ oder „jeweils am Periodenende“.')+`<div class="toolbar"><label>Kapitel<select id="quizChapter">${options([['all','Alle Kapitel'],...chapters.map((x,i)=>[i,x[0]])],quizChapter)}</select></label><label>Fragetyp<select id="quizType">${options([['all','Alle Fragetypen'],['W/F','Wahr/Falsch'],['MC','Multiple Choice']],quizType)}</select></label><label>Übungssatz<select id="quizSet">${options([['all','Alle Fragen'],['studydrive','StudyDrive-Abgleich'],['coverage','Erweiterte Kapitelchecks']],quizSet)}</select></label></div>${q?`<article class="card"><span class="tag">${chapters[q.c][0]}</span><span class="tag">${q.k}</span><form id="quizForm">${theoryFields(q,'theory',currentQuiz.answer||[],currentQuiz.answer!==null)}<div class="actions">${currentQuiz.answer===null?'<button class="primary">Antwort prüfen</button>':''}<button type="button" class="secondary" data-do="nextQuiz">Neue Frage</button><button type="button" class="secondary" data-chapter="${q.c}">Kapitel lesen</button></div><p id="quizError" class="small" role="status"></p></form>${currentQuiz.answer!==null?theoryResult(q,currentQuiz.answer):''}</article>`:'<div class="notice">Für diese Kombination gibt es keine Frage. Wähle einen anderen Fragetyp.</div>'}`;
+  return intro('Theoriequiz','Achte besonders auf Wörter wie „immer“, „bei gleicher Laufzeit“ oder „jeweils am Periodenende“.')+`<div class="toolbar"><label>Kapitel<select id="quizChapter">${options([['all','Alle Kapitel'],...chapters.map((x,i)=>[i,x[0]])],quizChapter)}</select></label><label>Fragetyp<select id="quizType">${options([['all','Alle Fragetypen'],['W/F','Wahr/Falsch'],['MC','Multiple Choice']],quizType)}</select></label><label>Übungssatz<select id="quizSet">${options([['all','Alle Fragen'],['vo','VO-Folienfragen'],['studydrive','StudyDrive-Abgleich'],['coverage','Erweiterte Kapitelchecks']],quizSet)}</select></label></div>${q?`<article class="card"><span class="tag">${chapters[q.c][0]}</span><span class="tag">${q.k}</span><form id="quizForm">${theoryFields(q,'theory',currentQuiz.answer||[],currentQuiz.answer!==null)}<div class="actions">${currentQuiz.answer===null?'<button class="primary">Antwort prüfen</button>':''}<button type="button" class="secondary" data-do="nextQuiz">Neue Frage</button><button type="button" class="secondary" data-chapter="${q.c}">Kapitel lesen</button></div><p id="quizError" class="small" role="status"></p></form>${currentQuiz.answer!==null?theoryResult(q,currentQuiz.answer):''}</article>`:'<div class="notice">Für diese Kombination gibt es keine Frage. Wähle einen anderen Fragetyp.</div>'}`;
 }
 function readNumber(raw){
   let s=String(raw).trim().replace(/\s/g,'').replace(/−/g,'-');
@@ -946,22 +983,21 @@ function makeExam(timed){
   const tf=part=>{
     const pool=shuffle(indexed.filter(({q})=>q.k==='W/F'&&(q.c<6)===part));
     const perChapter=chapters.flatMap((_,c)=>(c<6)===part?[pool.find(({q})=>q.c===c)]:[]);
-    return [...perChapter,...pool.filter(item=>!perChapter.includes(item)).slice(0,6)];
+    return [...perChapter,...pool.filter(item=>!perChapter.includes(item)).slice(0,part?7:8)];
   };
-  const mc=shuffle(indexed.filter(({q})=>q.k==='MC'));
-  const first=mc.find(({q})=>q.c<6);
-  const second=mc.find(({q})=>q.c>=6);
-  const third=mc.find(item=>item!==first&&item!==second);
-  const theory=shuffle([...tf(true),...tf(false),first,second,third]).map(({id})=>id);
+  // VO-Format laut Studo (Juni 2026): Rest Wahr/Falsch, je eine Zuordnung, Formel und MC zu 3 P, drei Rechnungen zu 3 P.
+  const theory=shuffle([...tf(true),...tf(false)]).map(({id})=>id);
   const investment=shuffle(cases.filter(x=>x.reported&&x.c<6))[0];
   const finance=shuffle(cases.filter(x=>x.reported&&x.c>=6))[0];
   const extra=shuffle(cases.filter(x=>x.id!==investment.id&&x.id!==finance.id&&x.reported))[0];
-  return {theory,calcs:shuffle([investment,finance,extra]).map(x=>({id:x.id,record:x.run()})),answers:{},until:timed?Date.now()+45*60000:null,done:false};
+  return {v:2,theory,special:voExamSpecials(),calcs:shuffle([investment,finance,extra]).map(x=>({id:x.id,record:x.run()})),answers:{},until:timed?Date.now()+45*60000:null,done:false};
 }
 function submitExam(){
   if(!data.exam||data.exam.done)return;
   const e=data.exam;
   e.done=true;
+  e.theory.forEach((id,i)=>gradeStats('q'+id,exact(questions[id],e.answers['t'+i]||[])));
+  (e.special||[]).forEach((s,k)=>{const full=voSpecialPoints(s,e.answers['s'+k])===3;gradeStats(s.t==='match'?'m'+s.i:s.t==='formula'?'f'+s.i:'q'+s.id,full);});
   const scores=score(e);
   data.last=scores.theory+scores.calc;
   if(e.until)data.timedHistory.push({total:data.last,calc:scores.calc});
@@ -969,26 +1005,27 @@ function submitExam(){
   go('exam');
 }
 function score(e){
-  const theory=e.theory.reduce((sum,id,i)=>{const q=questions[id];return sum+(exact(q,e.answers['t'+i]||[])?(q.k==='MC'?4:1):0);},0);
+  const special=(e.special||[]).reduce((sum,s,k)=>sum+voSpecialPoints(s,e.answers['s'+k]),0);
+  const theory=Math.round((special+e.theory.reduce((sum,id,i)=>{const q=questions[id];return sum+(exact(q,e.answers['t'+i]||[])?(q.k==='MC'?4:1):0);},0))*10)/10;
   const calc=e.calcs.reduce((sum,x,i)=>sum+(matchesNumber(readNumber(e.answers['c'+i]||''),x.record[1])?3:0),0);
   return {theory,calc};
 }
 function answered(key){
   const value=data.exam.answers[key];
-  return Array.isArray(value)?value.length>0:Boolean(value?.trim());
+  return Array.isArray(value)?value.some(x=>x>=0):Boolean(value?.trim());
 }
 function exam(){
   const e=data.exam;
-  const heading=intro('Probeklausur','Eigenständig erstellte Übungsfragen im dokumentierten VO-Format. 24 Wahr/Falsch-Fragen, 3 Multiple-Choice-Fragen und 3 kurze Rechnungen.');
-  if(!e)return heading+`<div class="grid two section"><article class="card"><h2>Simulation starten</h2><p>Die Auswertung erscheint nach der Abgabe. Bei einer Zeitprobe endet der Versuch nach 45 Minuten. Angefangene Versuche werden lokal gespeichert.</p><div class="actions"><button class="primary" data-do="timed">45 Minuten starten</button><button class="secondary" data-do="untimed">Ohne Timer starten</button></div></article><article class="card"><h2>Punkte in der Übung</h2><p>Wahr/Falsch zählt je 1 Punkt, Multiple Choice mit exakt richtiger Auswahl je 4 Punkte und jede Rechnung 3 Punkte. Dauer und Gesamtzahl orientieren sich an Studo-Berichten. Die Verteilung ist für diese Simulation gewählt.</p>${action('Prüfungsquellen ansehen','sources')}</article></div>`;
+  const heading=intro('Probeklausur','Eigenständig erstellte Übungsfragen im VO-Format laut Studo-Berichten 2026: 27 Wahr/Falsch-Fragen, je eine Zuordnungs-, Formel- und Multiple-Choice-Aufgabe und 3 kurze Rechnungen. Positiv ab 25 von 45 Punkten.');
+  if(!e)return heading+`<div class="grid two section"><article class="card"><h2>Simulation starten</h2><p>Die Auswertung erscheint nach der Abgabe. Bei einer Zeitprobe endet der Versuch nach 45 Minuten. Angefangene Versuche werden lokal gespeichert.</p><div class="actions"><button class="primary" data-do="timed">45 Minuten starten</button><button class="secondary" data-do="untimed">Ohne Timer starten</button></div></article><article class="card"><h2>Punkte in der Übung</h2><p>Wahr/Falsch zählt je 1 Punkt. Zuordnung, „Formel anklicken“ und Multiple Choice zählen je 3 Punkte, die Zuordnung anteilig pro richtiger Zeile. Jede Rechnung zählt 3 Punkte. So hat ein Bericht vom Juni 2026 die VO-Klausur beschrieben. Rechne mit Excel oder dem Rechner am Laptop, nicht mit einem eigenen Taschenrechner.</p>${action('Prüfungsquellen ansehen','sources')}</article></div>`;
   const result=score(e);
   const misses=e.done?examReview(e):[];
   const review=misses.length?`<div class="section"><h3>Diese Kapitel zuerst wiederholen</h3><div class="actions">${misses.slice(0,4).map(([c,count])=>`<button class="secondary" data-quiz-chapter="${c}">${chapters[c][0]} · ${count}</button>`).join('')}</div></div>`:'';
-  const status=e.done?`<article class="card"><div class="eyebrow">Auswertung</div><h2>${result.theory+result.calc} von 45 Punkten</h2><p>Theorie ${result.theory}/36 · Rechnen ${result.calc}/9. Unten findest du für jede Frage die Lösung und das passende Kapitel.</p><div class="actions"><button class="primary" data-do="resetExam">Neue Probeklausur vorbereiten</button><button class="secondary" data-path-chapter="${chapters.length}">Übungsziel prüfen</button></div>${review}</article>`:`<div class="examstatus"><span id="exam-count"></span><span class="clock" id="clock">${e.until?'45:00':'Ohne Timer'}</span><a class="small" href="${links.formula}" target="_blank" rel="noopener">Moodle-Formelblatt</a><button class="primary" data-do="finish">Abgeben</button></div><details class="card"><summary>Zu einer Aufgabe springen</summary><div class="map" id="examMap">${[...e.theory.map((_,i)=>'t'+i),...e.calcs.map((_,i)=>'c'+i)].map((key,i)=>`<a href="#exam-${key}" aria-label="Aufgabe ${i+1}" class="${answered(key)?'filled':''}">${i+1}</a>`).join('')}</div></details>`;
-  return heading+status+`<div class="stack section">${e.theory.map((id,i)=>{const q=questions[id];const a=e.answers['t'+i]||[];return `<article class="card examcard" id="exam-t${i}"><span class="tag">${i+1} · ${q.k} · ${q.k==='MC'?4:1} P</span>${theoryFields(q,'t'+i,a,e.done)}${e.done?theoryResult(q,a)+`<button class="secondary" data-chapter="${q.c}">Kapitel lesen</button>`:''}</article>`;}).join('')}${e.calcs.map(({id,record},i)=>{const a=e.answers['c'+i]||'';return `<article class="card examcard" id="exam-c${i}"><span class="tag">${e.theory.length+i+1} · Rechnung · 3 P</span><p><strong>${record[0]}</strong></p>${numericInput('c'+i,record,a,e.done)}${e.done?`<div class="feedback ${matchesNumber(readNumber(a),record[1])?'':'bad'}"><strong>${matchesNumber(readNumber(a),record[1])?'Richtig':a.trim()?'Noch einmal ansehen':'Unbeantwortet'} · ${showResult(record[1],record[2])}</strong><p>${record[3]}</p></div><button class="secondary" data-calc-id="${id}">Ähnliche Rechnung üben</button>`:''}</article>`;}).join('')}</div>${e.done?'':'<div class="section"><button class="primary" data-do="finish">Klausur abgeben</button></div>'}`;
+  const status=e.done?`<article class="card"><div class="eyebrow">Auswertung</div><h2>${voPts(result.theory+result.calc)} von 45 Punkten · ${result.theory+result.calc>=25?'positiv':'negativ'}</h2><p>Theorie ${voPts(result.theory)}/36 · Rechnen ${result.calc}/9 · Grenze 25 Punkte. Unten findest du für jede Frage die Lösung und das passende Kapitel.</p><div class="actions"><button class="primary" data-do="resetExam">Neue Probeklausur vorbereiten</button><button class="secondary" data-path-chapter="${chapters.length}">Übungsziel prüfen</button></div>${review}</article>`:`<div class="examstatus"><span id="exam-count"></span><span class="clock" id="clock">${e.until?'45:00':'Ohne Timer'}</span><a class="small" href="${links.formula}" target="_blank" rel="noopener">Moodle-Formelblatt</a><button class="primary" data-do="finish">Abgeben</button></div><details class="card"><summary>Zu einer Aufgabe springen</summary><div class="map" id="examMap">${examKeys(e).map((key,i)=>`<a href="#exam-${key}" aria-label="Aufgabe ${i+1}" class="${answered(key)?'filled':''}">${i+1}</a>`).join('')}</div></details>`;
+  return heading+status+`<div class="stack section">${e.theory.map((id,i)=>{const q=questions[id];const a=e.answers['t'+i]||[];return `<article class="card examcard" id="exam-t${i}"><span class="tag">${i+1} · ${q.k} · ${q.k==='MC'?4:1} P</span>${theoryFields(q,'t'+i,a,e.done)}${e.done?theoryResult(q,a)+`<button class="secondary" data-chapter="${q.c}">Kapitel lesen</button>`:''}</article>`;}).join('')}${(e.special||[]).map((s,k)=>voSpecialCard(s,k,e.theory.length+k+1,e)).join('')}${e.calcs.map(({id,record},i)=>{const a=e.answers['c'+i]||'';return `<article class="card examcard" id="exam-c${i}"><span class="tag">${e.theory.length+(e.special||[]).length+i+1} · Rechnung · 3 P</span><p><strong>${record[0]}</strong></p>${numericInput('c'+i,record,a,e.done)}${e.done?`<div class="feedback ${matchesNumber(readNumber(a),record[1])?'':'bad'}"><strong>${matchesNumber(readNumber(a),record[1])?'Richtig':a.trim()?'Noch einmal ansehen':'Unbeantwortet'} · ${showResult(record[1],record[2])}</strong><p>${record[3]}</p></div><button class="secondary" data-calc-id="${id}">Ähnliche Rechnung üben</button>`:''}</article>`;}).join('')}</div>${e.done?'':'<div class="section"><button class="primary" data-do="finish">Klausur abgeben</button></div>'}`;
 }
 function refreshExam(key){
-  const list=[...data.exam.theory.map((_,i)=>'t'+i),...data.exam.calcs.map((_,i)=>'c'+i)];
+  const list=examKeys(data.exam);
   $('#exam-count').textContent=list.filter(answered).length+' von '+list.length+' beantwortet';
   if(key){const link=$('#examMap a[href="#exam-'+key+'"]');link?.classList.toggle('filled',answered(key));}
 }
@@ -1018,7 +1055,10 @@ const formulaCards=[
  [4,'Investitionskette','KW_Kette = KW_Grund + KW_Folge,max/(1+i)ⁿ · bei unendlich identischem Ersatz: A/i','Der Folge-KW ist zunächst am Start der Folgeinvestition bewertet.'],
  [5,'Nachsteuergrößen','EZÜ_nach = EZÜ_vor − (EZÜ_vor−AfA) × s · i_nach = i_vor × (1−s_Alt)','Steuersätze für Projekt und Alternative können verschieden sein.'],
  [6,'Leverage','r_EK = r_GK + (r_GK−i_FK) × FK/EK','Für die Richtung des Effekts zählt der Spread.'],
+ [6,'EK- und GK-Rentabilität (Tutorium)','r_EK = Ergebnis vor Steuern / Ø EK × 100 · r_GK = (EBT + FK-Zinsen) / Ø GK × 100','Das Gesamtkapital verdient auch die FK-Zinsen, deshalb werden sie addiert.'],
+ [1,'Rentabilität bei Rationalisierung','r = Kostenersparnis / Ø Kapitaleinsatz × 100','Die Kostenersparnis ersetzt den Gewinn.'],
  [7,'Kapitalerhöhung','M = (aK_alt+bK_neu)/(a+b) · B = K_alt−M · Agio = n_neu × (K_neu−Nennbetrag)','Zuerst Alt-/Neuverhältnis bzw. Stückzahlen klären.'],
+ [7,'Bezugsverhältnis und junge Aktien','BV = Anzahl alt / Anzahl neu · Anzahl neu = Erhöhung Grundkapital / Nennwert · Zufluss = Anzahl neu × Ausgabekurs','Nennwert für die Stückzahl, Ausgabekurs für das Geld.'],
  [8,'Skonto laut Folien','p (%) ≈ s (%) × 360/(Nettoziel−Skontofrist)','Zinsbasis und Konvention stehen in der Aufgabe.'],
  [9,'Restlaufzeit und Effektivzins','mRLZ = t_frei + (t_Tilgung+1)/2 · i_eff (%) ≈ (i_nom+d/mRLZ)/(100−d) × 100','Für gleich hohe Tilgungen und Zinssätze/Damnum in Prozent gemäß VO.'],
  [9,'Darlehensannuität','A = K₀ × i/[1−(1+i)⁻ⁿ] · Tilgung = A−Zinsen · Zinsen = Anfangsschuld × i','Excel: =RMZ(Zins;Laufzeit;−Darlehensbetrag).'],
@@ -1038,6 +1078,8 @@ function sources(){
   <li><strong>11. November und 10. Dezember 2024.</strong> Genannt wurden Prämissen, Investitionsarten und statische/dynamische Verfahren. Die Rechnungen umfassten je nach Person z. B. Effektivverzinsung, Barwert, Annuitätendarlehen, kalkulatorische AfA, Mittelkurs und EZÜ nach Steuern.</li>
   <li><strong>April und Mai 2025.</strong> Berichte nennen unterschiedliche Aufgaben selbst am gleichen Termin. Beispiele sind Endwert, Barwert, Skonto, Annuität, mittlere Restlaufzeit und Nachsteuerzins.</li>
   <li><strong>November und Dezember 2025.</strong> Berichtet wurden rund 30 kurze Aufgaben, darunter drei Rechnungen. Genannt wurden AfA, Effektivverzinsung und der Einmalbetrag für eine jährliche Zahlungsreihe. Ein Thread nennt 45 Minuten und 45 Punkte.</li>
+  <li><strong>April bis Juni 2026 (VO-Kanal).</strong> „Das Meiste sind Wahr/Falsch-Fragen, es kommen aber auch 2–4 kurze Rechenbeispiele.“ Im Juni: 3 Rechnungen zu je 3 Punkten, dreimal Zuordnungen und Formeln anklicken, der Rest Wahr/Falsch. Positiv ab 25 von 45 Punkten. Kein eigener Taschenrechner, nur Excel oder der Rechner am Laptop. Die Rechnungen brauchen oft Formeln, die nicht in der Formelsammlung stehen. Genannt wurden kalkulatorische Zinsen (April) und Mittelkurs (Mai). Die Theorie wird laut Antworten anspruchsvoll geprüft. Notenschnitt am 16.04.2026: 3,44 bei 32 Noten.</li>
+  <li><strong>November 2026 (VO-Kanal).</strong> Notenschnitt 3,46 bei 96 Noten. Das Tutorium teilte das Blatt „Formeln zum Lernen auf einen Überblick“. Alle Formeln daraus sind im VO-Cockpit unter Formel-Recall abfragbar. Hinweise aus dem Wiki: Fragen sehr genau lesen, Theorie zählt mehr als Rechnen, und es kommen auch Inhalte vor, die nicht wörtlich auf den Folien stehen.</li>
   <li><strong>Jänner, April und November 2026.</strong> Berichte nennen kurze Skonto- und Barwertrechnungen, mittlere Restlaufzeit, AfA und Endwert. Mehrere Beiträge raten, Formeln aus den Foliensätzen zu üben. Zur Theorie wurden auch die Kriterien statischer Verfahren genannt.</li></ul>
   <p>Im Lernpfad verteilen sich die Kapitelchecks auf alle Themenblöcke. Die Stoffübersicht je Kapitel zeigt die Theorieblöcke und jeden Rechentyp zum Abhaken.</p><p>Die Schwierigkeits- und Bestehensangaben widersprechen sich. Prüfe Zeit, Regeln und Punkte für deinen konkreten Termin in Moodle. Die App verwendet 45 Minuten und 45 Punkte als Übungseinstellungen.</p></article></div>
   <article class="card section"><h2>Vertiefende Moodle-Kursaufgaben</h2><p>Die fünf Kursblätter mit 28 Beispielen ergänzen die Vorlesung. Das Rechentraining greift daraus auch längere Varianten auf: verschobene Renten, Ersatz von Zahlungsreihen, gestaffelte Investitionen, Schlusszahlungen nach Steuern, Stimmrechtsverwässerung, Skonto bei vorbelastetem Kreditrahmen und mehrperiodige Finanzierungsfälle.</p><div class="actions"><button class="secondary" data-calc-set="kurs">Kursaufgaben üben</button><a href="https://moodle.aau.at/pluginfile.php/1997123/mod_resource/content/1/Einheit%203.pdf" target="_blank" rel="noopener">Einheit 3 in Moodle öffnen</a></div></article>
@@ -1053,6 +1095,7 @@ $('#app').addEventListener('click',e=>{
   const b=e.target.closest('button');
   if(!b)return;
   if(b.dataset.go){go(b.dataset.go);return;}
+  if(b.dataset.vo!==undefined||b.dataset.voTf!==undefined||b.dataset.voPick!==undefined){voClick(b);return;}
   if(b.dataset.pathChapter!==undefined){go('path',{pathChapter:Number(b.dataset.pathChapter)});return;}
   if(b.dataset.pathAction){handlePathAction(b.dataset.pathAction);return;}
   if(b.dataset.chapter!==undefined){go('learn',{chapter:Number(b.dataset.chapter)});return;}
@@ -1074,7 +1117,7 @@ $('#app').addEventListener('click',e=>{
     case 'timed':
     case 'untimed':data.exam=makeExam(b.dataset.do==='timed');save();go('exam');break;
     case 'finish':{
-      const missing=30-Object.keys(data.exam.answers).filter(answered).length;
+      const missing=examKeys(data.exam).filter(key=>!answered(key)).length;
       if(!missing||window.confirm('Du hast noch '+missing+' offene Aufgaben. Jetzt abgeben?'))submitExam();
       break;
     }
@@ -1084,6 +1127,8 @@ $('#app').addEventListener('click',e=>{
 function checked(name){return Array.from(document.querySelectorAll('input[name="'+name+'"]:checked'),x=>Number(x.value));}
 $('#app').addEventListener('change',e=>{
   const {id,value,name,type}=e.target;
+  if(voChange(e.target))return;
+  if(view==='exam'&&!data.exam.done&&/^s\d+_\d+$/.test(name)){const [key,row]=name.split('_');const rows=document.querySelectorAll('select[name^="'+key+'_"]').length;const a=Array.from({length:rows},(_,r)=>data.exam.answers[key]?.[r]??-1);a[Number(row)]=Number(value);data.exam.answers[key]=a;save();refreshExam(key);return;}
   if(['quizChapter','quizType','quizSet'].includes(id)){if(id==='quizChapter')quizChapter=value;else if(id==='quizType')quizType=value;else quizSet=value;currentQuiz=null;paint();$('#'+id).focus();}
   if(id==='calcSet'||id==='calcId'){if(id==='calcSet')calcSet=value;else calcId=value;currentCalc=null;paint();$('#'+id).focus();}
   if(view==='exam'&&!data.exam.done&&name&&['radio','checkbox'].includes(type)){data.exam.answers[name]=checked(name);save();refreshExam(name);}
@@ -1095,6 +1140,7 @@ $('#app').addEventListener('input',e=>{
 });
 $('#app').addEventListener('submit',e=>{
   e.preventDefault();
+  if(['voMatchForm','voBoxForm'].includes(e.target.id)){voSubmit(e.target);return;}
   if(['pathTheory','pathGuide','pathPractice'].includes(e.target.id)){handlePathSubmit(e.target);return;}
   if(e.target.id==='quizForm'&&currentQuiz.answer===null){
     const a=checked('theory');
