@@ -286,6 +286,325 @@ const studyDriveCases = [
 cases.push(...studyDriveCases);
 const studyDriveExistingCases=new Set(['afa','zins','menge','rentab','ann','lev','mittel','agio','skonto','dar','tilg','ieff','bw','ew','kw','nachzins','leasing','rueck']);
 const isStudyDriveCase = item=>studyDriveCases.includes(item)||studyDriveExistingCases.has(item.id);
+cases.push(
+ task(1,'cum-amort','Amortisation nach der Kumulationsmethode',false,()=>{
+  const a=random(85,95)*1000,b=30000,c=40000,d=random(32,50)*1000;
+  return [`Anschaffung ${euro(a)}. Rückflüsse in Jahr 1 bis 3: ${euro(b)}, ${euro(c)} und ${euro(d)}. Innerhalb jedes Jahres fallen sie gleichmäßig an. Nach wie vielen Jahren ist der Anschaffungswert kumuliert zurückgeflossen?`,2+(a-b-c)/d,'Jahre',`Nach zwei Jahren sind ${euro(b+c)} zurückgeflossen. Die fehlenden ${euro(a-b-c)} machen (${a-b-c}/${d}) des dritten Jahres aus.`];
+ }),
+ task(1,'variable-capacity','Variable Periodenkosten aus der Kapazität',false,()=>{
+  const q=random(4,8)*1000,u=q*(random(5,9)/10),annual=q*4;
+  return [`Weitere variable Kosten belaufen sich bei einer Kapazität von ${fmt(q,0)} Stück auf ${euro(annual)} pro Jahr. Geplant sind ${fmt(u,0)} Stück. Wie hoch sind diese Kosten bei proportionalem Verlauf?`,annual/q*u,'€',`Kosten je Stück = ${euro(annual)} / ${fmt(q,0)} = 4 €. Multipliziere mit der geplanten Menge.`];
+ }),
+ task(2,'due-pv','Barwert einer vorschüssigen Rente',false,()=>{
+  const a=random(8,18)*100,n=random(3,8),i=random(3,8)/100;
+  return [`Es werden ${n} gleich hohe Jahresraten von ${euro(a)} gezahlt. Die erste Zahlung erfolgt heute, die letzte in t = ${n-1}. Berechne den Barwert bei ${percent(i*100)}.`,a*rent(i,n)*(1+i),'€',`Jede Rate wird eine Periode früher gezahlt. Multipliziere den nachschüssigen Barwert ${euro(a*rent(i,n))} mit (1+i). Excel: =BW(${fmt(i*100,0)}%;${n};-${a};0;1).`];
+ }),
+ task(2,'series-fv','Endwert ungleich hoher Zahlungen',false,()=>{
+  const a=random(2,7)*1000,b=random(1,9)*500,c=3000,i=random(3,8)/100;
+  return [`Einzahlungen zum Zeitpunkt t = 0, t = 1 und t = 3: ${euro(a)}, ${euro(b)}, ${euro(c)}. Wie groß ist der Endwert in t = 4 bei ${percent(i*100)} Jahreszins?`,a*(1+i)**4+b*(1+i)**3+c*(1+i),'€',`Die Aufzinsung dauert vier, drei bzw. ein Jahr. EW = ${a} × (1+i)^4 + ${b} × (1+i)^3 + ${c} × (1+i).`];
+ }),
+ task(2,'perpetuity','Ewige Rente mit oder ohne Wachstum',false,()=>{
+  const a=random(2,9)*1000,i=random(5,9)/100,g=random(0,3)/100;
+  return [`Eine ewige Rente zahlt erstmals in einem Jahr ${euro(a)}. Danach wächst sie jährlich um ${percent(g*100)}. Wie hoch ist der Barwert bei ${percent(i*100)}?`,a/(i-g),'€',`Erste Rate geteilt durch den Spread: ${a} / (${percent(i*100)} − ${percent(g*100)}). Bei g = 0 entspricht dies R₁/i.`];
+ }),
+ task(2,'yearly-rate','Zins aus Anfangs- und Endwert',true,()=>{
+  const a=random(4,15)*1000,i=random(3,9)/100,n=random(3,8),end=Number((a*(1+i)**n).toFixed(2));
+  return [`Eine einmalige Anlage von ${euro(a)} wächst in ${n} Jahren auf ${euro(end)}. Bestimme den effektiven Jahreszins in Prozent.`,((end/a)**(1/n)-1)*100,'%',`Aus (1+i)^n = EW/BW folgt i = (${fmt(end)}/${a})^(1/${n}) − 1. Anschließend in Prozent umrechnen.`];
+ }),
+ task(4,'infinite-chain','Unendliche identische Investitionskette',false,()=>{
+  const k=random(7,15)*1000,n=random(3,6),i=random(4,8)/100;
+  const annuity=k/rent(i,n);
+  return [`Ein Investitionszyklus dauert ${n} Jahre und hat am jeweiligen Zyklusbeginn ${euro(k)} Kapitalwert. Der Zyklus wird unendlich oft identisch wiederholt. Wie hoch ist der Kettenkapitalwert bei ${percent(i*100)}?`,annuity/i,'€',`Annuität einer einzelnen Laufzeit = KW/Rentenbarwertfaktor ≈ ${euro(annuity)}. Teile die ungerundete Annuität durch i. Gleichwertig: KW/(1−(1+i)^−n).`];
+ }),
+ task(6,'leverage-balance','Leverage aus Bilanz und EBIT',false,()=>{
+  const ek=random(2,5)*100000,fk=random(2,7)*100000,i=random(5,12)/100,g=(ek+fk)*.09;
+  return [`EK ${euro(ek)}, FK ${euro(fk)}, EBIT ${euro(g)} und FK-Zins ${percent(i*100)}. Wie hoch ist die Eigenkapitalrentabilität vor Steuern in Prozent?`,(g-fk*i)/ek*100,'%',`FK-Zinsen = ${euro(fk*i)}. EBT = EBIT minus FK-Zinsen = ${euro(g-fk*i)}. Teile das EBT durch das Eigenkapital und multipliziere mit 100.`];
+ }),
+ task(7,'new-shares','Anzahl junger Aktien',true,()=>{
+  const old=random(10,25)*1000,k=random(2,7)*10,p=random(1,4)*10,r=old*p/100;
+  return [`Die AG hat ${fmt(old,0)} Aktien mit Nennwert ${euro(k)}. Das Grundkapital wird um ${p} % erhöht. Junge Aktien haben denselben Nennwert. Wie viele junge Aktien werden ausgegeben?`,r,'Stück',`Altgrundkapital = ${euro(old*k)}. Die Erhöhung beträgt ${euro(r*k)}. Geteilt durch den Nennwert von ${euro(k)} ergibt das die Anzahl.`];
+ }),
+ task(8,'bank-cost','Kontokorrent: Sollzins, Provision und Überziehung',false,()=>{
+  const limit=50000,draw=random(3,8)*10000,d=random(2,6)*10,i=.07,p=.005,o=.12;
+  const within=Math.min(draw,limit),unused=Math.max(limit-draw,0),over=Math.max(draw-limit,0);
+  return [`Rahmen ${euro(limit)}, Nutzung ${euro(draw)} für ${d} Tage. Im Rahmen 7 % Sollzins, auf den ungenutzten Rahmen 0,5 % Provision, für den Überziehungsbetrag ausschließlich 12 % Überziehungszins. Alle Sätze jährlich, Bankjahr 360 Tage. Welche Kosten fallen insgesamt an?`,(within*i+unused*p+over*o)*d/360,'€',`Setze je den zutreffenden Satz an: im Rahmen ${euro(within)}, ungenutzt ${euro(unused)}, darüber ${euro(over)}. Summiere die Jahresbeträge und multipliziere mit ${d}/360.`];
+ }),
+ task(9,'fixed-final','Festdarlehen: Zahlung im letzten Jahr',false,()=>{
+  const a=random(4,12)*10000,i=random(4,9)/100;
+  return [`Festdarlehen ${euro(a)}, jährlicher nachschüssiger Zins ${percent(i*100)}, volle Tilgung endfällig. Wie hoch ist die letzte Zahlung einschließlich Zinsen?`,a*(1+i),'€',`Vor dem letzten Termin ist der gesamte Nennbetrag offen. Addiere darauf die Zinsen von ${euro(a*i)}.`];
+ }),
+ task(9,'bond-eff','Effektivzins der Anleihe nach Foliennäherung',false,()=>{
+  const issue=random(94,99),coupon=random(4,9),premium=random(2,6),f=1,n=random(4,8),m=f+(n-f+1)/2;
+  return [`Anleihe mit Ausgabekurs ${issue} %, Kupon ${coupon} %, Laufzeit ${n} Jahre und einem zunächst tilgungsfreien Jahr. Danach gleich hohe Tilgungen. Für die Näherung nach Folie 68 ist eine Kursdifferenz (Agio) von ${premium} Prozentpunkten vorgegeben. Bestimme den Effektivzins in Prozent.`,(coupon+premium/m)/issue*100,'%',`mRLZ = 1 + (${n-1}+1)/2 = ${fmt(m,1)}. Verwende die vorgegebene Kursdifferenz: i_eff ≈ (${coupon} + ${premium}/${fmt(m,1)}) / ${issue} × 100.`];
+ }),
+ task(10,'factor-net','Factoring: anfänglicher Nettozufluss',false,()=>{
+  const invoice=random(4,12)*10000,advance=random(80,90),fee=1.5;
+  return [`Ein Factor zahlt sofort ${advance} % einer Forderung über ${euro(invoice)} an. Eine Gebühr von 1,5 % des Forderungsbetrags wird sofort einbehalten. Zinsen und Schlussabrechnung bleiben hier unberücksichtigt. Wie hoch ist der anfängliche Nettozufluss?`,invoice*(advance-fee)/100,'€',`Sofortiger Vorschuss ${euro(invoice*advance/100)} minus Gebühr ${euro(invoice*fee/100)}. Der zurückbehaltene Anteil ist noch keine Auszahlung an das Unternehmen.`];
+ }),
+ task(11,'retained-profit','Offene Selbstfinanzierung aus Jahresgewinn',false,()=>{
+  const j=random(4,12)*100000,k=random(1,3)*100000;
+  return [`Eine Kapitalgesellschaft hat nach Steuern ${euro(j)} Jahresüberschuss. Davon werden ${euro(k)} ausgeschüttet. Wie hoch ist der einbehaltene Gewinn als Betrag der offenen Selbstfinanzierung?`,j-k,'€',`Ziehen wir die Ausschüttung vom Gewinn nach Steuern ab, ergibt sich ${euro(j-k)} Thesaurierung.`];
+ }),
+ task(11,'provision-tax','Steuerstundung aus Rückstellungsbildung',false,()=>{
+  const r=random(2,10)*5000,s=.23;
+  return [`Vor Steuern und Rückstellungsbildung erzielt ein Unternehmen ausreichend Gewinn. Es verbucht jetzt eine steuerlich abzugsfähige Rückstellung über ${euro(r)}, die Auszahlung folgt erst später. Wie hoch ist bei 23 % die unmittelbare Steuerersparnis gegenüber dem Fall ohne Rückstellung?`,r*s,'€',`Die Steuerbasis sinkt um die Zuführung. Unmittelbare Steuerersparnis = ${r} × 23 %. Die Auszahlung für die Rückstellung fällt erst später an.`];
+ })
+);
+const courseCases=[
+ task(2,'deferred-due','Aufgeschobene vorschüssige Monatsrente',false,()=>{
+  const annual=random(3,8)/100, monthly=(1+annual)**(1/12)-1, delay=random(2,5), years=random(3,6), amount=random(4,9)*100;
+  const startValue=amount*rent(monthly,years*12)*(1+monthly);
+  return [`Die erste vorschüssige Monatsrate von ${euro(amount)} ist genau in ${delay} Jahren fällig. Danach läuft die Rente insgesamt ${years*12} Monate einschließlich der ersten Rate. Wie viel muss bei einem effektiven Jahreszins von ${percent(annual*100)} heute angelegt werden?`,pv(startValue,annual,delay),'€',`Äquivalenter Monatszins: (1+i_Jahr)^(1/12)−1. Rentenbarwert am Tag der ersten Zahlung: ${euro(startValue)}. Diesen Betrag mit dem Jahreszins um ${delay} Jahre auf heute abzinsen.`];
+ }),
+ task(2,'split-rent','Rente durch zwei gleich hohe Zahlungen ersetzen',false,()=>{
+  const amount=random(5,14)*1000,n=random(5,9),i=random(3,7)/100,k=3;
+  const b=amount*rent(i,n)*(1+i);
+  return [`Eine vorschüssige Jahresrente zahlt ${n} Raten von je ${euro(amount)} ab heute. Sie soll gegen zwei nominell gleich hohe Zahlungen heute und in ${k} Jahren ersetzt werden. Wie hoch ist jede Zahlung bei ${percent(i*100)} Jahreszins?`,b/(1+pv(1,i,k)),'€',`Der Rentenbarwert beträgt ${euro(b)}. Setze ihn gleich X + X/(1+i)^${k} und löse nach X auf.`];
+ }),
+ task(2,'withdraw-duration','Anzahl vollständiger Entnahmen',false,()=>{
+  const n=random(7,15),i=.05,a=random(5,12)*500,start=Math.round(a*rent(i,n+.35));
+  return [`Ein Konto enthält heute ${euro(start)}. Der effektive Jahreszins beträgt 5 %. Am Ende jedes Jahres sollen je ${euro(a)} entnommen werden. Wie viele vollständige Entnahmen sind möglich?`,n,'Jahre',`Stelle BW = R × [1−(1+i)^−n]/i nach n um. Die rechnerische Laufzeit beträgt ungefähr ${fmt(-Math.log(1-start*i/a)/Math.log(1+i))} Jahre. Zähle nur die vollständig finanzierbaren Raten.`];
+ }),
+ task(3,'staggered-npv','Kapitalwert mit gestaffelten Investitionszahlungen',false,()=>{
+  const a=random(8,15)*10000,b=random(2,4)*10000,z=random(4,8)*10000,i=random(5,9)/100,r=10000;
+  return [`Investitionsauszahlung heute ${euro(a)}, weitere Auszahlung am Ende von Jahr 1 ${euro(b)}. Betriebliche Nettozuflüsse von je ${euro(z)} kommen am Ende der Jahre 2, 3 und 4. In Jahr 4 kommt ein Restwert von ${euro(r)} hinzu. Berechne den Kapitalwert bei ${percent(i*100)}.`,npv([-a,-b,z,z,z+r],i),'€',`Zahlungsreihe in t=0…4: −${a}, −${b}, ${z}, ${z}, ${z+r}. Die zweite Investitionszahlung wird ebenfalls abgezinst. Excel NBW umfasst t=1…4.`];
+ }),
+ task(5,'after-tax-sale','Kapitalwert nach Steuern mit Verkauf oder Entsorgung',false,()=>{
+  const cost=random(70,95)*1000,costs=random(18,26)*1000,exit=random(-10,12)*1000,n=4,s=.23,discount=.06;
+  const annual=costs-(costs-cost/n)*s, afterExit=exit*(1-s);
+  return [`Eine Anlage kostet ${euro(cost)} heute, wird in vier Jahren vollständig linear auf null abgeschrieben und erzielt jährlich ${euro(costs)} operativen EZÜ vor Steuern. Zusätzliche Schlusszahlung in t=4: ${euro(exit)}. Ein Verkauf erhöht die Steuerbasis, Entsorgungskosten mindern sie. Sofortiger Verlustausgleich, Steuer 23 %, Kalkulationszins nach Steuern 6 %. Berechne den Kapitalwert.`,annual*rent(discount,n)+pv(afterExit,discount,n)-cost,'€',`Jahres-AfA ${euro(cost/n)}, operativer Nachsteuer-EZÜ ${euro(annual)}. Der Buchwert am Ende beträgt null, daher Schlusszahlung nach Steuern ${euro(afterExit)}. Diskontiere die vier EZÜ und die Schlusszahlung, ziehe die Anschaffung ab.`];
+ }),
+ task(7,'dilution','Stimmrechtsanteil nach Kapitalerhöhung',false,()=>{
+  const old=random(1,4)*10000,f=random(4,7)/10,newShares=old/4;
+  return [`Eine AG mit ${fmt(old,0)} gleich stimmberechtigten Aktien gibt ${fmt(newShares,0)} junge Aktien mit gleichen Rechten aus. Eine Aktionärin hielt zuvor ${percent(f*100)} und bezieht keine jungen Aktien. Wie hoch ist ihr Stimmrechtsanteil danach in Prozent?`,old*f/(old+newShares)*100,'%',`Der Zähler bleibt ${fmt(old*f,0)} Stimmen. Im Nenner stehen jetzt ${fmt(old+newShares,0)} Aktien. Bei vollständiger Ausübung ihres anteiligen Bezugsrechts bliebe die ursprüngliche Quote erhalten.`];
+ }),
+ task(8,'existing-overdraft','Skonto bei vorbelastetem Kreditrahmen',false,()=>{
+  const invoice=random(6,9)*10000,s=.03,limit=50000,old=10000,days=random(10,18),interest=.05,extra=.03;
+  const principal=invoice*(1-s),over=Math.max(0,old+principal-limit)-Math.max(0,old-limit);
+  const added=(principal*interest+over*extra)*days/360;
+  return [`Rechnung ${euro(invoice)} mit 3 % Skonto. Die frühe Zahlung muss ${days} Tage bis zum Eingang freier Mittel finanziert werden. Kreditrahmen ${euro(limit)}, bereits genutzter Betrag ${euro(old)}, Sollzins 5 % auf die gesamte Nutzung und 3 % zusätzliche Überziehungsprovision auf den Teil über dem Rahmen, jeweils p. a. bei 360 Tagen. Wie hoch ist der Euro-Vorteil der Skontozahlung gegenüber netto? Berücksichtige nur zusätzliche Kosten.`,invoice*s-added,'€',`Zusätzliche Ziehung = rabattierter Preis ${euro(principal)}, zusätzliche Überziehung ${euro(over)}. Zusätzliche Bankkosten ≈ ${euro(added)}. Ziehe sie vom Skonto ${euro(invoice*s)} ab.`];
+ }),
+ task(9,'grace-annuity','Annuität mit tilgungsfreiem Jahr',false,()=>{
+  const loan=random(5,12)*10000,n=random(4,8),i=random(4,8)/100;
+  return [`Darlehen ${euro(loan)}, Gesamtlaufzeit ${n} Jahre, Fixzins ${percent(i*100)} p. a. Im ersten Jahr werden ausschließlich die fälligen Zinsen gezahlt. Wie hoch ist die konstante nachschüssige Annuität ab Jahr 2?`,loan/rent(i,n-1),'€',`Die Restschuld nach Jahr 1 bleibt ${euro(loan)}. Die Annuität wird für die verbleibenden ${n-1} Zahlungsperioden berechnet.`];
+ }),
+ task(9,'mortgage-interest','Gesamtzinsen bei monatlicher Annuität',false,()=>{
+  const loan=random(4,12)*10000,annual=random(4,8)/100,m=12,n=random(3,6)*m,i=annual/m;
+  const payment=loan/rent(i,n);
+  return [`Annuitätendarlehen über ${euro(loan)} für ${n/m} Jahre, nominaler Jahreszins ${percent(annual*100)} mit monatlicher Verzinsung, gleich hohe nachschüssige Monatsraten, keine Gebühren. Wie hoch sind die Gesamtzinsen?`,payment*n-loan,'€',`Zins pro Monat = Nominaljahreszins / 12. Berechne die Monatsrate (rund ${euro(payment)}) über ${n} Monate. Verwende ungerundet Rate × Monatszahl − ursprüngliche Schuld.`];
+ }),
+ task(11,'inside-distribution','Innenfinanzierung bei Rückstellung und Ausschüttung',false,()=>{
+  const gross=random(15,24)*10000,reserve=random(2,6)*5000,s=.23,share=.4;
+  const net=(gross-reserve)*(1-s);
+  return [`Vor Steuern und Rückstellungsbildung werden ${euro(gross)} erwirtschaftet. Eine steuerlich abzugsfähige Rückstellung von ${euro(reserve)} wird gebildet und noch nicht ausgezahlt. Steuer 23 %. 40 % des ausgewiesenen Nachsteuergewinns werden ausgeschüttet. Wie hoch ist die Innenfinanzierung aus Rückstellung und einbehaltenem Gewinn zusammen?`,reserve+net*(1-share),'€',`Ausgewiesener Nachsteuergewinn ${euro(net)}. Einbehalten werden 60 % davon. Addiere die noch nicht ausgezahlte Rückstellung zum einbehaltenen Betrag.`];
+ })
+];
+cases.push(...courseCases);
+
+const chapterChecks = [
+[
+ ['Investitionsbegriff und Bilanz', [
+  ['Die pagatorische Sicht erfasst anfängliche Auszahlungen und spätere Ein- und Auszahlungen, gegebenenfalls einschließlich Liquidationserlös.',true,'Sie betrachtet die gesamte Zahlungsreihe. Die bilanzielle Sicht fragt nach der Bindung von Mitteln im Vermögen.'],
+  ['Bei der bilanziellen Betrachtung beschreibt die Aktivseite die Kapitalherkunft.',false,'Auf der Aktivseite steht die Mittelverwendung. Die Passivseite zeigt die Mittelherkunft.']]],
+ ['Objekte und Anlässe', [
+  ['Eine Lizenz ist eine immaterielle Realinvestition. Eine langfristig gehaltene Anleihe ist eine Finanzinvestition.',true,'Die Einteilung richtet sich hier nach dem Gegenstand der Investition.'],
+  ['Die Automatisierung eines bestehenden Prozesses mit dem primären Ziel niedrigerer Stückkosten ist eine Diversifizierungsinvestition.',false,'Das vorrangige Motiv ist Rationalisierung. Diversifizierung erweitert das Tätigkeits- oder Produktfeld.']]],
+ ['Entscheidung und Ablauf', [
+  ['Die Suchphase liefert Alternativen. Die tatsächliche Ausführung beginnt erst nach der Optimierungsphase.',true,'Die VO unterscheidet Anregung, Suche, Optimierung, Realisierung und Soll-Ist-Kontrolle.'],
+  ['Eine Programmentscheidung fragt stets nur, ob ein einziges Vorhaben durchgeführt werden soll.',false,'Sie fragt nach dem Umfang und der Zusammensetzung eines Bündels, etwa bei begrenztem Budget.'],
+  ['Welche Zuordnungen stimmen?',['Vergleich zwischen zwei Anlagen → relative Vorteilhaftigkeit','Entscheidung zwischen Durchführung und Unterlassung → absolute Vorteilhaftigkeit','Austauschzeitpunkt einer bestehenden Anlage → Programmentscheidung','Soll-Ist-Vergleich → Kontrollphase'],[0,1,3],'Der Austauschzeitpunkt ist eine Ersatzentscheidung.']]],
+ ['Prämissen und Stärken', [
+  ['In der statischen Grundrechnung der VO lassen sich Kosten und Leistungen getrennt den jeweiligen Alternativen zurechnen.',true,'Sichere Daten, Zurechenbarkeit und fehlende Interdependenzen sind Modellannahmen.'],
+  ['Langfristige Investitionen lassen sich wegen ihrer Kapitalbindung typischerweise leicht und ohne finanzielle Folgen rückgängig machen.',false,'Langfristige Bindung, Risiko und die schwierige Rückgängigmachung sind typische Merkmale.']]]
+],
+[
+ ['Kostenvergleich', [
+  ['Der Kostenvergleich ist in der VO ein relatives Verfahren und setzt für die reine Auswahl eine vergleichbare Leistung bzw. Erlösstruktur voraus.',true,'Für die absolute Beurteilung einer einzelnen Anlage fehlt im reinen Kostenvergleich die Erlösseite.'],
+  ['Bei konstanten variablen Stückkosten bleiben die gesamten variablen Kosten unabhängig von der Auslastung.',false,'Die variablen Gesamtkosten steigen proportional mit der Menge. Fixkosten bleiben im relevanten Bereich konstant.'],
+  ['Welche Größen brauchst du für einen Kostenvergleich bei geplanter Auslastung?',['Kalkulatorische AfA und Zinsen','Variable Kosten je Stück mal geplante Menge','Sonstige relevante Fixkosten','Erlöse zwingend als Teil der Kostenfunktion'],[0,1,2],'Die Kostenfunktion enthält keine Erlöse. Bei verschiedenen Erlösstrukturen eignet sich der Gewinnvergleich.']]],
+ ['Kritische Auslastung und Restwert', [
+  ['Ein Schnittpunkt außerhalb des gemeinsamen Kapazitätsbereichs ist als tatsächlich realisierbare kritische Auslastung ungeeignet.',true,'Prüfe nach dem Gleichsetzen der Kostenfunktionen immer die Kapazitätsgrenzen.'],
+  ['Ein höherer Restwert senkt sowohl die lineare kalkulatorische AfA als auch die kalkulatorischen Zinsen.',false,'AfA wird kleiner. Die durchschnittliche Kapitalbindung (AW + RW)/2 steigt dagegen.']]],
+ ['Gewinn und Rentabilität', [
+  ['Der Gewinnvergleich kann in der VO auch der absoluten Vorteilhaftigkeit dienen.',true,'Ein positiver Periodengewinn spricht nach diesem Modell für die Realisierung. Bei Alternativen zählt der höhere positive Gewinn.'],
+  ['Beim Rentabilitätsvergleich addierst du bereits abgezogene kalkulatorische Zinsen zum Gewinn zurück.',true,'Der Zähler lautet Gewinn vor kalkulatorischen Zinsen. Bei einer Rationalisierung kann die Kostenersparnis den Gewinn als Ausgangsgröße ersetzen.']]],
+ ['Amortisation und Grenzen', [
+  ['Bei ungleichmäßigen Rückflüssen kann die kumulierte Rückflussdauer von der Schätzung mit dem Durchschnitt abweichen.',true,'Die Kumulation berücksichtigt die Verteilung bis zur Rückgewinnung. Die Durchschnittsmethode glättet sie.'],
+  ['Eine kurze statische Amortisationsdauer beweist, dass die Investition den höchsten Gesamtgewinn erzielt.',false,'Sie zeigt vor allem die Geschwindigkeit der Kapitalrückgewinnung. Die Kumulationsmethode blendet spätere Rückflüsse aus.']]]
+],
+[
+ ['Zeitstrahl und Einzelzahlungen', [
+  ['Um Zahlungen unterschiedlicher Fälligkeit am selben Stichtag zu vergleichen, rechnet man jede Zahlung auf diesen Stichtag um.',true,'Ein späterer Stichtag erfordert Aufzinsung, ein früherer Abzinsung.'],
+  ['Der exponentielle Zinsfaktor hängt bei einer Reihe verschieden hoher Zahlungen für alle Beträge nur von der Gesamtlaufzeit ab.',false,'Jede Zahlung hat ihren eigenen Abstand zum Bewertungsstichtag.']]],
+ ['Renten und Zahlungsbeginn', [
+  ['Die erste nachschüssige Rate liegt bei t = 1. Bei gleicher Rate, gleichem Stichtag und positivem Zins erhöht Vorschüssigkeit den Barwert.',true,'Die Zahlungen kommen jeweils eine Periode früher. Das multipliziert den Barwert mit 1+i.'],
+  ['Welche Aussagen sind richtig?',['Bei i = 0 hat eine konstante Rente den Wert Anzahl mal Rate.','Eine nachschüssige Rente kann Zahlungen in t = 1, 2 und 3 enthalten.','Eine nachschüssige Rente hat zwingend die erste Zahlung in t = 0.','Eine ewige konstante Rente mit positiver Rate braucht in der Standardformel einen positiven Zinssatz.'],[0,1,3],'Bei t = 0 als erstem Termin ist die Rente vorschüssig.']]],
+ ['Wachstum und ewige Rente', [
+  ['Bei endlicher wachsender Rente und i = g haben im Barwert alle Raten den gleichen Beitrag R₁/(1+i).',true,'Wachstum und Diskontierung gleichen sich in den Folgeperioden aus.'],
+  ['Für die Standardformel der ewig wachsenden nachschüssigen Rente darf der Wachstumszins den Kalkulationszins übersteigen.',false,'Ein endlicher Barwert erfordert i > g. In den Zähler gehört die erste künftige Rate.']]],
+ ['Unterjährige Verzinsung', [
+  ['Wird ein positiver Nominaljahreszins mehrmals pro Jahr anteilig gutgeschrieben, liegt der effektive Jahreszins darüber.',true,'Das resultiert aus dem unterjährigen Zinseszins.'],
+  ['Einen bereits effektiven Jahreszins teilt man für den exakt äquivalenten Monatszins einfach durch zwölf.',false,'Der äquivalente Monatszins ist (1+i)^(1/12)−1.']]]
+],
+[
+ ['Kapitalwert und Kalkulationszins', [
+  ['Der Kalkulationszins spiegelt die geforderte Mindestverzinsung einschließlich der Einschätzung des Investitionsrisikos.',true,'Die Wahl des Zinses ist eine Modellentscheidung.'],
+  ['Ein Kapitalwert von null bedeutet einen Verlust in Höhe der gesamten Anschaffungsauszahlung.',false,'Die Rückflüsse decken die Anschaffung einschließlich der geforderten Verzinsung.'],
+  ['Der Restwert ist in der Periode des tatsächlichen Verkaufs zu erfassen.',true,'Der Verkaufszufluss wird zusammen mit anderen Zahlungen dieser Periode abgezinst.']]],
+ ['Annuität und Vergleichbarkeit', [
+  ['Kapitalwert und Annuität können bei originär verschiedenen Nutzungsdauern die Projekte unterschiedlich reihen.',true,'Laut VO eignet sich die bloße Annuität in diesem Fall nicht als relatives Auswahlkriterium. Ein gemeinsamer Ersatz- oder Vergleichshorizont muss begründet sein.'],
+  ['Welche Zuordnungen stimmen?',['Kapitalwert → Totalerfolg zum Bewertungszeitpunkt','Annuität → äquivalenter Periodenerfolg','Interner Zinsfuß → prozentuale Rendite der Zahlungsreihe im Normalfall','Annuität → Summe der nominalen Überschüsse über die gesamte Laufzeit'],[0,1,2],'Die Annuität ist eine äquivalente gleich hohe Periodenzahlung.']]],
+ ['Interner Zinsfuß und Grenzen', [
+  ['Der interne Zinsfuß ist bei der Normalinvestition der Zins, der den Kapitalwert auf null setzt.',true,'Der Vergleich mit der geforderten Mindestverzinsung liefert hier ein absolutes Entscheidungskriterium.'],
+  ['Aus zwei Versuchszinsen mit Kapitalwerten unterschiedlichen Vorzeichens erhältst du per linearer Interpolation zwingend die exakte Lösung.',false,'Interpolation nähert die Kurve durch eine Gerade an. Bei mehrfachen Vorzeichenwechseln kann es mehrere oder keine geeigneten Nullstellen geben.']]],
+ ['Grundmodell und Excel', [
+  ['Die dynamischen Grundmodelle der VO unterstellen vollkommene Information sowie gleiche Soll- und Habenzinsen.',true,'Diese Prämissen gehören zum Modell des vollkommenen Kapitalmarktes.'],
+  ['Excel NBW diskontiert den ersten Wert im Zahlungsbereich gar nicht.',false,'Der erste Wert im Bereich gehört zu t=1. Die Anfangszahlung bei t=0 wird separat addiert.']]]
+],
+[
+ ['Arten der Nutzungsdauer', [
+  ['Die wirtschaftliche Nutzungsdauer ist das ökonomische Optimum und kann unter der technischen Nutzungsdauer liegen.',true,'Technische Grenzen folgen der physischen Nutzbarkeit. Wirtschaftliches Optimum hängt von Zahlungen und Restwerten ab.'],
+  ['Welche Zuordnungen stimmen?',['Technische Dauer → physische Nutzbarkeit','Rechtliche Dauer → etwa vertragliche Grenze','Betriebsgewöhnliche Dauer → im Folienschema Vorgaben der Finanzverwaltung','Wirtschaftliche Dauer → zwingend der längste tatsächlich mögliche Einsatz'],[0,1,2],'Die längste technisch mögliche Dauer ist nur eine Grenze.']]],
+ ['Einmalige Investition', [
+  ['Bei jeder untersuchten Dauer muss der zugehörige Liquidationserlös am jeweils gewählten Ende eingesetzt werden.',true,'Für zwei Jahre gehört der Liquidationserlös bei Verkauf nach zwei Jahren in t=2.'],
+  ['Ein zusätzlicher Betriebsüberschuss im letzten Jahr macht die Verlängerung stets vorteilhaft.',false,'Ein gesunkener Restwert und die Abzinsung können den zusätzlichen Überschuss überwiegen.']]],
+ ['Einmaliger und unendlicher Ersatz', [
+  ['Bei einmalig identischem Ersatz steht der maximale Folge-Kapitalwert zunächst aus Sicht des Starts der Folgeanlage fest.',true,'Für die Gesamtkette wird dieser Wert auf den Beginn der Grundinvestition abgezinst.'],
+  ['Der optimale Ersatzzeitpunkt der Grundanlage muss bei einmaliger Wiederholung gleich lang wie die optimale Dauer der Folgeanlage sein.',false,'Die Grundanlage maximiert den Kettenwert. Die Folgeanlage optimiert ihre einmalige Dauer.'],
+  ['Bei unendlich identischem Ersatz und i > 0 maximiert die höchste Annuität auch den Kettenkapitalwert der jeweiligen Laufzeit.',true,'Für eine konstante identische Kette gilt KW = Annuität / i.'],
+  ['Innerhalb einer unendlich identischen Ersatzkette wird für jede Wiederholung die jeweils gleiche gewählte Dauer angesetzt.',true,'Das ist die Annahme der identischen Folgeinvestitionen in dieser Modellvariante.']]]
+],
+[
+ ['Steuerbasis und Zahlungen', [
+  ['Lineare steuerliche Abschreibung vermindert die Steuerbasis, obwohl sie selbst keine Auszahlung ist.',true,'Vom Zahlungsüberschuss wird die daraus ermittelte Steuer abgezogen, nicht noch einmal die AfA.'],
+  ['Welche Größen brauchst du im vereinfachten Projektmodell zur Berechnung der Steuerzahlung?',['EZÜ vor Steuern','Steuerliche AfA','Projektsteuersatz','Ausschließlich den Zins der Alternativanlage'],[0,1,2],'Der Alternativzins beeinflusst die Abzinsung.']]],
+ ['Verlustausgleich und Zeitpunkt', [
+  ['Bei ausdrücklich sofort verrechenbarem steuerlichem Verlust kann ein positiver Steuerentlastungseffekt auftreten.',true,'Eine negative Steuerzahlung erhöht dann den EZÜ nach Steuern.'],
+  ['Bei den Prämissen des Steuer-Kapitalwertmodells der VO fällt die Steuerzahlung immer bereits zu Periodenbeginn an.',false,'Fälligkeit und Zahlung werden dem Periodenende zugeordnet.']]],
+ ['Nachsteuerzins und Steuerparadoxon', [
+  ['Bei unterschiedlichen Steuersätzen für Projekt und Alternative wird die Alternativrendite mit ihrem eigenen Steuersatz angepasst.',true,'Der Projektsteuersatz steuert den Cashflow. Die Alternativbesteuerung bestimmt den Nachsteuerzins.'],
+  ['Das Steuerparadoxon kann nur den Kapitalwertbetrag ändern. Das Vorzeichen kann sich nie ändern.',false,'Sowohl die absolute als auch die relative Vorteilhaftigkeit können sich ändern.'],
+  ['Steuern können den laufenden Projekt-EZÜ und gleichzeitig den anzuwendenden Diskontsatz senken.',true,'Die beiden Wirkungen auf den Kapitalwert können gegenläufig sein.'],
+  ['Die Anschaffungsauszahlung wird im VO-Grundmodell sofort vollständig als steuerlicher Aufwand angesetzt.',false,'Die Anschaffung ist die Ausnahme zur Gleichsetzung von Zahlungen und Aufwendungen. Steuerlich wirkt die AfA entsprechend dem Modell.']]]
+],
+[
+ ['Finanzierungsbegriff und Systematik', [
+  ['Finanzierung umfasst im weiteren Sinn auch Kapitaldispositionen für den Betriebsprozess und Sonderanlässe wie Gründung oder Sanierung.',true,'Die enge Sicht konzentriert sich auf die Kapitalbeschaffung.'],
+  ['Welche Einteilungen sind unabhängig voneinander sinnvoll?',['Kurz-, mittel-, langfristig oder unbefristet','Anlässe wie Gründung, Fusion oder Sanierung','Innen- oder Außenfinanzierung nach Herkunft','Eigen- oder Fremdfinanzierung nach der Laufzeit'],[0,1,2],'Eigen/Fremd stellt auf die Rechtsstellung ab.']]],
+ ['Rechtsstellung und Mischformen', [
+  ['Einlagen von Eigentümer:innen sind Außenfinanzierung und Eigenfinanzierung zugleich.',true,'Das Geld kommt von außen und begründet eine Beteiligung.'],
+  ['Wandelschuldverschreibungen und Nachrangdarlehen können in der VO als Beispiele für Mezzanine-Kapital vorkommen.',true,'Sie verbinden Merkmale von Eigen- und Fremdkapital.'],
+  ['Gewinnbeteiligung und Mitbestimmung sind typische Merkmale des gewöhnlichen Gläubigerdarlehens.',false,'Sie gehören typischerweise zu Beteiligungsrechten. Das Schuldverhältnis begründet vereinbarte Zins- und Rückzahlungsansprüche.']]],
+ ['Leverage und Ziele', [
+  ['Bei r_GK = i_FK verändert zusätzliche Verschuldung im Grundmodell die Eigenkapitalrendite nicht.',true,'Der Spread ist null. Bei negativem Spread wirkt der Hebel negativ.'],
+  ['Konstante GK-Rendite und ein konstanter FK-Zins gehören zu den Prämissen des betrachteten positiven Hebels.',true,'Die VO nennt auch einen konstanten Gesamtkapitaleinsatz und unveränderte Verfügbarkeit des Fremdkapitals.'],
+  ['Ein positiver Leverage-Effekt garantiert gleichzeitig Zahlungsfähigkeit und Sicherheit.',false,'Eigenkapitalrendite und Liquidität sind getrennte Finanzierungsziele.']]],
+ ['Subventionen', [
+  ['Die VO nennt verlorene Zuschüsse und begünstigte Kredite als direkte sowie Steuerreduzierungen als mögliche indirekte Förderung.',true,'Auch Verwendungsauflagen sind möglich. Die Schlussmatrix führt Subventionen in der Außen-/Fremd-Zeile.']]]
+],
+[
+ ['Ordentliche Kapitalerhöhung und Bilanz', [
+  ['Im Modell erhöht nur der Nennbetrag der neuen Aktien das Grundkapital; das Agio verändert die Kapitalrücklage.',true,'Der gesamte Einlagewert kann über dem Nennbetrag liegen.'],
+  ['Die VO nennt für die ordentliche Kapitalerhöhung eine Dreiviertelmehrheit der Hauptversammlung und die Firmenbucheintragung.',true,'Diese Frage bezieht sich auf die Regel in Foliensatz Finanzierung, S. 24.']]],
+ ['Bezugsrecht und Kurs', [
+  ['Wenn der Ausgabekurs unter dem bisherigen Aktienkurs liegt, ist der theoretische Mittelkurs bei positiven Alt- und Neumengen kleiner als der Altkurs.',true,'Der Mittelkurs ist ein nach den Stückzahlen gewichteter Mittelwert.'],
+  ['Bezugsrechte schützen im Modell weder den Stimmrechtsanteil noch das Vermögen der Altaktionär:innen.',false,'Sie können beide schützen. Ausübung erhält den Anteil, der Verkauf eines Rechts kann den rechnerischen Kursabschlag ausgleichen.']]],
+ ['Bedingte, genehmigte und nominelle Erhöhung', [
+  ['Welche Aussagen entsprechen den VO-Folien?',['Bedingte Erhöhung kann der Bedienung von Wandlungsrechten dienen.','Genehmigtes Kapital gibt dem Vorstand eine befristete Ermächtigung.','Nominelle Erhöhung kann Berichtigungsaktien ausgeben.','Nominelle Erhöhung erfordert zwingend frisches Kapital von außen.'],[0,1,2],'Nominelle Erhöhung schichtet Rücklagen in Nennkapital um.'],
+  ['Die VO nennt für genehmigtes Kapital bis zu fünf Jahre und als Höchstbetrag die Hälfte des bisherigen Grundkapitals.',true,'Das ist die in Folie 33 dargestellte Ermächtigung.']]],
+ ['Kapitalherabsetzung', [
+  ['Eine vereinfachte Kapitalherabsetzung kann der buchmäßigen Sanierung ohne Liquiditätsabfluss dienen.',true,'Sie ist in dieser Ausgestaltung ein Passivtausch.'],
+  ['Eine ordentliche Kapitalherabsetzung mit Rückzahlung an Aktionär:innen vergrößert die Bilanzsumme.',false,'Bei Rückzahlung liegt eine Bilanzverkürzung vor. Eine weitere Form ist das Einziehen von Aktien.']]]
+],
+[
+ ['Kreditformen und Kundenanzahlung', [
+  ['Bei einem Aval stellt die Bank ihre Haftung zur Verfügung. Beim Lombard dient etwa ein Wertpapier als Pfand.',true,'Aval ist Kreditleihe. Lombard ist ein pfandgesicherter Kredit.'],
+  ['Kundenanzahlungen verschaffen dem Lieferanten üblicherweise erst nach Lieferung Liquidität.',false,'Die Zahlung geht vor Leistung ein und kann etwa bei langen Produktionszeiten finanzieren.'],
+  ['Welche Merkmale passen zu den kurzfristigen Instrumenten?',['Wechsel → Zahlungsversprechen und etwa Diskont- oder Akzeptkredit','Kontokorrent → individuell vereinbarter Kreditrahmen','Lombard → Verpfändung beweglicher Sachen oder Rechte','Kundenanzahlung → Zahlung zwingend nach Leistung'],[0,1,2],'Kundenanzahlungen gehen der Lieferung bzw. Leistung voraus.']]],
+ ['Kontokorrent und Kosten', [
+  ['In der VO-Kostenstruktur kann die Kreditprovision auf den ungenutzten Rahmen anfallen, während Sollzinsen auf den genutzten Betrag anfallen.',true,'Der überzogene Betrag kann zusätzlich Überziehungszinsen auslösen. Weitere Gebühren sind möglich.'],
+  ['Ein Kontokorrentkredit kann flexibel beansprucht werden und dadurch die Skontonutzung ermöglichen.',true,'Seine flexiblen Ziehungen können die Zahlungsbereitschaft sichern, Kosten bleiben aber zu prüfen.']]],
+ ['Lieferantenkredit und Skonto', [
+  ['Bei 2 % Skonto in zehn Tagen bzw. 30 Tagen netto dauert der Aufschub für die Skontorechnung 30 Tage.',false,'Verglichen wird die Zeit zwischen dem letzten Skontotag und dem Nettoziel, also 20 Tage.'],
+  ['Hohe Kosten und Abhängigkeit sind mögliche Nachteile des Lieferantenkredits, obwohl er meist formlos und schnell verfügbar ist.',true,'Außerdem kann er trotz ausgeschöpfter Banklinien gewährt werden.'],
+  ['Bei einem Vergleich im Euro-Betrag entspricht der für die Skontozahlung nötige Bankkredit grundsätzlich dem skontierten Rechnungsbetrag.',true,'Zinsen und weitere Kreditkosten werden mit der Ersparnis aus dem Skonto verglichen.']]]
+],
+[
+ ['Darlehensarten und Tilgungspläne', [
+  ['Beim nachschüssigen Ratendarlehen sinkt die Gesamtzahlung, wenn Tilgung und positiver Zinssatz konstant bleiben.',true,'Das sinkende Anfangskapital senkt den Zinsanteil.'],
+  ['Beim Festdarlehen sinkt die Restschuld bereits durch laufende Zinszahlungen.',false,'Die laufende Zinszahlung leistet keine Tilgung. Diese erfolgt endfällig.'],
+  ['Welche Angaben passen zum Tilgungsplan eines Annuitätendarlehens mit positivem Fixzins?',['Anfangsschuld mal Zins ergibt Periodenzinsen.','Die Tilgung ist Annuität minus Zinsen.','Die Tilgung steigt bei sinkenden Zinsen.','Die Gesamtzahlung sinkt wegen sinkender Restschuld.'],[0,1,2],'Die nachschüssige Annuität bleibt in diesem Modell konstant.']]],
+ ['Effektivverzinsung und Restlaufzeit', [
+  ['Auszahlungsabschlag und tilgungsfreier Zeitraum können zur Berechnung der Foliennäherung relevant sein.',true,'Das Damnum mindert den Zufluss; tilgungsfreie Perioden beeinflussen die mittlere Restlaufzeit.'],
+  ['Im Folienmodell für gleich hohe Tilgungen ist die mittlere Restlaufzeit stets identisch mit der Gesamtlaufzeit.',false,'Für t_frei freie und t_Tilg Tilgungsperioden gilt t_frei + (t_Tilg+1)/2.'],
+  ['Die Effektivverzinsung der gesamten Zahlungsreihe entspricht dem Zinssatz, der deren Barwert auf null setzt.',true,'Die Foliennäherung liefert eine Abschätzung. Der IZF nutzt alle konkreten Zahlungen.']]],
+ ['Anleihen und Bewertung', [
+  ['Eine Anleihe kann unter pari ausgegeben und über pari getilgt werden.',true,'100 % bedeutet pari. Kupon, Ausgabe- und Tilgungskurs haben verschiedene Funktionen.'],
+  ['Für einen theoretischen Anleihepreis diskontierst du den letzten Kupon, lässt die Rückzahlung jedoch weg.',false,'Der Preis entspricht dem Barwert der laufenden Kupons plus dem Barwert der Rückzahlung zum vereinbarten Tilgungskurs.'],
+  ['Der Kuponbetrag einer Standardanleihe richtet sich nach dem Nennbetrag, auch wenn der Kaufkurs abweicht.',true,'Die Rendite hängt zusätzlich vom gezahlten Kurs und vom zeitlichen Zahlungsprofil ab.']]]
+],
+[
+ ['Leasingarten und Risikoverteilung', [
+  ['Beim Operating Lease bleiben Untergangs- und Verwertungsrisiken nach dem typischen VO-Modell eher beim Leasinggeber.',true,'Auch Reparatur und Versicherung trägt dort üblicherweise der Leasinggeber.'],
+  ['Beim Finance Lease besteht in der Grundmietzeit typischerweise uneingeschränkte beidseitige Kündbarkeit.',false,'Das wäre eher ein Merkmal des Operating Lease. Finance Lease bindet stärker.'],
+  ['Welche Begriffe passen zur Leasing-Systematik?',['Direktes bzw. indirektes Leasing nach Stellung des Leasinggebers','Konsumgüter-, Investitionsgüter- oder Immobilien-Leasing nach Objekt','Voll- oder Teilamortisation als Finance-Lease-Varianten','Sale-and-lease-back bedeutet Verkauf ohne anschließende Nutzung'],[0,1,2],'Beim Sale-and-lease-back wird das verkaufte Objekt wieder geleast.']]],
+ ['Leasing-Kredit-Vergleich', [
+  ['Bei gleicher Betriebsleistung können gleiche Produktumsätze aus dem Vergleich herausfallen.',true,'Die Entscheidung hängt von den zwischen den Varianten verschiedenen Zahlungen und Steuerwirkungen ab.'],
+  ['Beim Kreditkauf sind im vereinfachten Beispiel Zinsen und AfA steuerlich relevant. Die Tilgung verringert die Restschuld.',true,'Die Tilgung gehört zwar zur Zahlung, reduziert in diesem Modell aber nicht unmittelbar die Steuerbasis.'],
+  ['Ist die Leasinggrundmietzeit kürzer als der vorgesehene Nutzungszeitraum, braucht die verbleibende Zeit einen Ansatz.',true,'Erfasse zum Beispiel eine Kaufoption, Verlängerung oder andere Finanzierung der verbleibenden Nutzung.']]],
+ ['Factoring', [
+  ['Echtes und unechtes Factoring unterscheiden sich im VO-Modell durch die Übernahme des Delkredererisikos.',true,'Finanzierung und Service können beide Varianten umfassen.'],
+  ['Beim Factoring sind die Verbindlichkeiten des Unternehmens typischerweise der Gegenstand des Verkaufs.',false,'Der Factor kauft Kundenforderungen. Das kann schnell Liquidität verschaffen.']]]
+],
+[
+ ['Offene und stille Selbstfinanzierung', [
+  ['Offene Selbstfinanzierung entsteht durch einbehaltenen ausgewiesenen Gewinn nach Steuern.',true,'Bei Kapitalgesellschaften kann der Betrag in Gewinnrücklagen eingestellt werden.'],
+  ['Stille Reserven können im zugelassenen Bewertungsrahmen durch Unterbewertung von Aktiva oder Überbewertung von Passiva entstehen.',true,'Bei Aufdeckung kann Steuer nachgeholt werden. Die stille Bildung kann das Bilanzbild verzerren.']]],
+ ['Gesetzliche Rücklage', [
+  ['Für die VO-Rücklagenrechnung zählt eine vorhandene gebundene Kapitalrücklage zur bereits erreichten Zielbindung.',true,'Die Zielbindung erfasst die Summe aus gebundener Kapitalrücklage und gesetzlicher Rücklage.'],
+  ['Bei Verlustvortrag werden die 5 % im VO-Modell unabhängig vom Verlust stets vom ungekürzten Jahresüberschuss gerechnet.',false,'Zuerst wird der Verlustvortrag abgezogen. Außerdem begrenzt die positive Lücke zur Zielbindung die Mindestzuweisung.']]],
+ ['Rückstellungen und Pensionen', [
+  ['Welche Aussagen stimmen?',['Eine Rückstellung ist der Höhe oder Fälligkeit nach ungewiss.','Rückstellungen zählen im Schema zum Fremdkapital.','Rücklagen zählen zum Eigenkapital.','Rückstellungsfinanzierung erfordert stets eine sofortige Auszahlung.'],[0,1,2],'Der Finanzierungseffekt ergibt sich aus dem späteren Zahlungsabfluss.'],
+  ['Der Finanzierungseffekt von Pensionsrückstellungen hängt auch von laufenden Zuführungen und Pensionszahlungen ab.',true,'Bestand, Neuzuführungen und Auszahlungen bestimmen den verfügbaren Betrag.']]],
+ ['Umsatz und Vermögensumschichtung', [
+  ['Abschreibungsgegenwerte finanzieren nur insoweit, wie sie über erzielte Erlöse tatsächlich zurückfließen.',true,'Die kalkulatorische oder buchhalterische Abschreibung schafft für sich keinen Zahlungsmittelzufluss.'],
+  ['Der Verkauf entbehrlicher Vermögensgegenstände ist stets eine Kapitalzuführung von Eigenkapitalgebern.',false,'Er setzt bereits vorhandenes Kapital frei. Das ist Vermögensumschichtung und kann stille Reserven aufdecken.'],
+  ['Geringere Lagerbindung und höhere Umschlagsgeschwindigkeit können den Finanzierungsbedarf verringern.',true,'Das sind Beispiele für Kapitalfreisetzung durch Rationalisierung.']]
+]
+]
+];
+const scenarioChecks=[
+ [2,'Eine Geschäftsidee ist vorhanden und das Team sammelt mögliche Produktionsanlagen. Es hat noch keinen Vergleich durchgeführt. Welche Aussagen stimmen?',['Das Team ist in der Suchphase.','Der Vergleich geeigneter Alternativen gehört zur Optimierungsphase.','Mit dem Sammeln der Möglichkeiten ist das Vorhaben schon realisiert.','Der Soll-Ist-Vergleich steht noch aus.'],[0,1,3],'Die Alternativensuche geht Bewertung, Realisierung und nachgelagerter Kontrolle voraus.'],
+ [2,'A und B liefern unterschiedliche Jahresmengen zu verschiedenen Preisen. Welche Entscheidungen sind begründet?',['Der reine Kostenvergleich reicht für den Ertragsvergleich aus.','Der Gewinnvergleich erfasst Erlös- und Kostenunterschiede.','Die Entscheidung kann vom Absatzvolumen abhängen.','Das Projekt mit den kleinsten Fixkosten ist automatisch am rentabelsten.'],[1,2],'Gewinn braucht die Erlös- und Kostenseite. Die Rentabilität braucht zusätzlich die Kapitalbindung.'],
+ [0,'Du vergleichst 3.000 € heute mit 3.400 € in zwei Jahren bei positivem Zins. Was kannst du tun?',['Beide Beträge auf heute beziehen.','Beide Beträge auf t=2 beziehen.','Nur den späteren Betrag einmal abzinsen, weil es eine Einmalzahlung ist.','Bei einem Vergleich in t=0 die heutige Zahlung unverändert lassen.'],[0,1,3],'Der Exponent entspricht der Anzahl der Perioden zwischen Zahlung und Stichtag, hier zwei.'],
+ [2,'Projekt A bindet doppelt so viel Kapital wie B und hat einen höheren Kapitalwert, aber einen geringeren IZF. Was folgt daraus?',['Für eine isolierte Normalinvestition kann man den IZF mit der Mindestverzinsung vergleichen.','Ein größerer IZF muss zugleich einen größeren absoluten Wertbeitrag liefern.','Unterschiedliche Größen und Zahlungszeitpunkte können die Rangfolge verändern.','Für die Rangentscheidung sollten Laufzeit bzw. Vergleichsbedingungen geklärt sein.'],[0,2,3],'Die Kennzahlen messen Verschiedenes. Ein höherer Prozentsatz kann bei kleinerem Projekt weniger absoluten Wert schaffen.'],
+ [2,'Welche Rechnung passt zum jeweiligen Ersatzfall?',['Einmalige Anlage → höchsten Kapitalwert der zulässigen Einzeldauern suchen','Einmaliger Ersatz → Folge-KW unabhängig vom Startzeitpunkt ungezinst dazurechnen','Unendlicher identischer Ersatz → jede untersuchte Dauer mit ihrem eigenen Annuitätenfaktor prüfen','Einmaliger Ersatz → Folge-KW beim Start der Grundinvestition bewerten'],[0,2,3],'Bei einmaligem Ersatz wird der Folge-KW vom Start der Folgeanlage auf t=0 abgezinst.'],
+ [2,'Der Projektsteuersatz ist 23 %, der Steuersatz auf die Alternative 25 %. Der Vorsteuer-Kalkulationszins beträgt 8 %. Welche Aussagen stimmen?',['Für die Projekt-Steuerbasis werden die 23 % angewandt.','Die Vergleichsrendite nach Steuern ist 6 %.','Die Vergleichsrendite ist 6,16 %, weil beide Sätze gleich sein müssen.','Für Nachsteuer-EZÜ ist der Nachsteuerzins anzusetzen.'],[0,1,3],'Der Alternativsatz beträgt 8 % × (1−0,25). Das Projekt wird separat besteuert.'],
+ [2,'Die Gesamtkapitalrendite beträgt 8 %. Der Fremdkapitalzins steigt von 6 % auf 10 %. Was gilt im Grundmodell?',['Der positive Spread beträgt zunächst 2 Prozentpunkte.','Nach der Änderung ist der Spread negativ.','Mehr Fremdkapital verstärkt nach der Änderung den negativen Hebel.','Der Leverage-Effekt hängt nur vom Verschuldungsgrad ab.'],[0,1,2],'Die Hebelwirkung hängt von FK/EK und der Differenz zwischen GK-Rendite und FK-Zins ab.'],
+ [1,'Eine AG gibt 1.000 junge Aktien mit 50 € Nennwert zu 80 € aus. Welche Aussagen stimmen?',['50.000 € erhöhen das Grundkapital.','30.000 € sind Agio.','Bei voller Bareinzahlung fließen 80.000 € zu.','Der Nennwert ist automatisch der theoretische Mittelkurs.'],[0,1,2],'Mittelkurs ergibt sich aus Alt- und Ausgabekurs sowie dem Bezugsverhältnis.'],
+ [2,'Ein Lieferant bietet 2 % Skonto in zehn Tagen bzw. Zahlung nach 30 Tagen. Welche Rechnungen helfen bei der Entscheidung?',['Zusätzliche Kreditdauer: 20 Tage','Vereinfachter Lieferantenzins: 36 % p. a.','Bei konkretem Bankenvergleich Bankkosten einschließlich Gebühren berechnen','Den Skontosatz von 2 % direkt mit dem Bankjahreszins vergleichen'],[0,1,2],'Skonto und Bankzins müssen auf eine vergleichbare Zeit- bzw. Zahlungsbasis gebracht werden.'],
+ [2,'Welche Größen sind bei einer Anleihe aus Sicht der Anleger:innen auseinanderzuhalten?',['Kaufpreis als Auszahlung bei Erwerb','Kupon auf Grundlage des Nennbetrags','Rückzahlung entsprechend dem Tilgungskurs','Der Kuponsatz ist unabhängig von Preis und Laufzeit stets gleich der Effektivverzinsung.'],[0,1,2],'Die Effektivrendite berücksichtigt die ganze Reihe der Zahlungen inklusive Kaufpreis und Rückzahlung.'],
+ [1,'Ein Leasingangebot endet nach zwei Jahren, eine Kreditkaufvariante reicht für drei Jahre. Was macht den Vergleich belastbar?',['Gemeinsame Nutzungsdauer bzw. Ausgleich der Finanzierungslücke festlegen','Steuerwirkungen und Zeitpunkte der jeweiligen Zahlungen erfassen','Abgezinst am selben Stichtag vergleichen','Nur die Summe der nominalen Leasingraten mit der Kreditnominale vergleichen'],[0,1,2],'Verglichen werden gleichwertige Nutzungen und die unterschiedlichen abgezinsten Zahlungsströme.'],
+ [3,'Ein Betrieb verkauft ungenutzte Wertpapiere und reduziert gleichzeitig seinen Lagerbestand. Welche Aussagen stimmen?',['Beides kann bisher gebundene Mittel freisetzen.','Der Wertpapierverkauf ist eine Einlage der Eigentümer.','Ein Verkauf kann stille Reserven aufdecken.','Bei der Lagerreduzierung kann die Kapitalbindung durch Rationalisierung sinken.'],[0,2,3],'Es handelt sich um Vermögensumschichtung bzw. Kapitalfreisetzung ohne neue Eigentümereinlage.']
+];
+scenarioChecks.forEach(([group,...item],chapter)=>chapterChecks[chapter][group][1].push(item));
+const coverageQuestionStart=questions.length;
+const coverageQuestionIds=chapterChecks.map((groups,c)=>groups.flatMap(([topic,items])=>items.map(([prompt,answer,solution,reason])=>{
+  const q=typeof answer==='boolean'?T(c,prompt,answer,solution):M(c,prompt,answer,solution,reason);
+  const id=questions.length;
+  questions.push({...q,topic});
+  return id;
+})));
+chapters[0][4].push(['Weitere Investitionsentscheidungen','Eine Nutzungsdauerentscheidung fragt nach der wirtschaftlich sinnvollen Nutzungszeit. Die Ersatzentscheidung fragt nach dem besten Austauschzeitpunkt. Die Programmentscheidung wählt ein Bündel, häufig bei fixer Investitionssumme.','Finanzinvestitionen können spekulativ oder anlageorientiert sein. Realinvestitionen lassen sich in materielle Güter und immaterielle Potenziale unterteilen. Zu den Anlässen zählen auch Sicherung, Umstellung, Ergänzung, Großreparatur und Überholung.']);
+chapters[1][4].push(['Kritik und Einsatzgrenzen','Das Kostenverfahren lässt die Erlösseite und die Verzinsung relativ zum eingesetzten Kapital als Ergebnisgröße offen. Beim Gewinnverfahren erschwert die Zurechnung gemeinsamer Erlöse die Schätzung. Beim Rentabilitätsvergleich von Rationalisierungsmaßnahmen kann die Kostenersparnis den Gewinn als Ausgangspunkt ersetzen.','Bei einem Fremdbezug setzt du den Fremdpreis je Stück mal Menge gegen die gesamten Kosten der Eigenfertigung. Wenn variable Jahreskosten für Vollauslastung angegeben sind, teile durch die Kapazität und multipliziere mit der geplanten Menge.']);
+chapters[3][4].push(['Kalkulationszins und Interpretation','Der Kalkulationszins ist die risikoangemessene geforderte Mindestverzinsung der Investition. Die VO unterstellt für dynamische Grundmodelle sichere Zahlungsreihen am Periodenende, Wiederanlage und einen vollkommenen Kapitalmarkt. Der IZF setzt in seiner klassischen Interpretation die Wiederanlage freier Mittel zum internen Zins voraus.','Kapitalwert steht für Totalerfolg, Annuität für äquivalenten Periodenerfolg, IZF für den prozentualen Renditemaßstab. Bei unterschiedlichen Laufzeiten kann sich die Rangfolge von Annuität und Kapitalwert unterscheiden.']);
+chapters[4][4].unshift(['Welche Nutzungsdauer ist gemeint?','Technisch ist die Dauer der physischen Nutzbarkeit. Wirtschaftlich ist der finanziell beste Einsatzzeitraum. Rechtlich können etwa Verträge begrenzen. Betriebsgewöhnlich nennt der Foliensatz steuerliche Vorgaben als Bezugspunkt.','Für die Wahl der wirtschaftlichen Dauer brauchst du den Zahlungsstrom samt Restwert je möglichem Verkaufszeitpunkt.']);
+chapters[5][4].push(['Prämissen für die Steuerrechnung','Das VO-Modell ordnet Steuern dem Periodenende zu, setzt einen einheitlichen Unternehmenssteuersatz und ausgleichsfähige Verluste voraus. Laufende projektspezifische Zahlungen gelten im Grundmodell zugleich als Erträge bzw. Aufwendungen. Die Anschaffung wird für die Steuerrechnung über Abschreibung erfasst.','Beim Vergleich vor und nach Steuer erst die Zahlungsreihe und dann den Diskontsatz anpassen. Die zwei Wirkungen können einander verstärken oder aufheben.']);
+chapters[6][4].push(['Herkunft, Rechtsstellung, Anlass und Dauer','Finanzierung meint im engeren Sinn Kapitalbeschaffung und im weiteren Sinn auch Kapitaldispositionen für den Betriebsprozess. Neben Herkunft und Rechtsstellung kann man nach Fristigkeit oder Anlass wie Gründung, Sanierung und Fusion unterscheiden.','Mezzanine verbindet Eigen- und Fremdkapitalmerkmale. Die VO nennt etwa Nachrangdarlehen und Wandelschuldverschreibungen. Der Leverage-Vergleich unterstellt konstantes Gesamtkapital, konstante Gesamtkapitalrendite und einen konstanten FK-Satz bei Umschichtung zwischen Eigen- und Fremdkapital.']);
+chapters[7][4].push(['Formen der Kapitalerhöhung laut VO','Die ordentliche Erhöhung setzt im Folienschema eine Dreiviertelmehrheit der Hauptversammlung und Eintragung voraus. Bei bedingter Erhöhung nennt die VO Wandlungs- und Optionsrechte, Abfindungen im Rahmen von Fusionen sowie Belegschaftsaktien als mögliche Zwecke.','Die Folien nennen für bedingte und genehmigte Erhöhung als Höchstbetrag 50 % des bisherigen Grundkapitals. Genehmigtes Kapital ermächtigt den Vorstand für höchstens fünf Jahre. Nominelle Erhöhung kann Berichtigungsaktien ausgeben und einen hohen Kurs auf mehr Stücke verteilen.']);
+chapters[8][4].push(['Kontokorrent im Detail','Sollzinsen werden auf genutzte Mittel berechnet. Die Folien nennen Kreditprovision auf den nicht genutzten Rahmen und Überziehungszinsen auf den Betrag über dem Rahmen. Je nach Angabe können Kontoführungsgebühren und Umsatzprovisionen hinzukommen.','Der Lieferantenkredit ist meist schnell und formlos verfügbar. Skontoverzicht kann hohe Kosten haben, häufige Nutzung kann Abhängigkeit schaffen. Bei Bankfinanzierung der frühen Zahlung vergleichst du Skontoersparnis und Bankkosten über denselben Aufschubzeitraum.']);
+chapters[10][4].push(['Vertragsrisiko und Finanzierungslücke','Beim Operating Lease bleiben Risiken und Kosten laut Grundmodell meist beim Leasinggeber. Beim Finance Lease trägt sie üblicherweise der Leasingnehmer. Bei kürzerer Grundmietzeit muss für einen fairen Vergleich die restliche Nutzung dieselbe Leistung abdecken.','Bei Leasingraten, Kaufoption und Abschlusszahlung prüfe die in der Aufgabe vorgegebene Abzugsfähigkeit. Bei der Barwertrechnung sind Vorzeichen, Zahlungszeitpunkt und Nachsteuerzinssatz entscheidend.']);
+chapters[11][4].push(['Rückstellungen, Rücklagen und verdeckte Gewinne','Rückstellungen sind ungewisse Fremdkapitalpositionen. Rücklagen sind Eigenkapitalpositionen. Rückstellungsbildung kann Ausschüttung und Steuerzahlung vorübergehend senken. Bei Pensionen sind Bestand, Zuführungen und tatsächliche Auszahlungen entscheidend.','Stille Reserven können im zugelassenen Rahmen durch Bewertung entstehen. Bei ihrer Aufdeckung ist eine Nachversteuerung möglich. Vermögensverkäufe können stille Reserven aufdecken; Reinvestition aus Umsatzerlösen und niedrigere Lagerbindung sind weitere Wege der Innenfinanzierung.']);
 
 const guides = {
   1: {title:'Kostenvergleich', question:'Eine Anlage kostet 100.000 €, hat 20.000 € Restwert nach fünf Jahren und bindet Kapital zu 8 %. Sonstige Fixkosten sind 6.000 € pro Jahr. Bei 4.000 Stück fallen 3 € variable Kosten pro Stück an. Berechne die Periodenkosten.', steps:[
@@ -346,17 +665,25 @@ const guides = {
 };
 
 let pathChapter=null;
-const pathTarget=3;
-const pathPracticeTarget=2;
-const passedChapter=(record,c)=>Boolean(record?.read&&record.passed.length>=pathTarget&&(!guides[c]||(record.guided>=guides[c].steps.length&&record.independent>=pathPracticeTarget)));
+const chapterCases=chapters.map((_,c)=>cases.filter(task=>task.c===c).sort((a,b)=>Number(b.reported)-Number(a.reported)));
+const missingTheory=(r,c)=>coverageQuestionIds[c].filter(id=>!r.passed.includes(id));
+const missingCases=(r,c)=>chapterCases[c].filter(task=>!r.solved?.includes(task.id));
+const passedChapter=(r,c)=>Boolean(r?.read&&!missingTheory(r,c).length&&(!guides[c]||r.guided>=guides[c].steps.length)&&!missingCases(r,c).length);
 const recommendedChapter=()=>chapters.findIndex((_,c)=>!passedChapter(data.path[c],c));
 function chapterPathRecord(c){
-  if(data.path[c])return data.path[c];
-  const pool=questions.map((q,id)=>({q,id})).filter(({q})=>q.c===c);
-  const items=shuffle(pool);
-  const mc=items.find(({q})=>q.k==='MC');
-  const ids=(mc?[...items.filter(x=>x!==mc).slice(0,2),mc]:items.slice(0,3)).map(x=>x.id);
-  return data.path[c]={read:false,passed:[],queue:ids,guided:0,independent:0,practice:null,lastCase:null,feedback:null,hint:false};
+  const existing=data.path[c];
+  const r=existing||{read:false,passed:[],queue:[],guided:0,practice:null,feedback:null,hint:false};
+  if(!r.solved){
+    r.solved=[];
+    if(r.feedback?.kind==='practice'&&r.feedback.ok&&r.practice)r.solved.push(r.practice.id);
+    // Previous checkpoints did not store which variants had already been solved.
+    if(r.feedback?.kind==='practice')r.practice=null;
+    r.feedback=null;
+    r.queue=missingTheory(r,c);
+    data.path[c]=r;
+    if(existing)save();
+  }
+  return r;
 }
 function activePathChapter(){
   const next=recommendedChapter();
@@ -379,7 +706,7 @@ function readinessPanel(){
 function pathHome(){
   const c=activePathChapter();
   const complete=chapters.filter((_,i)=>passedChapter(data.path[i],i)).length;
-  return intro('Dein Lernpfad','Arbeite vom Verständnis über geführte Rechenschritte zur selbstständigen Lösung. Wenn du ein Thema schon kannst, geh direkt zum Kapitelcheck.')+
+  return intro('Dein Lernpfad','Prüfe in jedem Kapitel zuerst alle Theorieblöcke und rechne anschließend jeden Aufgabentyp selbstständig. Falsche Antworten kommen erneut dran.')+
     `<div class="split section"><aside class="card sidenav" aria-label="Lernpfad-Kapitel"><strong>${complete} von ${chapters.length} Kapitelchecks geschafft</strong>
     ${chapters.map((item,i)=>`<button data-path-chapter="${i}" ${c===i?'aria-current="true"':''}>${passedChapter(data.path[i],i)?'✓ ':''}${item[0]}</button>`).join('')}
     <button data-path-chapter="${chapters.length}" ${c===chapters.length?'aria-current="true"':''}>Zeitproben und Übungsziel</button></aside>
@@ -387,23 +714,27 @@ function pathHome(){
 }
 function pathPhase(r,c){
   if(!r.read)return 'read';
-  if(r.passed.length<pathTarget||r.feedback?.kind==='theory')return 'theory';
+  if(missingTheory(r,c).length||r.feedback?.kind==='theory')return 'theory';
   if(guides[c]&&(r.guided<guides[c].steps.length||r.feedback?.kind==='guide'))return 'guide';
-  if(guides[c]&&(r.independent<pathPracticeTarget||r.feedback?.kind==='practice'))return 'practice';
+  if(missingCases(r,c).length||r.feedback?.kind==='practice')return 'practice';
   return 'done';
 }
 function pathChapterPanel(c){
   const r=chapterPathRecord(c), [name,part,slides,desc,units]=chapters[c], phase=pathPhase(r,c);
+  const theoryTotal=coverageQuestionIds[c].length;
+  const theorySolved=theoryTotal-missingTheory(r,c).length;
+  const caseTotal=chapterCases[c].length;
+  const casesSolved=caseTotal-missingCases(r,c).length;
   let body;
   switch(phase){
     case 'read':
-      body=`<p class="tag">Verstehen</p><p>${desc}</p><div class="stack">${units.map(([t,p,ex],i)=>`<details class="chapter-part" ${i===0?'open':''}><summary>${t}</summary><p>${p}</p><p class="inset">${ex}</p></details>`).join('')}</div>
+      body=`<p class="tag">Verstehen</p><p>${desc}</p><p class="small muted">${theoryTotal} Theoriefragen${caseTotal?` · ${caseTotal} Rechenaufgabentypen`:''}</p><div class="stack">${units.map(([t,p,ex],i)=>`<details class="chapter-part" ${i===0?'open':''}><summary>${t}</summary><p>${p}</p><p class="inset">${ex}</p></details>`).join('')}</div>
       <button class="primary section" data-path-action="read">Kapitelcheck starten</button>`;
       break;
     case 'theory':{
       const id=r.feedback?.id??r.queue[0];
       const q=questions[id];
-      body=`<p class="tag">Theorie · ${r.passed.length}/${pathTarget} unterschiedliche Fragen gelöst</p>
+      body=`<p class="tag">Theorie · ${theorySolved}/${theoryTotal} gelöst</p><p class="small muted">${q.topic}</p>
         ${r.feedback?`<p>${q.p}</p>${theoryResult(q,r.feedback.answer)}<p class="small muted">${r.feedback.ok?'':'Diese Frage kommt erneut dran.'}</p><button class="primary" data-path-action="continue">Weiter</button>`:
         `<form id="pathTheory">${theoryFields(q,'pathAnswer')}<button class="primary">Antwort prüfen</button><p class="small" id="pathError" role="status"></p></form>`}`;
       break;
@@ -422,38 +753,29 @@ function pathChapterPanel(c){
     case 'practice':{
       if(!r.practice)makePathPractice(r,c);
       const {record}=r.practice;
-      body=`<p class="tag">Selbstständig rechnen · ${r.independent}/${pathPracticeTarget} Varianten im ersten Versuch richtig</p><p><strong>${record[0]}</strong></p>
-      ${r.feedback?`<div class="feedback ${r.feedback.ok?'':'bad'}"><strong>${r.feedback.ok?'Richtig':'Musterlösung'} · ${showResult(record[1],record[2])}</strong><p>${record[3]}</p></div><p class="small muted">${r.feedback.ok?'':'Die nächste Variante hat neue Zahlen. Eine gezeigte Lösung zählt als Übung.'}</p><button class="primary" data-path-action="continue">Weiter</button>`:
+      body=`<p class="tag">Selbstständig rechnen · ${casesSolved}/${caseTotal} Aufgabentypen gelöst</p><p><strong>${record[0]}</strong></p>
+      ${r.feedback?`<div class="feedback ${r.feedback.ok?'':'bad'}"><strong>${r.feedback.ok?'Richtig':'Musterlösung'} · ${showResult(record[1],record[2])}</strong><p>${record[3]}</p></div><p class="small muted">${r.feedback.ok?'':'Dieser Aufgabentyp bleibt offen. Beim nächsten Versuch bekommst du neue Zahlen.'}</p><button class="primary" data-path-action="continue">Weiter</button>`:
       `<form id="pathPractice">${numericInput('pathNumber',record)}<div class="actions"><button class="primary">Ergebnis prüfen</button><button type="button" class="secondary" data-path-action="showPractice">Lösung zeigen</button></div><p id="pathError" class="small" role="status"></p></form>`}`;
       break;
     }
     case 'done':
-      body=`<p class="tag">Kapitelcheck geschafft</p><p>Drei verschiedene Theoriefragen richtig beantwortet.${guides[c]?' Dazu zwei eigenständig gelöste Rechenvarianten.':''}</p><div class="actions"><button class="primary" data-path-chapter="${c+1}">${c+1===chapters.length?'Zum Prüfungstraining':'Nächstes Kapitel'}</button><button class="secondary" data-quiz-chapter="${c}">Mehr Theorie üben</button></div>`;
+      body=`<p class="tag">Kapitelcheck geschafft</p><p>${theoryTotal} Theoriefragen richtig beantwortet.${caseTotal?` Alle ${caseTotal} Rechenaufgabentypen eigenständig gelöst.`:''}</p><div class="actions"><button class="primary" data-path-chapter="${c+1}">${c+1===chapters.length?'Zum Prüfungstraining':'Nächstes Kapitel'}</button><button class="secondary" data-quiz-chapter="${c}">Mehr Theorie üben</button></div>`;
       break;
   }
-  return `<article class="card"><p class="eyebrow">${part==='I'?'Investition':'Finanzierung'} · Folien ${slides}</p><h2>${name}</h2>${body}</article>`;
+  const coverage=`<details class="section"><summary>Stoffübersicht und Fortschritt</summary><ul>${chapterChecks[c].map(([topic])=>{
+    const ids=coverageQuestionIds[c].filter(id=>questions[id].topic===topic);
+    return `<li>${topic} · ${ids.filter(id=>r.passed.includes(id)).length}/${ids.length}</li>`;
+  }).join('')}</ul>${caseTotal?`<h3>Rechenaufgabentypen</h3><ul>${chapterCases[c].map(task=>`<li>${r.solved.includes(task.id)?'✓ ':''}${task.title}</li>`).join('')}</ul>`:''}
+  <p class="small"><a href="${links[part]}" target="_blank" rel="noopener">Moodle-Foliensatz öffnen</a></p></details>`;
+  return `<article class="card"><p class="eyebrow">${part==='I'?'Investition':'Finanzierung'} · Folien ${slides}</p><h2>${name}</h2>${body}${coverage}</article>`;
 }
-const pathKinds={
-  1:['afa','zins','menge','rentab'],
-  2:['bw','ew','bwreihe','rente'],
-  3:['kw','ann','izf'],
-  4:['nd','ersatz'],
-  5:['ezue','nachzins','after-tax-npv'],
-  6:['lev'],
-  7:['mittel','agio','rights'],
-  8:['skonto','cash-discount-bank'],
-  9:['mrlz','ieff','dar','tilg'],
-  10:['leasing','lease-loan'],
-  11:['rueck']
-};
 function makePathPractice(r,c){
-  const pool=pathKinds[c].filter(x=>x!==r.lastCase);
-  const id=(pool.length?shuffle(pool):pathKinds[c])[0];
-  const def=cases.find(x=>x.id===id);
+  const remaining=missingCases(r,c);
+  const def=remaining.find(task=>task.id!==r.lastCase)??remaining[0];
   let record=def.run();
   for(let retry=0;retry<5&&record[0]===r.lastPrompt;retry++)record=def.run();
-  r.practice={id,record};
-  r.lastCase=id;
+  r.practice={id:def.id,record};
+  r.lastCase=def.id;
   r.lastPrompt=record[0];
   save();
 }
@@ -504,7 +826,7 @@ function handlePathSubmit(form){
     r.guided++;r.hint=false;r.feedback={kind:'guide',index,ok:true};
   }else{
     const ok=matchesNumber(a,r.practice.record[1]);
-    if(ok)r.independent++;
+    if(ok&&!r.solved.includes(r.practice.id))r.solved.push(r.practice.id);
     r.feedback={kind:'practice',ok};
     gradeStats('c'+r.practice.id,ok);
   }
@@ -527,7 +849,7 @@ function go(next,options={}){
   if(options.quizChapter!==undefined){quizChapter=String(options.quizChapter);quizType='all';quizSet='all';currentQuiz=null;}
   if(options.calcId){calcId=options.calcId;calcSet='all';currentCalc=null;}
   if(options.quizSet){quizSet=options.quizSet;quizChapter='all';quizType='all';currentQuiz=null;}
-  if(options.calcSet){calcSet=options.calcSet;calcId='make-buy';currentCalc=null;}
+  if(options.calcSet){calcSet=options.calcSet;calcId=calcSet==='kurs'?courseCases[0].id:'make-buy';currentCalc=null;}
   view=next;
   paint();
   window.scrollTo({top:0,behavior:'instant'});
@@ -552,7 +874,7 @@ function home(){
   <rect x="28" y="114" width="32" height="48" rx="4" fill="#faab88"/><rect x="122" y="79" width="32" height="35" rx="4" fill="#a5d19f"/><rect x="216" y="58" width="32" height="56" rx="4" fill="#bae391"/><rect x="310" y="32" width="32" height="82" rx="4" fill="#daf68e"/>
   <g fill="#e2f1e9" text-anchor="middle" font-family="sans-serif" font-size="15"><text x="44" y="190">t₀</text><text x="138" y="190">t₁</text><text x="232" y="190">t₂</text><text x="326" y="190">t₃</text></g></svg><p>Zeitstrahl einer Investition</p></div></section>
   <div class="grid metrics"><div class="card"><div class="metric">${data.read.length}/${chapters.length}</div><div class="metric-label">Kapitel gelernt</div><div class="progress" role="progressbar" aria-label="Kapitel gelernt" aria-valuenow="${Math.round(pct)}"><span style="width:${pct}%"></span></div></div><div class="card"><div class="metric">${practiced}</div><div class="metric-label">Übungsantworten</div></div><div class="card"><div class="metric">${data.last===null?'–':data.last+'/45'}</div><div class="metric-label">Letzte Probe</div></div></div>
-  <section class="section"><h2>Womit willst du üben?</h2><div class="grid"><article class="card"><h3>Theorie abrufen</h3><p>Wahr/Falsch und Multiple Choice zu Voraussetzungen, Merkmalen und Entscheidungskriterien.</p>${action('Theoriequiz öffnen','quiz')}</article><article class="card"><h3>Kurze Rechnungen</h3><p>Ziehe neue Zahlen zu den in Studo genannten Aufgabentypen oder trainiere alle Themen.</p>${action('Rechentraining öffnen','calc')}</article><article class="card"><h3>Klausurformat</h3><p>27 Theoriefragen, drei Rechnungen und ein optionaler 45-Minuten-Timer.</p>${action('Probeklausur öffnen','exam')}</article></div></section>`;
+  <section class="section"><h2>Womit willst du üben?</h2><div class="grid"><article class="card"><h3>Theorie abrufen</h3><p>${questions.length} Fragen zu Voraussetzungen, Merkmalen, Entscheidungskriterien und typischen Klausurfallen.</p>${action('Theoriequiz öffnen','quiz')}</article><article class="card"><h3>Kurze Rechnungen</h3><p>${cases.length} Aufgabentypen mit wechselnden Zahlen, darunter die in Studo berichteten Rechnungen.</p>${action('Rechentraining öffnen','calc')}</article><article class="card"><h3>Klausurformat</h3><p>27 Theoriefragen, drei Rechnungen und ein optionaler 45-Minuten-Timer.</p>${action('Probeklausur öffnen','exam')}</article></div></section>`;
 }
 function learn(){
   const [name,part,slides,desc,units]=chapters[chapter];
@@ -566,7 +888,7 @@ function exact(q,answer){return answer.length===q.a.length&&q.a.every(x=>answer.
 function theoryResult(q,answer){const ok=exact(q,answer);return `<div class="feedback ${ok?'':'bad'}"><strong>${ok?'Richtig':answer.length?'Noch einmal ansehen':'Unbeantwortet'}</strong><p>Lösung: ${q.a.map(x=>q.o[x]).join(' · ')}</p><p>${q.e}</p></div>`;}
 function gradeStats(key,ok){const [n,y]=data.stats[key]||[0,0];data.stats[key]=[n+1,y+Number(ok)];save();}
 function chooseQuiz(){
-  const pool=questions.map((q,id)=>({q,id})).filter(({q,id})=>(quizSet==='all'||id>=studyDriveQuestionStart)&&(quizChapter==='all'||q.c===Number(quizChapter))&&(quizType==='all'||q.k===quizType));
+  const pool=questions.map((q,id)=>({q,id})).filter(({q,id})=>(quizSet==='all'||(quizSet==='studydrive'?id>=studyDriveQuestionStart&&id<coverageQuestionStart:id>=coverageQuestionStart))&&(quizChapter==='all'||q.c===Number(quizChapter))&&(quizType==='all'||q.k===quizType));
   const other=pool.filter(x=>x.id!==currentQuiz?.id);
   const candidates=other.length?other:pool;
   return candidates.length?{...candidates[random(0,candidates.length-1)],answer:null}:null;
@@ -574,7 +896,7 @@ function chooseQuiz(){
 function quiz(){
   if(!currentQuiz)currentQuiz=chooseQuiz();
   const q=currentQuiz?.q;
-  return intro('Theoriequiz','Achte besonders auf Wörter wie „immer“, „bei gleicher Laufzeit“ oder „jeweils am Periodenende“.')+`<div class="toolbar"><label>Kapitel<select id="quizChapter">${options([['all','Alle Kapitel'],...chapters.map((x,i)=>[i,x[0]])],quizChapter)}</select></label><label>Fragetyp<select id="quizType">${options([['all','Alle Fragetypen'],['W/F','Wahr/Falsch'],['MC','Multiple Choice']],quizType)}</select></label><label>Übungssatz<select id="quizSet">${options([['all','Alle Fragen'],['studydrive','StudyDrive-Abgleich']],quizSet)}</select></label></div>${q?`<article class="card"><span class="tag">${chapters[q.c][0]}</span><span class="tag">${q.k}</span><form id="quizForm">${theoryFields(q,'theory',currentQuiz.answer||[],currentQuiz.answer!==null)}<div class="actions">${currentQuiz.answer===null?'<button class="primary">Antwort prüfen</button>':''}<button type="button" class="secondary" data-do="nextQuiz">Neue Frage</button><button type="button" class="secondary" data-chapter="${q.c}">Kapitel lesen</button></div><p id="quizError" class="small" role="status"></p></form>${currentQuiz.answer!==null?theoryResult(q,currentQuiz.answer):''}</article>`:'<div class="notice">Für diese Kombination gibt es keine Frage. Wähle einen anderen Fragetyp.</div>'}`;
+  return intro('Theoriequiz','Achte besonders auf Wörter wie „immer“, „bei gleicher Laufzeit“ oder „jeweils am Periodenende“.')+`<div class="toolbar"><label>Kapitel<select id="quizChapter">${options([['all','Alle Kapitel'],...chapters.map((x,i)=>[i,x[0]])],quizChapter)}</select></label><label>Fragetyp<select id="quizType">${options([['all','Alle Fragetypen'],['W/F','Wahr/Falsch'],['MC','Multiple Choice']],quizType)}</select></label><label>Übungssatz<select id="quizSet">${options([['all','Alle Fragen'],['studydrive','StudyDrive-Abgleich'],['coverage','Erweiterte Kapitelchecks']],quizSet)}</select></label></div>${q?`<article class="card"><span class="tag">${chapters[q.c][0]}</span><span class="tag">${q.k}</span><form id="quizForm">${theoryFields(q,'theory',currentQuiz.answer||[],currentQuiz.answer!==null)}<div class="actions">${currentQuiz.answer===null?'<button class="primary">Antwort prüfen</button>':''}<button type="button" class="secondary" data-do="nextQuiz">Neue Frage</button><button type="button" class="secondary" data-chapter="${q.c}">Kapitel lesen</button></div><p id="quizError" class="small" role="status"></p></form>${currentQuiz.answer!==null?theoryResult(q,currentQuiz.answer):''}</article>`:'<div class="notice">Für diese Kombination gibt es keine Frage. Wähle einen anderen Fragetyp.</div>'}`;
 }
 function readNumber(raw){
   let s=String(raw).trim().replace(/\s/g,'').replace(/−/g,'-');
@@ -588,17 +910,21 @@ function numericInput(name,record,answer='',disabled=false){
   return `<label class="numeric"><span>Dein Ergebnis</span><input type="text" name="${name}" inputmode="decimal" autocomplete="off" value="${escapeHtml(answer)}" ${disabled?'disabled':''}> <span>${record[2]}</span></label>`;
 }
 function calc(){
-  const pool=cases.filter(x=>calcSet==='all'||(calcSet==='studo'?x.reported:isStudyDriveCase(x)));
+  const pool=cases.filter(x=>calcSet==='all'||(calcSet==='studo'&&x.reported)||(calcSet==='studydrive'&&isStudyDriveCase(x))||(calcSet==='kurs'&&courseCases.includes(x)));
   if(!pool.some(x=>x.id===calcId))calcId=pool[0].id;
   const def=pool.find(x=>x.id===calcId);
   if(!currentCalc||currentCalc.id!==calcId)currentCalc={id:calcId,record:def.run(),answer:null,reveal:false};
   const {record,answer,reveal}=currentCalc;
   const [prompt,value,unit,steps]=record;
-  return intro('Rechentraining','Jede Aufgabe hat variierende Zahlen. Runde erst am Ende auf zwei Nachkommastellen, sofern die Aufgabe keine ganze Zahl ergibt. Gib Prozentwerte als Zahl ein, zum Beispiel 8,25.')+`<div class="toolbar"><label>Auswahl<select id="calcSet">${options([['all','Alle Aufgabentypen'],['studo','In Studo genannt'],['studydrive','StudyDrive-Abgleich']],calcSet)}</select></label><label>Aufgabentyp<select id="calcId">${options(pool.map(x=>[x.id,x.title]),calcId)}</select></label></div><article class="card">${def.reported?'<span class="tag rep">In Studo genannt</span>':''}<h2>${def.title}</h2><p>${prompt}</p><form id="calcForm">${numericInput('calc',record,answer||'',answer!==null||reveal)}<div class="actions">${answer===null&&!reveal?'<button class="primary">Ergebnis prüfen</button><button type="button" class="secondary" data-do="reveal">Lösung zeigen</button>':''}<button type="button" class="secondary" data-do="nextCalc">Neue Zahlen</button><button type="button" class="secondary" data-chapter="${def.c}">Kapitel lesen</button></div><p id="calcError" class="small" role="status"></p></form>${answer!==null||reveal?`<div class="feedback ${answer!==null&&!matchesNumber(readNumber(answer),value)?'bad':''}"><strong>${reveal?'Musterlösung':matchesNumber(readNumber(answer),value)?'Richtig':'Noch einmal ansehen'} · ${showResult(value,unit)}</strong><p>${steps}</p></div>`:''}</article>`;
+  return intro('Rechentraining','Jede Aufgabe hat variierende Zahlen. Runde erst am Ende auf zwei Nachkommastellen, sofern die Aufgabe keine ganze Zahl ergibt. Gib Prozentwerte als Zahl ein, zum Beispiel 8,25.')+`<div class="toolbar"><label>Auswahl<select id="calcSet">${options([['all','Alle Aufgabentypen'],['studo','In Studo genannt'],['studydrive','StudyDrive-Abgleich'],['kurs','Moodle-Kursvertiefung']],calcSet)}</select></label><label>Aufgabentyp<select id="calcId">${options(pool.map(x=>[x.id,x.title]),calcId)}</select></label></div><article class="card">${def.reported?'<span class="tag rep">In Studo genannt</span>':''}<h2>${def.title}</h2><p>${prompt}</p><form id="calcForm">${numericInput('calc',record,answer||'',answer!==null||reveal)}<div class="actions">${answer===null&&!reveal?'<button class="primary">Ergebnis prüfen</button><button type="button" class="secondary" data-do="reveal">Lösung zeigen</button>':''}<button type="button" class="secondary" data-do="nextCalc">Neue Zahlen</button><button type="button" class="secondary" data-chapter="${def.c}">Kapitel lesen</button></div><p id="calcError" class="small" role="status"></p></form>${answer!==null||reveal?`<div class="feedback ${answer!==null&&!matchesNumber(readNumber(answer),value)?'bad':''}"><strong>${reveal?'Musterlösung':matchesNumber(readNumber(answer),value)?'Richtig':'Noch einmal ansehen'} · ${showResult(value,unit)}</strong><p>${steps}</p></div>`:''}</article>`;
 }
 function makeExam(timed){
   const indexed=questions.map((q,id)=>({q,id}));
-  const tf=part=>shuffle(indexed.filter(({q})=>q.k==='W/F'&&(q.c<6)===part)).slice(0,12);
+  const tf=part=>{
+    const pool=shuffle(indexed.filter(({q})=>q.k==='W/F'&&(q.c<6)===part));
+    const perChapter=chapters.flatMap((_,c)=>(c<6)===part?[pool.find(({q})=>q.c===c)]:[]);
+    return [...perChapter,...pool.filter(item=>!perChapter.includes(item)).slice(0,6)];
+  };
   const mc=shuffle(indexed.filter(({q})=>q.k==='MC'));
   const first=mc.find(({q})=>q.c<6);
   const second=mc.find(({q})=>q.c>=6);
@@ -690,7 +1016,8 @@ function sources(){
   <li><strong>April und Mai 2025.</strong> Berichte nennen unterschiedliche Aufgaben selbst am gleichen Termin. Beispiele sind Endwert, Barwert, Skonto, Annuität, mittlere Restlaufzeit und Nachsteuerzins.</li>
   <li><strong>November und Dezember 2025.</strong> Berichtet wurden rund 30 kurze Aufgaben, darunter drei Rechnungen. Genannt wurden AfA, Effektivverzinsung und der Einmalbetrag für eine jährliche Zahlungsreihe. Ein Thread nennt 45 Minuten und 45 Punkte.</li>
   <li><strong>Jänner, April und November 2026.</strong> Berichte nennen kurze Skonto- und Barwertrechnungen, mittlere Restlaufzeit, AfA und Endwert. Mehrere Beiträge raten, Formeln aus den Foliensätzen zu üben. Zur Theorie wurden auch die Kriterien statischer Verfahren genannt.</li></ul>
-  <p>Die Schwierigkeits- und Bestehensangaben widersprechen sich. Prüfe Zeit, Regeln und Punkte für deinen konkreten Termin in Moodle. Die App verwendet 45 Minuten und 45 Punkte als Übungseinstellungen.</p></article></div>
+  <p>Im Lernpfad verteilen sich die Kapitelchecks auf alle Themenblöcke. Die Stoffübersicht je Kapitel zeigt die Theorieblöcke und jeden Rechentyp zum Abhaken.</p><p>Die Schwierigkeits- und Bestehensangaben widersprechen sich. Prüfe Zeit, Regeln und Punkte für deinen konkreten Termin in Moodle. Die App verwendet 45 Minuten und 45 Punkte als Übungseinstellungen.</p></article></div>
+  <article class="card section"><h2>Vertiefende Moodle-Kursaufgaben</h2><p>Die fünf Kursblätter mit 28 Beispielen ergänzen die Vorlesung. Das Rechentraining greift daraus auch längere Varianten auf: verschobene Renten, Ersatz von Zahlungsreihen, gestaffelte Investitionen, Schlusszahlungen nach Steuern, Stimmrechtsverwässerung, Skonto bei vorbelastetem Kreditrahmen und mehrperiodige Finanzierungsfälle.</p><div class="actions"><button class="secondary" data-calc-set="kurs">Kursaufgaben üben</button><a href="https://moodle.aau.at/pluginfile.php/1997123/mod_resource/content/1/Einheit%203.pdf" target="_blank" rel="noopener">Einheit 3 in Moodle öffnen</a></div></article>
   <article class="card section sources"><p class="eyebrow">Übungsunterlagen · StudyDrive</p><h2>Fragen und Aufgaben aus dem Quellenabgleich</h2><ul class="source-list">
   <li><strong>AAU-Übungsfragensammlung.</strong> Kurze Theoriefragen zu Verfahrensmerkmalen, Factoring, Lieferantenkredit und Finanzierungsformen. Als Rechenthemen nennt sie zusätzlich Rentabilität, Leverage, Kapitalerhöhung und Ratendarlehen. Der Upload ist als Übungsfragensammlung verfasst. <a href="${studyDriveLinks.questions}" target="_blank" rel="noopener">IF-Fragen.pdf</a></li>
   <li><strong>Aufgabensammlung von Dr. Sibylle Grechenig, SS 2026.</strong> Mehrstufiges Training unter anderem zu Kostenvergleich mit Fremdbezug, Kapitalwert nach Steuern, Bezugsrecht, Skonto versus Kontokorrent, Darlehen und Leasing versus Kredit. <a href="${studyDriveLinks.tasks}" target="_blank" rel="noopener">Investitions- und Finanzierungsaufgaben SS 2026</a></li>
