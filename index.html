@@ -589,12 +589,27 @@ const scenarioChecks=[
 ];
 scenarioChecks.forEach(([group,...item],chapter)=>chapterChecks[chapter][group][1].push(item));
 const coverageQuestionStart=questions.length;
-const coverageQuestionIds=chapterChecks.map((groups,c)=>groups.flatMap(([topic,items])=>items.map(([prompt,answer,solution,reason])=>{
-  const q=typeof answer==='boolean'?T(c,prompt,answer,solution):M(c,prompt,answer,solution,reason);
+function addCoverageQuestion(chapter,topic,[prompt,answer,solution,reason]){
+  const q=typeof answer==='boolean'?T(chapter,prompt,answer,solution):M(chapter,prompt,answer,solution,reason);
   const id=questions.length;
   questions.push({...q,topic});
   return id;
-})));
+}
+const coverageQuestionIds=chapterChecks.map((groups,chapter)=>groups.flatMap(([topic,items])=>items.map(item=>addCoverageQuestion(chapter,topic,item))));
+// Append new questions so saved answers and exam references keep their IDs.
+const additionalChapterQuestions=[
+  [2,1,['Die erste von drei nachschüssigen Jahresraten fällt bei t = 3 an. Der mit dem Rentenbarwertfaktor berechnete Wert muss noch zwei Jahre auf t = 0 abgezinst werden.',true,'Der Rentenbarwertfaktor bewertet die Raten eine Periode vor der ersten Rate, hier bei t = 2.']],
+  [4,1,['Bei einer einmaligen Investition sind die Kapitalwerte für zwei Jahre (600 €) und drei Jahre (500 €) positiv. Unter diesen beiden Laufzeiten ist die dreijährige Nutzung wirtschaftlich vorteilhafter.',false,'Für die einmalige Nutzung gewinnt die Dauer mit dem höheren Kapitalwert, hier zwei Jahre.']],
+  [5,0,['Bei einem jährlichen Zahlungsüberschuss vor Steuern von 20.000 €, einer steuerlichen AfA von 8.000 € und 25 % Steuersatz beträgt der Zahlungsüberschuss nach Steuern 17.000 €.',true,'Die Steuer beträgt (20.000 € − 8.000 €) × 25 % = 3.000 €. Dieser Betrag wird vom Zahlungsüberschuss abgezogen.']],
+  [7,1,['Auf vier alte Aktien zu je 100 € kommt eine junge Aktie zum Ausgabekurs von 80 €. Der theoretische Wert des Bezugsrechts je alter Aktie beträgt 5 €.',false,'Der theoretische Mittelkurs liegt bei (4 × 100 € + 80 €) / 5 = 96 €. Das Bezugsrecht je alter Aktie ist rechnerisch 100 € − 96 € = 4 € wert.']],
+  [8,2,['Bei einer Rechnung über 10.000 € mit 2 % Skonto und gesamten Bankkosten von 150 € für die Frühzahlung spart die Skontonutzung netto 50 €.',true,'Die Ersparnis aus dem Skonto beträgt 200 €. Nach Abzug von 150 € Bankkosten bleiben 50 €.']],
+  [10,2,['Beim unechten Factoring trägt der Factor im VO-Modell das Risiko, dass Kund:innen die abgetretenen Forderungen nicht begleichen.',false,'Beim unechten Factoring verbleibt das Delkredererisiko beim Unternehmen. Beim echten Factoring übernimmt es der Factor.']]
+];
+additionalChapterQuestions.forEach(([chapter,group,item])=>{
+  const [topic,items]=chapterChecks[chapter][group];
+  items.push(item);
+  coverageQuestionIds[chapter].push(addCoverageQuestion(chapter,topic,item));
+});
 chapters[0][4].push(['Weitere Investitionsentscheidungen','Eine Nutzungsdauerentscheidung fragt nach der wirtschaftlich sinnvollen Nutzungszeit. Die Ersatzentscheidung fragt nach dem besten Austauschzeitpunkt. Die Programmentscheidung wählt ein Bündel, häufig bei fixer Investitionssumme.','Finanzinvestitionen können spekulativ oder anlageorientiert sein. Realinvestitionen lassen sich in materielle Güter und immaterielle Potenziale unterteilen. Zu den Anlässen zählen auch Sicherung, Umstellung, Ergänzung, Großreparatur und Überholung.']);
 chapters[1][4].push(['Kritik und Einsatzgrenzen','Das Kostenverfahren lässt die Erlösseite und die Verzinsung relativ zum eingesetzten Kapital als Ergebnisgröße offen. Beim Gewinnverfahren erschwert die Zurechnung gemeinsamer Erlöse die Schätzung. Beim Rentabilitätsvergleich von Rationalisierungsmaßnahmen kann die Kostenersparnis den Gewinn als Ausgangspunkt ersetzen.','Bei einem Fremdbezug setzt du den Fremdpreis je Stück mal Menge gegen die gesamten Kosten der Eigenfertigung. Wenn variable Jahreskosten für Vollauslastung angegeben sind, teile durch die Kapazität und multipliziere mit der geplanten Menge.']);
 chapters[3][4].push(['Kalkulationszins und Interpretation','Der Kalkulationszins ist die risikoangemessene geforderte Mindestverzinsung der Investition. Die VO unterstellt für dynamische Grundmodelle sichere Zahlungsreihen am Periodenende, Wiederanlage und einen vollkommenen Kapitalmarkt. Der IZF setzt in seiner klassischen Interpretation die Wiederanlage freier Mittel zum internen Zins voraus.','Kapitalwert steht für Totalerfolg, Annuität für äquivalenten Periodenerfolg, IZF für den prozentualen Renditemaßstab. Bei unterschiedlichen Laufzeiten kann sich die Rangfolge von Annuität und Kapitalwert unterscheiden.']);
@@ -682,6 +697,14 @@ function chapterPathRecord(c){
     r.queue=missingTheory(r,c);
     data.path[c]=r;
     if(existing)save();
+  }
+  const missing=missingTheory(r,c);
+  const queued=new Set(r.queue.filter(id=>missing.includes(id)));
+  missing.forEach(id=>queued.add(id));
+  const queue=[...queued];
+  if(queue.length!==r.queue.length||queue.some((id,index)=>id!==r.queue[index])){
+    r.queue=queue;
+    save();
   }
   return r;
 }
